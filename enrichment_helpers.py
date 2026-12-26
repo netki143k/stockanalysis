@@ -29,6 +29,79 @@ def _read_json(path: Path) -> Dict:
         return {}
 
 
+def load_enrichment_bundle(docs_dir: Path = Path("docs")) -> Dict:
+    """Load the JSON blocks used by the dashboard and news analyst."""
+    docs_dir = Path(docs_dir)
+    bundle = {
+        name: _read_json(docs_dir / f"{name}.json")
+        for name in ("stock_enrichment", "sector_heatmap", "watchlist_alerts")
+    }
+    stocks = bundle["stock_enrichment"].get("stocks")
+    if not isinstance(stocks, dict) or not stocks:
+        candidates = _read_json(docs_dir / "enriched_candidates.json")
+        stocks = {}
+        for market in ("india", "us"):
+            for row in candidates.get(market, []) or []:
+                if isinstance(row, dict) and row.get("symbol"):
+                    stocks[str(row["symbol"]).strip().upper()] = row
+    bundle["stock_enrichment"] = {**bundle["stock_enrichment"], "stocks": stocks}
+    return bundle
+
+
+def format_stock_enrichment_suffix(symbol: str, stocks: Dict) -> str:
+    row = (stocks or {}).get(str(symbol).strip().upper()) or {}
+    parts = []
+    for key, label, suffix in (
+        ("composite_score_0_100", "comp", ""),
+        ("pe", "PE", ""), ("roe_pct", "ROE", "%"),
+        ("ret_1m_pct", "1M", "%"), ("next_earnings", "earnings", ""),
+    ):
+        if row.get(key) is not None:
+            parts.append(f"{label}={row[key]}{suffix}")
+    return " | " + " ".join(parts) if parts else ""
+
+
+def render_enrichment_inline_html(symbol: str, stocks: Dict) -> str:
+    suffix = format_stock_enrichment_suffix(symbol, stocks)
+    return f'<small>{html.escape(suffix.strip(" |"))}</small>' if suffix else ""
+
+
+def render_sector_heatmaps_html(heatmap: Dict) -> str:
+    sections = []
+    for market in ("india", "us"):
+        block = (heatmap or {}).get(market) or {}
+        sectors = block.get("sectors") or []
+        if not sectors:
+            continue
+        items = []
+        for sector in sectors:
+            if not isinstance(sector, dict):
+                continue
+            name = html.escape(str(sector.get("sector", sector.get("ticker", ""))))
+            value = sector.get("ret_1m_pct")
+            try:
+                change = f"{float(value):+.1f}%"
+            except (TypeError, ValueError):
+                change = "N/A"
+            items.append(f"<li>{name} · 1M {change}</li>")
+        sections.append(f"<div><strong>{market.upper()} sectors</strong><ul>{''.join(items)}</ul></div>")
+    return "".join(sections)
+
+
+def render_watchlist_alert_chips_html(alerts: Dict) -> str:
+    rows = (alerts or {}).get("alerts") or (alerts or {}).get("holdings") or []
+    chips = []
+    for row in rows:
+        if not isinstance(row, dict):
+            continue
+        flags = row.get("flags") or row.get("triggers") or []
+        symbol = html.escape(str(row.get("symbol", "")))
+        detail = html.escape(", ".join(map(str, flags)))
+        if symbol and detail:
+            chips.append(f"<span>{symbol} · {detail}</span>")
+    return "<div>" + " ".join(chips) + "</div>" if chips else ""
+
+
 def build_llm_enrichment_context(docs_dir: Path = Path("docs"), top_k: int = 25) -> str:
     """Return high-signal India + US enrichment data + strict Buy/Wait/Avoid rubric for Gemini."""
     hm = _read_json(docs_dir / "sector_heatmap.json")
@@ -595,11 +668,12 @@ def format_enrichment_text(docs_dir: Path = Path("docs"), top_k: int = 25) -> st
 
 def format_watchlist_alerts_text(docs_dir: Path = Path("docs")) -> str:
     wl = _read_json(Path(docs_dir) / "watchlist_alerts.json")
-    flagged = [h for h in (wl.get("holdings") or []) if h.get("triggers")]
+    flagged = [h for h in (wl.get("alerts") or wl.get("holdings") or []) if isinstance(h, dict)]
     if not flagged:
         return ""
     return "\n".join(
-        f"{h['symbol']}: {', '.join(h['triggers'])}" for h in flagged
+        f"{h.get('symbol', '')}: {', '.join(map(str, h.get('flags') or h.get('triggers') or []))}"
+        for h in flagged
     )
 
 

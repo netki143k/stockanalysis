@@ -199,9 +199,7 @@ Status: {us_regime.get('status', 'N/A')} | VIX: {us_regime.get('vix')} | Note: {
         },
     }
     resp = post_gemini_with_retry(endpoint, body, max_retries=3, timeout=90)
-    if not resp.ok:
-        print(f"Gemini API error ({resp.status_code}) on model '{model_name}': {resp.text[:500]}")
-    if not resp.ok:
+    if resp is None or not resp.ok:
         print('Skipping LLM Top 10 for this run so the dashboard build still succeeds.')
         return []
     data = resp.json()
@@ -225,8 +223,8 @@ def main() -> None:
 
     enrichment = load_enrichment_bundle(Path("docs"))
     en_stocks = enrichment.get("stock_enrichment", {}).get("stocks", {})
-    heatmap_txt = format_sector_heatmap_text(enrichment.get("sector_heatmap", {}))
-    alerts_txt = format_watchlist_alerts_text(enrichment.get("watchlist_alerts", {}))
+    heatmap_txt = format_sector_heatmap_text(Path("docs"))
+    alerts_txt = format_watchlist_alerts_text(Path("docs"))
 
     india_report = find_report(Path("data"), target_date)
     us_report = find_report(Path("data_us"), target_date)

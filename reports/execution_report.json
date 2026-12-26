@@ -1,0 +1,213 @@
+{
+  "directory": "C:\\Users\\91961\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{5f75e2c3-2ea0-4e4a-bd08-703666d8ac69}\\Temp\\stockanalysis-run-7xnlgpsd",
+  "results": [
+    {
+      "script": "walk_forward_validate.py",
+      "args": [],
+      "status": "ok",
+      "seconds": 1.3,
+      "log": "C:\\Users\\91961\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{5f75e2c3-2ea0-4e4a-bd08-703666d8ac69}\\Temp\\stockanalysis-run-7xnlgpsd\\00-walk_forward_validate.py.log"
+    },
+    {
+      "script": "backtest_30d_both.py",
+      "args": [],
+      "status": "ok",
+      "seconds": 1.3,
+      "log": "C:\\Users\\91961\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{5f75e2c3-2ea0-4e4a-bd08-703666d8ac69}\\Temp\\stockanalysis-run-7xnlgpsd\\01-backtest_30d_both.py.log"
+    },
+    {
+      "script": "build_dashboard.py",
+      "args": [],
+      "status": "failed",
+      "seconds": 1.2,
+      "log": "C:\\Users\\91961\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{5f75e2c3-2ea0-4e4a-bd08-703666d8ac69}\\Temp\\stockanalysis-run-7xnlgpsd\\02-build_dashboard.py.log"
+    },
+    {
+      "script": "tabbed_dashboard_builder.py",
+      "args": [],
+      "status": "ok",
+      "seconds": 1.3,
+      "log": "C:\\Users\\91961\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{5f75e2c3-2ea0-4e4a-bd08-703666d8ac69}\\Temp\\stockanalysis-run-7xnlgpsd\\03-tabbed_dashboard_builder.py.log"
+    },
+    {
+      "script": "phase1_learn_rules.py",
+      "args": [
+        "--universe",
+        "watchlist_sample.csv",
+        "--days",
+        "30",
+        "--sleep",
+        "0"
+      ],
+      "status": "ok",
+      "seconds": 10.0,
+      "log": "C:\\Users\\91961\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{5f75e2c3-2ea0-4e4a-bd08-703666d8ac69}\\Temp\\stockanalysis-run-7xnlgpsd\\04-phase1_learn_rules.py.log"
+    },
+    {
+      "script": "us_phase1_learn_rules.py",
+      "args": [
+        "--universe",
+        "us_watchlist_sample.csv",
+        "--days",
+        "30",
+        "--sleep",
+        "0"
+      ],
+      "status": "ok",
+      "seconds": 12.0,
+      "log": "C:\\Users\\91961\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{5f75e2c3-2ea0-4e4a-bd08-703666d8ac69}\\Temp\\stockanalysis-run-7xnlgpsd\\05-us_phase1_learn_rules.py.log"
+    },
+    {
+      "script": "run_phase1_1000.py",
+      "args": [
+        "--market",
+        "india",
+        "--universe",
+        "watchlist_sample.csv",
+        "--max-stocks",
+        "1",
+        "--workers",
+        "1"
+      ],
+      "status": "failed",
+      "seconds": 1.8,
+      "log": "C:\\Users\\91961\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{5f75e2c3-2ea0-4e4a-bd08-703666d8ac69}\\Temp\\stockanalysis-run-7xnlgpsd\\06-run_phase1_1000.py.log"
+    },
+    {
+      "script": "fetch_phase1_universe_1000.py",
+      "args": [],
+      "status": "ok",
+      "seconds": 1.2,
+      "log": "C:\\Users\\91961\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{5f75e2c3-2ea0-4e4a-bd08-703666d8ac69}\\Temp\\stockanalysis-run-7xnlgpsd\\07-fetch_phase1_universe_1000.py.log"
+    },
+    {
+      "script": "fetch_top100_watchlists.py",
+      "args": [],
+      "status": "ok",
+      "seconds": 1.3,
+      "log": "C:\\Users\\91961\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{5f75e2c3-2ea0-4e4a-bd08-703666d8ac69}\\Temp\\stockanalysis-run-7xnlgpsd\\08-fetch_top100_watchlists.py.log"
+    },
+    {
+      "script": "phase2_premarket_score.py",
+      "args": [
+        "--workers",
+        "2",
+        "--sleep",
+        "0"
+      ],
+      "status": "ok",
+      "seconds": 15.3,
+      "log": "C:\\Users\\91961\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{5f75e2c3-2ea0-4e4a-bd08-703666d8ac69}\\Temp\\stockanalysis-run-7xnlgpsd\\09-phase2_premarket_score.py.log"
+    },
+    {
+      "script": "us_phase2_premarket_score.py",
+      "args": [
+        "--workers",
+        "2",
+        "--sleep",
+        "0"
+      ],
+      "status": "ok",
+      "seconds": 10.1,
+      "log": "C:\\Users\\91961\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{5f75e2c3-2ea0-4e4a-bd08-703666d8ac69}\\Temp\\stockanalysis-run-7xnlgpsd\\10-us_phase2_premarket_score.py.log"
+    },
+    {
+      "script": "forward_validate.py",
+      "args": [
+        "capture",
+        "india"
+      ],
+      "status": "ok",
+      "seconds": 0.2,
+      "log": "C:\\Users\\91961\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{5f75e2c3-2ea0-4e4a-bd08-703666d8ac69}\\Temp\\stockanalysis-run-7xnlgpsd\\11-forward_validate.py.log"
+    },
+    {
+      "script": "forward_validate.py",
+      "args": [
+        "capture",
+        "us"
+      ],
+      "status": "ok",
+      "seconds": 0.2,
+      "log": "C:\\Users\\91961\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{5f75e2c3-2ea0-4e4a-bd08-703666d8ac69}\\Temp\\stockanalysis-run-7xnlgpsd\\12-forward_validate.py.log"
+    },
+    {
+      "script": "forward_validate.py",
+      "args": [
+        "grade"
+      ],
+      "status": "ok",
+      "seconds": 0.1,
+      "log": "C:\\Users\\91961\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{5f75e2c3-2ea0-4e4a-bd08-703666d8ac69}\\Temp\\stockanalysis-run-7xnlgpsd\\13-forward_validate.py.log"
+    },
+    {
+      "script": "track_performance.py",
+      "args": [],
+      "status": "ok",
+      "seconds": 24.6,
+      "log": "C:\\Users\\91961\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{5f75e2c3-2ea0-4e4a-bd08-703666d8ac69}\\Temp\\stockanalysis-run-7xnlgpsd\\14-track_performance.py.log"
+    },
+    {
+      "script": "enrich_fundamentals_and_sectors.py",
+      "args": [],
+      "status": "ok",
+      "seconds": 15.9,
+      "log": "C:\\Users\\91961\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{5f75e2c3-2ea0-4e4a-bd08-703666d8ac69}\\Temp\\stockanalysis-run-7xnlgpsd\\15-enrich_fundamentals_and_sectors.py.log"
+    },
+    {
+      "script": "official_earnings_check.py",
+      "args": [],
+      "status": "ok",
+      "seconds": 0.4,
+      "log": "C:\\Users\\91961\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{5f75e2c3-2ea0-4e4a-bd08-703666d8ac69}\\Temp\\stockanalysis-run-7xnlgpsd\\16-official_earnings_check.py.log"
+    },
+    {
+      "script": "news_trust_filter.py",
+      "args": [],
+      "status": "ok",
+      "seconds": 1.1,
+      "log": "C:\\Users\\91961\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{5f75e2c3-2ea0-4e4a-bd08-703666d8ac69}\\Temp\\stockanalysis-run-7xnlgpsd\\17-news_trust_filter.py.log"
+    },
+    {
+      "script": "phase1_llm_rule_refiner.py",
+      "args": [],
+      "status": "ok",
+      "seconds": 2.1,
+      "log": "C:\\Users\\91961\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{5f75e2c3-2ea0-4e4a-bd08-703666d8ac69}\\Temp\\stockanalysis-run-7xnlgpsd\\18-phase1_llm_rule_refiner.py.log"
+    },
+    {
+      "script": "llm_top10_news.py",
+      "args": [],
+      "status": "failed",
+      "seconds": 1.5,
+      "log": "C:\\Users\\91961\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{5f75e2c3-2ea0-4e4a-bd08-703666d8ac69}\\Temp\\stockanalysis-run-7xnlgpsd\\19-llm_top10_news.py.log"
+    },
+    {
+      "script": "test_30d_and_export.py",
+      "args": [],
+      "status": "ok",
+      "seconds": 2.0,
+      "log": "C:\\Users\\91961\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{5f75e2c3-2ea0-4e4a-bd08-703666d8ac69}\\Temp\\stockanalysis-run-7xnlgpsd\\20-test_30d_and_export.py.log"
+    },
+    {
+      "script": "sync_google_sheets.py",
+      "args": [],
+      "status": "ok",
+      "seconds": 0.1,
+      "log": "C:\\Users\\91961\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{5f75e2c3-2ea0-4e4a-bd08-703666d8ac69}\\Temp\\stockanalysis-run-7xnlgpsd\\21-sync_google_sheets.py.log"
+    },
+    {
+      "script": "tabbed_dashboard_builder.py",
+      "args": [],
+      "status": "ok",
+      "seconds": 1.2,
+      "log": "C:\\Users\\91961\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{5f75e2c3-2ea0-4e4a-bd08-703666d8ac69}\\Temp\\stockanalysis-run-7xnlgpsd\\22-tabbed_dashboard_builder.py.log"
+    }
+  ],
+  "skipped": [
+    "us_send_whatsapp.py: external message requires explicit authorization"
+  ],
+  "notes": [
+    "Live training limited to sample universes; credentials withheld from subprocesses."
+  ]
+}

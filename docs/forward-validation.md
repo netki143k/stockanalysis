@@ -1,0 +1,55 @@
+# Forward validation and Google Sheets
+
+The daily workflow captures same-day predictions before the market opens.
+Predictions and later outcomes are stored separately in
+`data/forward_predictions.jsonl` and `data/forward_outcomes.jsonl`.
+Repeated runs keep the first prediction for each market, date and symbol.
+Reports captured after the regular open are skipped. Holidays and unavailable
+prices remain ungraded.
+
+## Google Sheets
+
+1. Enable the Google Sheets API in a Google Cloud project and create a service
+   account with a JSON key.
+2. Create a spreadsheet and share it with the service account email as Editor.
+3. In the repository's GitHub Actions secrets, add
+   `GOOGLE_SHEETS_SPREADSHEET_ID` (the ID from the spreadsheet URL) and
+   `GOOGLE_SHEETS_SERVICE_ACCOUNT_JSON` (the complete service account JSON).
+4. Run the Daily Stock Dashboard workflow. It creates or updates
+   `StockAnalysis_Predictions`, `StockAnalysis_Outcomes` and
+   `StockAnalysis_Summary` in that spreadsheet.
+
+The workflow skips syncing when either secret is missing. Keep the JSON key
+private and out of the repository. Sync publishes the ledger columns listed in
+`sync_google_sheets.py` to the configured spreadsheet. The local ledger remains
+the source of truth. Existing cells in those dedicated tabs are updated.
+
+For a local sync, install `requirements-sheets.txt`, set the same two
+environment variables and run `python sync_google_sheets.py`.
+
+## Validation
+
+```powershell
+python forward_validate.py capture india
+python forward_validate.py capture us
+python forward_validate.py grade
+python walk_forward_validate.py
+python -m unittest discover -s tests -v
+```
+
+Forward trading returns use regular-session open to close, with fixed estimated
+round-trip costs of 0.20% for India and 0.05% for the US. These are assumptions.
+Actual fills and slippage can differ. The benchmark uses the same session.
+Forecast MAE compares the existing close-to-close forecast target with
+close-to-close returns. It is separate from the trading-return metric.
+
+The historical walk-forward command evaluates a category/sentiment mean model
+against a historical mean baseline in monthly expanding windows. It excludes
+articles published after the session open and saves results under
+`reports/walk_forward`. It is exploratory. Historical publication timestamps
+do not establish when the feed was actually observed, and this model does not
+replay the full live scoring pipeline. The last month is flagged for holdout
+review. Once inspected or used for tuning, it is no longer an untouched test.
+
+Forward results are the stronger evidence for the live pipeline. Track them
+over time before drawing conclusions about predictive accuracy.
