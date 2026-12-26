@@ -7,27 +7,38 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from stock_core.forward_validation import (
-    MARKETS, append_unique, capture_rows, model_version, read_jsonl, session_outcome,
+    MARKETS, append_unique, capture_rows, code_version, model_version, read_jsonl, session_outcome,
 )
+from stock_core.forward_comparison import compare_models
+from stock_core.price_report import write_price_report
 
 PREDICTIONS = Path("data/forward_predictions.jsonl")
 OUTCOMES = Path("data/forward_outcomes.jsonl")
+PRICE_REPORT = Path("data/forward_price_report.csv")
 
 
-def capture(market):
+def capture(market, report_dir=None):
     zone = ZoneInfo(MARKETS[market][0])
     now = dt.datetime.now(dt.timezone.utc)
     day = now.astimezone(zone).date()
     directory = Path("data" if market == "india" else "data_us")
-    report = directory / f"premarket_report_{day}.csv"
+    report = (Path(report_dir) if report_dir else directory) / f"premarket_report_{day}.csv"
     if not report.exists():
-        print(f"[{market}] No report for {day}")
-        return
+        print(f"[{market}] Capture skipped: no report for {day}")
+        return False
     with report.open(encoding="utf-8-sig", newline="") as stream:
         rows = capture_rows(market, day, csv.DictReader(stream),
-                            model_version(directory / "learned_rules.json"), now)
+                            model_version(directory / "learned_rules.json"), now, code_version(market))
     count = append_unique(PREDICTIONS, rows, "id")
-    print(f"[{market}] Recorded {count} new pre-market predictions ({len(rows)} eligible)")
+    write_price_report(PREDICTIONS, OUTCOMES, PRICE_REPORT)
+    valid = sum(r["quality_status"] == "valid" for r in rows)
+    print(f"[{market}] Recorded {count} new predictions; {valid}/{len(rows)} quality-valid")
+    if not rows:
+        print(f"[{market}] Capture skipped: outside same-day pre-market window or empty report; UTC={now.isoformat()}")
+    if valid < len(rows):
+        reasons = sorted({r["quality_reason"] for r in rows if r["quality_reason"]})
+        print(f"[{market}] Excluded from grading: {', '.join(reasons)}")
+    return valid > 0
 
 
 def price_maps(symbols, start, end):
@@ -56,7 +67,8 @@ def grade():
     graded = {row["id"] for row in read_jsonl(OUTCOMES)}
     now = dt.datetime.now(dt.timezone.utc)
     pending = [p for p in predictions if p["id"] not in graded
-               and dt.date.fromisoformat(p["date"]) < now.date()]
+               and p.get("quality_status") == "valid"
+               and dt.date.fromisoformat(p["date"]) <= now.date()]
     results = []
     cache = {}
     if pending:
@@ -73,6 +85,7 @@ def grade():
         if outcome is not None:
             results.append(outcome)
     append_unique(OUTCOMES, results, "id")
+    write_price_report(PREDICTIONS, OUTCOMES, PRICE_REPORT)
     outcomes = read_jsonl(OUTCOMES)
     summary = {"updated_utc": now.isoformat(), "markets": {}}
     for market in MARKETS:
@@ -84,6 +97,8 @@ def grade():
                   if r["predicted_pct"] is not None and r.get("forecast_actual_pct") is not None]
         summary["markets"][market] = {
             "captured": sum(p["market"] == market for p in predictions),
+            "quality_excluded": sum(p["market"] == market and p.get("quality_status") != "valid"
+                                    for p in predictions),
             "graded": len(rows), "buy_count": len(buys),
             "buy_net_win_rate_pct": average([100.0 * (r["net_pct"] > 0) for r in buys]),
             "buy_avg_net_pct": average([r["net_pct"] for r in buys]),
@@ -93,6 +108,9 @@ def grade():
     path = Path("docs/forward_validation.json")
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(summary, indent=2), encoding="utf-8")
+    comparison = compare_models(predictions, outcomes)
+    comparison["updated_utc"] = now.isoformat()
+    Path("docs/forward_comparison.json").write_text(json.dumps(comparison, indent=2), encoding="utf-8")
     print(json.dumps(summary, indent=2))
 
 
@@ -101,6 +119,9 @@ if __name__ == "__main__":
     sub = parser.add_subparsers(dest="command", required=True)
     cap = sub.add_parser("capture")
     cap.add_argument("market", choices=MARKETS)
+    cap.add_argument("--report-dir")
     sub.add_parser("grade")
     args = parser.parse_args()
-    capture(args.market) if args.command == "capture" else grade()
+    if args.command == "capture":
+        raise SystemExit(0 if capture(args.market, args.report_dir) else 1)
+    grade()

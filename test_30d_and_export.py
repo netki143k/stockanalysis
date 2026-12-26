@@ -80,7 +80,10 @@ ROUND_TRIP_COST_PCT = {
 def _load_market_df(csv_path: Path, market_label: str) -> Tuple[pd.DataFrame, str]:
     if not csv_path.exists():
         return pd.DataFrame(), f"Missing {csv_path}"
-    df = pd.read_csv(csv_path)
+    try:
+        df = pd.read_csv(csv_path)
+    except pd.errors.EmptyDataError:
+        return pd.DataFrame(), f"Empty {csv_path}"
     if df.empty:
         return pd.DataFrame(), f"Empty {csv_path}"
 

@@ -116,6 +116,7 @@ def analyze_stock(row, articles, snaps, rule_lookup, regime, analyzer, policy, p
         "atr14": atr14,
         "rsi14": rsi14,
         "dma50": snap.get("dma50"),
+        "ret_5d_pct": snap.get("ret_5d_pct"),
         "trend_status": "UP" if trend_ok is True else ("DOWN" if trend_ok is False else "N/A"),
         "news_count": len(sentiments),
         "noise_skipped": noise_skipped,

@@ -60,6 +60,9 @@ def run_market(name: str, events_path: Path, out_path: Path, min_samples: int = 
 
     df["_dt"] = pd.to_datetime(df[date_col], errors="coerce").dt.date
     df = df.dropna(subset=["_dt", ret_col]).copy()
+    if df.empty:
+        print(f"[{name}] No dated returns in {events_path}")
+        return
     max_dt = df["_dt"].max()
     cutoff = max_dt - dt.timedelta(days=30)
 
@@ -137,7 +140,10 @@ def run_market(name: str, events_path: Path, out_path: Path, min_samples: int = 
             "headline": headline,
         })
 
-    res = pd.DataFrame(out_rows)
+    res = pd.DataFrame(out_rows, columns=[
+        "date", "symbol", "prev_day_close", "day0_close", "category", "sentiment_bucket",
+        "score", "rating", "pred_1d_pct", "actual_1d_pct", "error_pct", "headline",
+    ])
     if not res.empty:
         res = unique_stock_days(res)
     res.to_csv(out_path, index=False)

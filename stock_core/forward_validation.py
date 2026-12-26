@@ -37,7 +37,20 @@ def model_version(rules_path):
     return hashlib.sha256(Path(rules_path).read_bytes()).hexdigest()[:16]
 
 
-def capture_rows(market, report_date, records, version, now):
+def code_version(market):
+    paths = [
+        Path("phase2_premarket_score.py" if market == "india" else "us_phase2_premarket_score.py"),
+        Path("phase1_learn_rules.py" if market == "india" else "us_phase1_learn_rules.py"),
+        Path("stock_core/stock_analysis.py"), Path("stock_core/rating.py"),
+        Path("stock_core/market_metrics.py"),
+    ]
+    digest = hashlib.sha256()
+    for path in paths:
+        digest.update(path.read_bytes())
+    return digest.hexdigest()[:16]
+
+
+def capture_rows(market, report_date, records, version, now, code_hash=None):
     zone, opening, _, _, _ = MARKETS[market]
     if now.tzinfo is None:
         raise ValueError("Prediction timestamp must include a timezone")
@@ -57,13 +70,36 @@ def capture_rows(market, report_date, records, version, now):
                 return value if math.isfinite(value) else None
             except (KeyError, ValueError, TypeError):
                 return None
+        quality = []
+        price_field = "last_close_inr" if market == "india" else "last_close_usd"
+        if number(price_field) is None or number(price_field) <= 0:
+            quality.append("missing_price")
+        if not number("news_count"):
+            quality.append("no_news")
+        if number("score") is None:
+            quality.append("missing_score")
+        identifier = f"{market}:{report_date.isoformat()}:{symbol}"
+        if quality:
+            # Preserve failed attempts without blocking a later valid capture.
+            identifier += f":excluded:{now.astimezone(dt.timezone.utc).isoformat()}"
+        reference = number(price_field)
+        predicted = number("expected_move_pct")
         rows.append({
-            "id": f"{market}:{report_date.isoformat()}:{symbol}",
+            "id": identifier,
             "market": market, "date": report_date.isoformat(), "symbol": symbol,
             "captured_at": now.astimezone(dt.timezone.utc).isoformat(),
             "rules_hash": version, "score": number("score"),
+            "code_hash": code_hash,
             "rating": str(record.get("rating", "")),
-            "predicted_pct": number("expected_move_pct"),
+            "predicted_pct": predicted,
+            "currency": "INR" if market == "india" else "USD",
+            "reference_close": reference,
+            "predicted_close": round(reference * (1 + predicted / 100), 4)
+                               if reference and reference > 0 and predicted is not None else None,
+            "quality_status": "valid" if not quality else "excluded",
+            "quality_reason": ",".join(quality),
+            "momentum_5d_pct": number("ret_5d_pct"),
+            "sentiment": number("avg_sentiment"),
         })
     return rows
 
@@ -104,6 +140,8 @@ def session_outcome(prediction, prices, benchmark, now):
             "date": prediction["date"], "symbol": prediction["symbol"],
             "rating": prediction["rating"], "score": prediction["score"],
             "predicted_pct": prediction["predicted_pct"],
+            "session_open": round(op, 4), "actual_close": round(close, 4),
+            "previous_close": round(previous, 4) if previous else None,
             "forecast_actual_pct": round(forecast_actual, 6) if forecast_actual is not None else None,
             "gross_pct": round(gross, 6), "net_pct": round(gross - cost, 6),
             "benchmark_pct": round(bench, 6), "cost_pct": cost,

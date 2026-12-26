@@ -53,3 +53,39 @@ review. Once inspected or used for tuning, it is no longer an untouched test.
 
 Forward results are the stronger evidence for the live pipeline. Track them
 over time before drawing conclusions about predictive accuracy.
+
+## Scheduled capture and model comparisons
+
+The Forward Prediction Validation workflow runs India at 08:00 IST and the US
+at 08:30 EDT / 07:30 EST on weekdays. GitHub may delay scheduled runs. It grades
+completed sessions at 22:45 UTC. You can also run the workflow manually with
+India, US or grade selected. Capture after the regular open is rejected.
+
+Scoring uses the committed top-100 watchlists and live data. Missing prices,
+news or scores are recorded as excluded and do not count toward performance.
+Check the workflow logs if a market has no valid captures. Refresh the
+watchlists through the daily dashboard workflow when needed.
+
+The comparison uses the current score as champion and ranks the same eligible
+universe by five-day momentum, news sentiment and deterministic random order
+as baselines. Each selects the top 10. A session is included only when all
+eligible candidates have outcomes. Results appear in
+`docs/forward_comparison.json` and the `StockAnalysis_Comparisons` Sheets tab
+when sync is configured. The paired interval uses a five-session block
+bootstrap and is shown after 20 complete sessions. It is exploratory.
+No model is automatically promoted. Review results over longer periods and
+different market conditions before changing the scoring policy.
+
+## Daily price report
+
+The capture step writes `data/forward_price_report.csv` and, when configured,
+publishes `StockAnalysis_PriceReport` in Google Sheets. Before the open it shows
+the last available reference close, the model's estimated closing price
+(`reference close × (1 + predicted percent / 100)`), rating and score.
+The actual close is blank and the status is PENDING.
+
+After the session, grading fills in the observed open, previous close, actual
+close, actual close-to-close change and price error. Absolute error is measured
+as a percentage of the actual close. EXCLUDED rows failed data-quality checks.
+The report retains the original forecast for comparison. A reference close can
+be stale if the data provider has not updated.
