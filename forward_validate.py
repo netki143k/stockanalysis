@@ -1,0 +1,106 @@
+"""Capture or grade forward predictions without changing the scoring scripts."""
+import argparse
+import csv
+import datetime as dt
+import json
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+from stock_core.forward_validation import (
+    MARKETS, append_unique, capture_rows, model_version, read_jsonl, session_outcome,
+)
+
+PREDICTIONS = Path("data/forward_predictions.jsonl")
+OUTCOMES = Path("data/forward_outcomes.jsonl")
+
+
+def capture(market):
+    zone = ZoneInfo(MARKETS[market][0])
+    now = dt.datetime.now(dt.timezone.utc)
+    day = now.astimezone(zone).date()
+    directory = Path("data" if market == "india" else "data_us")
+    report = directory / f"premarket_report_{day}.csv"
+    if not report.exists():
+        print(f"[{market}] No report for {day}")
+        return
+    with report.open(encoding="utf-8-sig", newline="") as stream:
+        rows = capture_rows(market, day, csv.DictReader(stream),
+                            model_version(directory / "learned_rules.json"), now)
+    count = append_unique(PREDICTIONS, rows, "id")
+    print(f"[{market}] Recorded {count} new pre-market predictions ({len(rows)} eligible)")
+
+
+def price_maps(symbols, start, end):
+    import yfinance as yf
+
+    result = {symbol: {} for symbol in symbols}
+    try:
+        frame = yf.download(symbols, start=str(start), end=str(end), group_by="ticker",
+                            auto_adjust=False, progress=False)
+        if frame.empty:
+            return result
+        for symbol in symbols:
+            try:
+                part = frame[symbol] if getattr(frame.columns, "nlevels", 1) > 1 else frame
+                result[symbol] = {index.date(): (row["Open"], row["Close"])
+                                  for index, row in part.iterrows()}
+            except (KeyError, TypeError):
+                continue
+    except Exception as exc:
+        print(f"Price data unavailable: {exc}")
+    return result
+
+
+def grade():
+    predictions = read_jsonl(PREDICTIONS)
+    graded = {row["id"] for row in read_jsonl(OUTCOMES)}
+    now = dt.datetime.now(dt.timezone.utc)
+    pending = [p for p in predictions if p["id"] not in graded
+               and dt.date.fromisoformat(p["date"]) < now.date()]
+    results = []
+    cache = {}
+    if pending:
+        start = min(dt.date.fromisoformat(p["date"]) for p in pending) - dt.timedelta(days=10)
+        end = max(dt.date.fromisoformat(p["date"]) for p in pending) + dt.timedelta(days=1)
+        symbols = sorted({p["symbol"] for p in pending} |
+                         {MARKETS[p["market"]][3] for p in pending})
+        for offset in range(0, len(symbols), 100):
+            cache.update(price_maps(symbols[offset:offset + 100], start, end))
+    for p in pending:
+        day = dt.date.fromisoformat(p["date"])
+        benchmark = MARKETS[p["market"]][3]
+        outcome = session_outcome(p, cache.get(p["symbol"], {}), cache.get(benchmark, {}), now)
+        if outcome is not None:
+            results.append(outcome)
+    append_unique(OUTCOMES, results, "id")
+    outcomes = read_jsonl(OUTCOMES)
+    summary = {"updated_utc": now.isoformat(), "markets": {}}
+    for market in MARKETS:
+        rows = [r for r in outcomes if r["market"] == market]
+        buys = [r for r in rows if r["rating"] in ("BUY", "STRONG BUY")]
+        def average(values):
+            return round(sum(values) / len(values), 4) if values else None
+        errors = [abs(r["predicted_pct"] - r["forecast_actual_pct"]) for r in rows
+                  if r["predicted_pct"] is not None and r.get("forecast_actual_pct") is not None]
+        summary["markets"][market] = {
+            "captured": sum(p["market"] == market for p in predictions),
+            "graded": len(rows), "buy_count": len(buys),
+            "buy_net_win_rate_pct": average([100.0 * (r["net_pct"] > 0) for r in buys]),
+            "buy_avg_net_pct": average([r["net_pct"] for r in buys]),
+            "buy_avg_excess_pct": average([r["net_pct"] - r["benchmark_pct"] for r in buys]),
+            "mae_pct": average(errors),
+        }
+    path = Path("docs/forward_validation.json")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(summary, indent=2), encoding="utf-8")
+    print(json.dumps(summary, indent=2))
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    sub = parser.add_subparsers(dest="command", required=True)
+    cap = sub.add_parser("capture")
+    cap.add_argument("market", choices=MARKETS)
+    sub.add_parser("grade")
+    args = parser.parse_args()
+    capture(args.market) if args.command == "capture" else grade()

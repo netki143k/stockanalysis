@@ -1,0 +1,110 @@
+"""File-backed, timestamped prediction ledger and session-return evaluation."""
+import datetime as dt
+import hashlib
+import json
+import math
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+MARKETS = {
+    "india": ("Asia/Kolkata", dt.time(9, 15), dt.time(15, 30), "^NSEI", 0.20),
+    "us": ("America/New_York", dt.time(9, 30), dt.time(16), "^GSPC", 0.05),
+}
+
+
+def read_jsonl(path):
+    path = Path(path)
+    if not path.exists():
+        return []
+    return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+
+
+def append_unique(path, rows, key):
+    path = Path(path)
+    existing = {row[key] for row in read_jsonl(path)}
+    path.parent.mkdir(parents=True, exist_ok=True)
+    added = 0
+    with path.open("a", encoding="utf-8") as stream:
+        for row in rows:
+            if row[key] not in existing:
+                stream.write(json.dumps(row, allow_nan=False, sort_keys=True) + "\n")
+                existing.add(row[key])
+                added += 1
+    return added
+
+
+def model_version(rules_path):
+    return hashlib.sha256(Path(rules_path).read_bytes()).hexdigest()[:16]
+
+
+def capture_rows(market, report_date, records, version, now):
+    zone, opening, _, _, _ = MARKETS[market]
+    if now.tzinfo is None:
+        raise ValueError("Prediction timestamp must include a timezone")
+    local = now.astimezone(ZoneInfo(zone))
+    # Only record same-day, weekday pre-market reports. Holidays remain pending
+    # until a matching market session exists.
+    if local.date() != report_date or local.weekday() >= 5 or not dt.time(6) <= local.time() < opening:
+        return []
+    rows = []
+    for record in records:
+        symbol = str(record.get("symbol", "")).strip().upper()
+        if not symbol:
+            continue
+        def number(name):
+            try:
+                value = float(record[name])
+                return value if math.isfinite(value) else None
+            except (KeyError, ValueError, TypeError):
+                return None
+        rows.append({
+            "id": f"{market}:{report_date.isoformat()}:{symbol}",
+            "market": market, "date": report_date.isoformat(), "symbol": symbol,
+            "captured_at": now.astimezone(dt.timezone.utc).isoformat(),
+            "rules_hash": version, "score": number("score"),
+            "rating": str(record.get("rating", "")),
+            "predicted_pct": number("expected_move_pct"),
+        })
+    return rows
+
+
+def session_outcome(prediction, prices, benchmark, now):
+    """Grade the exact predicted session at open-to-close, after it ends.
+
+    Prices and benchmark are date-keyed maps of (open, close). Missing sessions
+    are left ungraded, including exchange holidays.
+    """
+    zone, _, closing, _, cost = MARKETS[prediction["market"]]
+    day = dt.date.fromisoformat(prediction["date"])
+    end = dt.datetime.combine(day, closing, ZoneInfo(zone))
+    if now.tzinfo is None or now < end + dt.timedelta(minutes=20):
+        return None
+    if day not in prices or day not in benchmark:
+        return None
+    try:
+        op, close = map(float, prices[day])
+        bop, bclose = map(float, benchmark[day])
+        if not all(math.isfinite(v) and v > 0 for v in (op, close, bop, bclose)):
+            return None
+    except (ValueError, TypeError):
+        return None
+    gross = (close / op - 1) * 100
+    bench = (bclose / bop - 1) * 100
+    previous = None
+    for prior_day in sorted((d for d in prices if d < day), reverse=True):
+        try:
+            value = float(prices[prior_day][1])
+            if math.isfinite(value) and value > 0:
+                previous = value
+                break
+        except (TypeError, ValueError, IndexError):
+            continue
+    forecast_actual = (close / previous - 1) * 100 if previous else None
+    return {"id": prediction["id"], "market": prediction["market"],
+            "date": prediction["date"], "symbol": prediction["symbol"],
+            "rating": prediction["rating"], "score": prediction["score"],
+            "predicted_pct": prediction["predicted_pct"],
+            "forecast_actual_pct": round(forecast_actual, 6) if forecast_actual is not None else None,
+            "gross_pct": round(gross, 6), "net_pct": round(gross - cost, 6),
+            "benchmark_pct": round(bench, 6), "cost_pct": cost,
+            "graded_at": now.astimezone(dt.timezone.utc).isoformat()}

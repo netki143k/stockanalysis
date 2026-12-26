@@ -1,0 +1,1 @@
+"""Shared stock research components."""

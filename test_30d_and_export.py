@@ -25,6 +25,8 @@ from typing import Dict, List, Optional, Tuple
 import numpy as np
 import pandas as pd
 
+from signal_dedup import unique_stock_days
+
 try:
     import yfinance as yf
 except Exception:
@@ -88,14 +90,17 @@ def _load_market_df(csv_path: Path, market_label: str) -> Tuple[pd.DataFrame, st
     actual_col = _pick_col(df, ["actual_1d", "actual_1d_pct", "actual_ret_1d", "actual", "ret_1d_pct", "ret_1d"])
     pred_col = _pick_col(df, ["pred_1d", "pred_1d_pct", "predicted_1d", "predicted", "pred"])
     headline_col = _pick_col(df, ["headline", "title", "news"])
+    score_col = _pick_col(df, ["score"])
 
-    if not actual_col or not verdict_col:
+    if not actual_col or not verdict_col or not date_col or not sym_col:
         return pd.DataFrame(), f"Required columns not found in {csv_path}: cols={list(df.columns)}"
 
     out = pd.DataFrame()
     out["market"] = [market_label] * len(df)
     out["date"] = pd.to_datetime(df[date_col], errors="coerce").dt.strftime("%Y-%m-%d") if date_col else ""
-    out["symbol"] = df[sym_col].astype(str) if sym_col else "UNKNOWN"
+    out["symbol"] = df[sym_col].fillna("").astype(str)
+    if score_col:
+        out["score"] = pd.to_numeric(df[score_col], errors="coerce")
     out["verdict"] = df[verdict_col].map(_normalize_verdict)
     out["actual_1d_pct"] = pd.to_numeric(df[actual_col], errors="coerce")
     out["pred_1d_pct"] = pd.to_numeric(df[pred_col], errors="coerce") if pred_col else np.nan
@@ -103,9 +108,9 @@ def _load_market_df(csv_path: Path, market_label: str) -> Tuple[pd.DataFrame, st
 
     out = out.dropna(subset=["actual_1d_pct"]).copy()
     # Keep values in % (if CSV stored decimals like 0.012 instead of 1.2, auto-scale)
-    if not out.empty and out["actual_1d_pct"].abs().median() < 0.15 and out["actual_1d_pct"].abs().max() < 1.0:
+    if not actual_col.lower().endswith("_pct") and not out.empty and out["actual_1d_pct"].abs().median() < 0.15 and out["actual_1d_pct"].abs().max() < 1.0:
         out["actual_1d_pct"] = out["actual_1d_pct"] * 100.0
-    if pred_col and not out["pred_1d_pct"].dropna().empty:
+    if pred_col and not pred_col.lower().endswith("_pct") and not out["pred_1d_pct"].dropna().empty:
         if out["pred_1d_pct"].abs().median() < 0.15 and out["pred_1d_pct"].abs().max() < 1.0:
             out["pred_1d_pct"] = out["pred_1d_pct"] * 100.0
 
@@ -117,10 +122,11 @@ def _load_market_df(csv_path: Path, market_label: str) -> Tuple[pd.DataFrame, st
             cutoff = (end_d - dt.timedelta(days=90)).isoformat()
             out = out[out["date"] >= cutoff].copy()
 
-    return out.reset_index(drop=True), ""
+    return unique_stock_days(out), ""
 
 
 def _summarize_market(df: pd.DataFrame, market_label: str, bench_ticker: str) -> Dict:
+    df = unique_stock_days(df)
     if df.empty:
         return {"market": market_label, "status": "NO_DATA", "total": 0}
 
@@ -184,7 +190,7 @@ def _summarize_market(df: pd.DataFrame, market_label: str, bench_ticker: str) ->
     bench_rets = []
     for d in valid_dates:
         day_buys = buys[buys["date"] == d]
-        day_ret = float(day_buys["actual_1d_pct"].mean()) if not day_buys.empty else 0.0
+        day_ret = float(day_buys["net_1d_pct"].mean()) if not day_buys.empty else 0.0
         b_ret = bench_map.get(d, 0.0)
         bench_rets.append(b_ret)
         cum_buy *= (1.0 + day_ret / 100.0)
@@ -329,8 +335,8 @@ def _render_market_section(m: Dict) -> str:
 def build_backtest_scorecard_html(data: Dict) -> str:
     return (
         '<section style="margin:20px auto;max-width:1040px;font-family:system-ui,-apple-system,sans-serif;padding:0 12px;">'
-        '<h1 style="margin:0 0 4px;font-size:22px;">Last 30 Days — Local Test Results (India + US)</h1>'
-        f'<p style="margin:0;font-size:12.5px;color:#6b7280;">Updated {html.escape(str(data.get("updated_utc","")))} · Equal-weight 1-day simulation before brokerage/taxes.</p>'
+        '<h1 style="margin:0 0 4px;font-size:22px;">Local Test Results (India + US)</h1>'
+        f'<p style="margin:0;font-size:12.5px;color:#6b7280;">Updated {html.escape(str(data.get("updated_utc","")))} · Equal-weight 1-day simulation after estimated trading costs.</p>'
         + _render_market_section(data.get("india") or {})
         + _render_market_section(data.get("us") or {})
         + '<p style="margin-top:16px;font-size:11px;color:#6b7280;">This is for informational purposes only. For financial advice, consult a professional.</p>'
@@ -370,9 +376,11 @@ def main() -> None:
         if m.get("status") == "OK":
             bv = m["verdicts"]["BUY"]
             av = m["verdicts"]["AVOID"]
+            buy_avg = bv["avg_actual_1d_pct"]
+            buy_avg_text = f"{buy_avg:+.2f}%" if buy_avg is not None else "N/A"
             print(
                 f"[{label}] {m['start_date']} -> {m['end_date']} | n={m['total']} | MAE={m['mae_pct']}% | "
-                f"BUY: n={bv['count']}, win={bv['hit_rate_pct']}%, avg1D={bv['avg_actual_1d_pct']:+.2f}% | "
+                f"BUY: n={bv['count']}, win={bv['hit_rate_pct']}%, avg1D={buy_avg_text} | "
                 f"AVOID: n={av['count']}, acc={av['hit_rate_pct']}% | "
                 f"30D Cum BUY={m['buy_cum_return_pct']:+.2f}% vs Bench={m['bench_cum_return_pct']:+.2f}%"
             )

@@ -19,6 +19,8 @@ from typing import Dict, Tuple
 import numpy as np
 import pandas as pd
 
+from signal_dedup import unique_stock_days
+
 NOISE_PATTERNS = [
     r"\bstocks? to buy\b",
     r"\bvs\.?\b",
@@ -69,6 +71,10 @@ def run_market(name: str, events_path: Path, out_path: Path, min_samples: int = 
 
     # Learn rules strictly from training set
     rules: Dict[Tuple[str, str], Dict] = {}
+    # Multiple articles in the same category should not multiply a stock-day's weight.
+    if "symbol" in train.columns:
+        train = train.assign(symbol=train["symbol"].astype(str).str.strip().str.upper())
+        train = train.drop_duplicates(["symbol", "_dt", "category", "sentiment_bucket"])
     for (cat, bucket), grp in train.groupby(["category", "sentiment_bucket"]):
         vals = grp[ret_col].dropna()
         if len(vals) < min_samples:
@@ -132,6 +138,8 @@ def run_market(name: str, events_path: Path, out_path: Path, min_samples: int = 
         })
 
     res = pd.DataFrame(out_rows)
+    if not res.empty:
+        res = unique_stock_days(res)
     res.to_csv(out_path, index=False)
 
     print(f"\n=== {name} 30-DAY OUT-OF-SAMPLE TEST ===")

@@ -27,6 +27,10 @@ import feedparser
 import numpy as np
 import pandas as pd
 import yfinance as yf
+
+from stock_core.rule_learning import (
+    compute_price_effects, derive_rule_rows, normalize_headline, sentiment_bucket,
+)
 from vaderSentiment.vaderSentiment import SentimentIntensityAnalyzer
 
 IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
@@ -98,21 +102,8 @@ def score_sentiment(analyzer: SentimentIntensityAnalyzer, text: str) -> float:
     return float(max(-1.0, min(1.0, base + boost * 0.5)))
 
 
-def sentiment_bucket(score: float) -> str:
-    if score >= 0.50:
-        return "Strong Positive"
-    if score >= 0.15:
-        return "Mild Positive"
-    if score > -0.15:
-        return "Neutral"
-    if score > -0.50:
-        return "Mild Negative"
-    return "Strong Negative"
 
 
-def normalize_headline(title: str) -> str:
-    title = re.sub(r"\s+-\s+[^-]+$", "", title).strip().lower()
-    return re.sub(r"[^a-z0-9\s]", "", title)
 
 
 def build_monthly_windows(days: int) -> List[Tuple[dt.date, dt.date]]:
@@ -164,59 +155,6 @@ def align_to_trading_day(
     return None
 
 
-def compute_price_effects(
-    stock_df: pd.DataFrame,
-    bench_df: pd.DataFrame,
-    day0_idx: int,
-    trading_dates: List[dt.date],
-) -> Optional[Dict[str, float]]:
-    if day0_idx <= 0 or day0_idx >= len(trading_dates):
-        return None
-    d_prev = trading_dates[day0_idx - 1]
-    d0 = trading_dates[day0_idx]
-    if d_prev not in stock_df.index or d0 not in stock_df.index:
-        return None
-
-    prev_close = float(stock_df.loc[d_prev, "Close"])
-    open0 = float(stock_df.loc[d0, "Open"])
-    close0 = float(stock_df.loc[d0, "Close"])
-    if prev_close <= 0:
-        return None
-
-    gap_pct = (open0 - prev_close) / prev_close * 100.0
-    ret_1d = (close0 - prev_close) / prev_close * 100.0
-
-    bench_1d = 0.0
-    if d_prev in bench_df.index and d0 in bench_df.index:
-        b_prev = float(bench_df.loc[d_prev, "Close"])
-        b_cur = float(bench_df.loc[d0, "Close"])
-        if b_prev > 0:
-            bench_1d = (b_cur - b_prev) / b_prev * 100.0
-
-    abn_1d = ret_1d - bench_1d
-
-    ret_3d = np.nan
-    abn_3d = np.nan
-    if day0_idx + 2 < len(trading_dates):
-        d3 = trading_dates[day0_idx + 2]
-        if d3 in stock_df.index:
-            close3 = float(stock_df.loc[d3, "Close"])
-            ret_3d = (close3 - prev_close) / prev_close * 100.0
-            if d_prev in bench_df.index and d3 in bench_df.index:
-                b_prev = float(bench_df.loc[d_prev, "Close"])
-                b3 = float(bench_df.loc[d3, "Close"])
-                if b_prev > 0:
-                    abn_3d = ret_3d - ((b3 - b_prev) / b_prev * 100.0)
-
-    return {
-        "prev_day_close": round(prev_close, 2),
-        "day0_close": round(close0, 2),
-        "gap_pct": round(gap_pct, 3),
-        "ret_1d_pct": round(ret_1d, 3),
-        "abn_1d_pct": round(abn_1d, 3),
-        "ret_3d_pct": round(float(ret_3d), 3) if not np.isnan(ret_3d) else None,
-        "abn_3d_pct": round(float(abn_3d), 3) if not np.isnan(abn_3d) else None,
-    }
 
 
 def download_prices(symbols: List[str], days: int) -> Tuple[Dict[str, pd.DataFrame], pd.DataFrame]:
@@ -241,44 +179,7 @@ def download_prices(symbols: List[str], days: int) -> Tuple[Dict[str, pd.DataFra
 
 
 def derive_rules(events_df: pd.DataFrame, min_samples: int = 5) -> Dict:
-    rules = []
-    grouped = events_df.groupby(["category", "sentiment_bucket"])
-    for (cat, bucket), grp in grouped:
-        n = len(grp)
-        if n < min_samples:
-            continue
-        avg_gap = float(grp["gap_pct"].mean())
-        avg_1d = float(grp["ret_1d_pct"].mean())
-        med_1d = float(grp["ret_1d_pct"].median())
-        p75_1d = float(grp["ret_1d_pct"].quantile(0.75))
-        avg_abn_1d = float(grp["abn_1d_pct"].mean())
-        win_rate_pos = float((grp["ret_1d_pct"] > 0).mean() * 100.0)
-        win_rate_neg = float((grp["ret_1d_pct"] < 0).mean() * 100.0)
-
-        if bucket in ("Strong Positive", "Mild Positive"):
-            direction = "BULLISH" if avg_1d > 0.25 else "NEUTRAL"
-            win_rate = win_rate_pos
-        elif bucket in ("Strong Negative", "Mild Negative"):
-            direction = "BEARISH" if avg_1d < -0.25 else "NEUTRAL"
-            win_rate = win_rate_neg
-        else:
-            direction = "NEUTRAL"
-            win_rate = max(win_rate_pos, win_rate_neg)
-
-        rules.append({
-            "category": cat,
-            "sentiment_bucket": bucket,
-            "direction": direction,
-            "samples": int(n),
-            "avg_gap_pct": round(avg_gap, 2),
-            "avg_1d_pct": round(avg_1d, 2),
-            "median_1d_pct": round(med_1d, 2),
-            "p75_1d_pct": round(p75_1d, 2),
-            "avg_abn_1d_pct": round(avg_abn_1d, 2),
-            "win_rate_pct": round(win_rate, 1),
-        })
-
-    rules.sort(key=lambda r: (r["direction"] == "BULLISH", r["avg_1d_pct"]), reverse=True)
+    rules = derive_rule_rows(events_df, min_samples)
     return {
         "generated_at": dt.datetime.now(IST).isoformat(),
         "total_events": int(len(events_df)),
