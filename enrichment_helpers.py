@@ -538,3 +538,39 @@ def build_simple_verdict_dashboard_html(docs_dir: Path = Path("docs")) -> str:
 # Backwards-compatible alias for the earlier detailed table helper
 def build_enrichment_panels_html(docs_dir: Path = Path("docs")) -> str:
     return build_simple_verdict_dashboard_html(docs_dir)
+
+
+# ── Backwards-compatible text formatters imported by llm_top10_news.py ──
+def format_sector_heatmap_text(docs_dir: Path = Path("docs")) -> str:
+    hm = _read_json(Path(docs_dir) / "sector_heatmap.json")
+    if not hm:
+        return ""
+    lines = ["=== SECTOR ROTATION & HEATMAP ==="]
+    for label, key in (("India", "india"), ("US", "us")):
+        block = hm.get(key) or {}
+        rot = block.get("rotation", "NEUTRAL")
+        secs = block.get("sectors") or []
+        sec_str = ", ".join(
+            f"{s.get('sector','')} (1D {s.get('day_pct',0):+.1f}%, 1M {s.get('ret_1m_pct',0):+.1f}%)"
+            for s in secs
+        )
+        lines.append(f"[{label}] Rotation: {rot} | {sec_str}")
+    return "\n".join(lines)
+
+
+def format_enrichment_text(docs_dir: Path = Path("docs"), top_k: int = 25) -> str:
+    return build_llm_enrichment_context(Path(docs_dir), top_k=top_k)
+
+
+def format_watchlist_alerts_text(docs_dir: Path = Path("docs")) -> str:
+    wl = _read_json(Path(docs_dir) / "watchlist_alerts.json")
+    flagged = [h for h in (wl.get("holdings") or []) if h.get("triggers")]
+    if not flagged:
+        return ""
+    return "\n".join(
+        f"{h['symbol']}: {', '.join(h['triggers'])}" for h in flagged
+    )
+
+
+def load_enrichment_context(docs_dir: Path = Path("docs"), top_k: int = 25) -> str:
+    return build_llm_enrichment_context(Path(docs_dir), top_k=top_k)
