@@ -1,0 +1,11 @@
+symbol,company_name,sector,last_close_inr,news_count,avg_sentiment,matched_rules,expected_move_pct,upside_p75_pct,hist_win_rate_pct,score,rating,top_category,top_headline
+POLYCAB.NS,Polycab India,Cables,7085.0,2,0.35,2,0.39,2.23,59.2,55.3,HOLD,General,"Home Improvement Trends in 2026: Safety, Quality and Changing Consumer Preferences Take Centre Stage - Indian Retailer"
+ICICIBANK.NS,ICICI Bank,Banking,1630.0,15,0.262,15,0.04,2.23,55.8,51.5,HOLD,General,"Sensex jumps 422 points, Nifty reclaims 26K mark on buying in IT, banking shares - DD News"
+SHRIRAMFIN.NS,Shriram Finance,Financials,872.3,6,0.292,6,0.03,1.24,52.6,51.4,HOLD,General,"Sensex, Nifty open higher tracking Asian gains and easing crude prices; realty leads sectoral rally - DD News"
+SBIN.NS,State Bank of India,Banking,1092.0,15,0.17,15,-0.1,2.23,61.3,50.4,HOLD,General,"Sensex jumps 422 points, Nifty reclaims 26K mark on buying in IT, banking shares - DD News"
+HDFCBANK.NS,HDFC Bank,Banking,859.8,15,0.122,15,-0.19,2.29,60.2,49.0,HOLD,General,"Worst Nifty losers of 2026: Infosys, HDFC Bank, 8 others that dragged the benchmark lower. See full list - The Economic Times"
+BAJFINANCE.NS,Bajaj Finance,Financials,1075.0,15,0.116,15,-0.11,2.23,55.5,48.3,HOLD,General,"Sensex jumps 422 points, Nifty reclaims 26K mark on buying in IT, banking shares - DD News"
+RELIANCE.NS,Reliance Industries,Energy,1228.8,14,0.085,14,-0.1,1.29,53.5,47.4,HOLD,Earnings,NDTV Profit Live TV: Watch Business News & Stock Market Live - NDTV Profit
+INFY.NS,Infosys,IT,1083.5,0,0.0,0,0.0,0.0,50.0,45.6,HOLD,None,
+TCS.NS,Tata Consultancy Services,IT,2474.9,10,0.009,10,-0.55,2.23,60.8,45.5,HOLD,General,"Worst Nifty losers of 2026: Infosys, HDFC Bank, 8 others that dragged the benchmark lower. See full list - The Economic Times"
+LT.NS,Larsen & Toubro,Infrastructure,4220.0,10,-0.043,10,-0.47,2.23,58.7,44.6,AVOID,General,"Sensex jumps 422 points, Nifty reclaims 26K mark on buying in IT, banking shares - DD News"
