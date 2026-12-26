@@ -139,7 +139,32 @@ Status: {us_regime.get('status', 'N/A')} | VIX: {us_regime.get('vix')} | Note: {
 === ALL US STOCKS ({len(us_lines)}) ===
 {chr(10).join(us_lines)}
 """
-    endpoint = f"https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_MODEL}:generateContent?key={api_key}"
+    # Dynamically pick an available generateContent model so retired names never 404
+    model_name = GEMINI_MODEL
+    try:
+        mresp = requests.get(f"https://generativelanguage.googleapis.com/v1beta/models?key={api_key}", timeout=20)
+        if mresp.ok:
+            avail = [
+                m["name"].replace("models/", "")
+                for m in mresp.json().get("models", [])
+                if "generateContent" in m.get("supportedGenerationMethods", [])
+                and "gemini" in m.get("name", "").lower()
+            ]
+            if model_name not in avail and avail:
+                preferred = [
+                    "gemini-2.5-flash", "gemini-flash-latest", "gemini-2.5-flash-lite",
+                    "gemini-2.0-flash", "gemini-1.5-flash", "gemini-pro-latest",
+                ]
+                chosen = next((p for p in preferred if p in avail), None)
+                if not chosen:
+                    flash_models = sorted([a for a in avail if "flash" in a], reverse=True)
+                    chosen = flash_models[0] if flash_models else avail[0]
+                print(f"Model '{model_name}' not available; auto-selected '{chosen}'")
+                model_name = chosen
+    except Exception as exc:
+        print(f"Model discovery warning: {exc}")
+
+    endpoint = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent?key={api_key}"
     body = {
         "contents": [{"parts": [{"text": prompt}]}],
         "generationConfig": {
@@ -148,6 +173,8 @@ Status: {us_regime.get('status', 'N/A')} | VIX: {us_regime.get('vix')} | Note: {
         },
     }
     resp = requests.post(endpoint, json=body, timeout=90)
+    if not resp.ok:
+        print(f"Gemini API error ({resp.status_code}) on model '{model_name}': {resp.text[:500]}")
     resp.raise_for_status()
     data = resp.json()
     text = data["candidates"][0]["content"]["parts"][0]["text"].strip()
