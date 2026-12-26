@@ -23,7 +23,7 @@ import pandas as pd
 import requests
 
 IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
-GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
+GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite")
 
 
 def find_report(folder: Path, target_date: dt.date) -> Optional[Path]:
