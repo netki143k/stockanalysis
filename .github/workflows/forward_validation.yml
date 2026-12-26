@@ -60,12 +60,35 @@ jobs:
           python us_phase2_premarket_score.py --watchlist data_us/watchlist_top100.csv --out-dir "$RUNNER_TEMP/forward-report"
           python forward_validate.py capture us --report-dir "$RUNNER_TEMP/forward-report"
 
+      - name: Capture Gemini comparison before market open
+        if: steps.india.outcome == 'success' || steps.us.outcome == 'success'
+        continue-on-error: true
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python capture_llm_picks.py "$RUN_MODE" --report-dir "$RUNNER_TEMP/forward-report"
+
+      - name: Record capture health
+        if: always() && (env.RUN_MODE == 'india' || env.RUN_MODE == 'us')
+        continue-on-error: true
+        env:
+          WINDOW: ${{ steps.window.outputs.eligible }}
+          INDIA_OUTCOME: ${{ steps.india.outcome }}
+          US_OUTCOME: ${{ steps.us.outcome }}
+        run: |
+          outcome="$INDIA_OUTCOME"
+          if [ "$RUN_MODE" = "us" ]; then outcome="$US_OUTCOME"; fi
+          status=failure
+          if [ "$WINDOW" = "false" ]; then status=skipped_window
+          elif [ "$outcome" = "success" ]; then status=success
+          fi
+          python forward_validate.py record-health "$RUN_MODE" "$status" --run-id "${GITHUB_RUN_ID}:${GITHUB_RUN_ATTEMPT}"
+
       - name: Grade and compare models
         if: env.RUN_MODE == 'grade'
         run: python forward_validate.py grade
 
-      - name: Rebuild dashboard with previous session
-        if: env.RUN_MODE == 'grade'
+      - name: Rebuild dashboard and model intelligence
+        if: env.RUN_MODE == 'grade' || steps.india.outcome == 'success' || steps.us.outcome == 'success'
         run: python tabbed_dashboard_builder.py
 
       - name: Publish comparisons to Google Sheets
@@ -87,7 +110,10 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for path in data/forward_predictions.jsonl data/forward_outcomes.jsonl data/forward_price_report.csv data/previous_session_report.csv data/forward_news_links.csv docs/forward_validation.json docs/forward_comparison.json docs/index.html; do
+          for path in data/forward_predictions.jsonl data/forward_outcomes.jsonl data/forward_price_report.csv data/previous_session_report.csv data/forward_news_links.csv data/capture_health.jsonl docs/forward_validation.json docs/forward_comparison.json docs/model_intelligence.json docs/index.html; do
+            if [ -f "$path" ]; then git add -- "$path"; fi
+          done
+          for path in data/llm_forward_*.json; do
             if [ -f "$path" ]; then git add -- "$path"; fi
           done
           if ! git diff --cached --quiet; then

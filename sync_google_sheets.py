@@ -38,7 +38,9 @@ def main():
     tabs = {s["properties"]["title"]: s["properties"] for s in metadata.json().get("sheets", [])}
     names = ("StockAnalysis_Predictions", "StockAnalysis_Outcomes", "StockAnalysis_Summary",
              "StockAnalysis_Comparisons", "StockAnalysis_PriceReport", "StockAnalysis_PreviousSession",
-             "StockAnalysis_NewsLinks")
+             "StockAnalysis_NewsLinks", "StockAnalysis_WeeklyAccuracy", "StockAnalysis_Confidence",
+             "StockAnalysis_Regimes", "StockAnalysis_RuleTracker", "StockAnalysis_AIComparison",
+             "StockAnalysis_DataHealth", "StockAnalysis_Signals", "StockAnalysis_ForwardRules")
     requests = [{"addSheet": {"properties": {"title": name}}} for name in names if name not in tabs]
     if requests:
         response = session.post(base + ":batchUpdate", json={"requests": requests}, timeout=60)
@@ -84,6 +86,40 @@ def main():
         names[6]: [list(NEWS_COLUMNS)] + [
             [row.get(c) if row.get(c) is not None else "" for c in NEWS_COLUMNS] for row in news],
     }
+    intelligence_path = Path("docs/model_intelligence.json")
+    intelligence = json.loads(intelligence_path.read_text(encoding="utf-8")) if intelligence_path.exists() else {}
+    markets = intelligence.get("markets", {})
+
+    def records(columns, rows):
+        return [list(columns)] + [[row.get(c) if row.get(c) is not None else "" for c in columns] for row in rows]
+
+    tables[names[7]] = records(("market", "week_start", "signals", "sessions", "win_rate_pct", "avg_net_pct",
+                               "avg_excess_pct", "mae_pct"),
+                              [{**r, "market": m} for m, v in markets.items() for r in v.get("weekly", [])])
+    tables[names[8]] = records(("market", "score_band", "signals", "sessions", "mean_confidence_pct",
+                               "win_rate_pct", "brier"),
+                              [{**r, "market": m} for m, v in markets.items() for r in v.get("calibration", [])])
+    tables[names[9]] = records(("market", "regime", "signals", "sessions", "win_rate_pct", "avg_net_pct",
+                               "avg_excess_pct"),
+                              [{**r, "market": m, "regime": k} for m, v in markets.items()
+                               for k, r in v.get("regimes", {}).items()])
+    tables[names[10]] = records(("market", "pattern", "samples", "passed", "reason", "holdout_samples",
+                                "holdout_excess_pct"),
+                               [{**r, "market": m} for m, rows in intelligence.get("rules", {}).items() for r in rows])
+    tables[names[11]] = records(("market", "date", "picks", "llm_net_pct", "rules_net_pct"),
+                               intelligence.get("llm_vs_rules", []))
+    tables[names[12]] = records(("market", "captured", "excluded", "pending", "stale_news", "missing_news_time",
+                                "recent_minus_baseline_win_pp", "alert", "last_status", "last_capture_ist"),
+                               [{**v.get("health", {}), **v.get("drift", {}), "market": m,
+                                 "last_status": (v.get("health", {}).get("last_capture") or {}).get("status"),
+                                 "last_capture_ist": format_ist((v.get("health", {}).get("last_capture") or {}).get("recorded_at") or "")}
+                                for m, v in markets.items()])
+    tables[names[13]] = records(("market", "date", "symbol", "score", "rating", "captured_at", "market_regime",
+                                "positive_net_probability_pct", "confidence_samples", "confidence_sessions",
+                                "newest_news_age_hours", "explanation", "quality_status", "quality_reason"),
+                               intelligence.get("signals", []))
+    tables[names[14]] = records(("market", "pattern", "signals", "sessions", "win_rate_pct", "avg_net_pct",
+                                "avg_excess_pct"), intelligence.get("forward_rules", []))
     # Convert timestamps only at the presentation boundary. The ledgers retain
     # their timezone-aware originals for grading and deduplication.
     timestamp_columns = {"captured_at", "graded_at", "published_at"}

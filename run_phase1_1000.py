@@ -240,10 +240,14 @@ def main() -> None:
     all_df = pd.read_csv(events_path)
     # Load existing rules first so NO existing rule is ever removed
     existing_map: Dict[Tuple[str, str], Dict] = {}
+    preserved_patterns = {}
     if rules_path.exists():
         try:
             old_payload = json.loads(rules_path.read_text(encoding="utf-8"))
             for r in old_payload.get("rules", []):
+                if r.get("pattern") and not r.get("category"):
+                    preserved_patterns[str(r["pattern"]).lower()] = r
+                    continue
                 key = (str(r.get("category", "")), str(r.get("sentiment_bucket", "")))
                 existing_map[key] = r
         except Exception as exc:
@@ -254,10 +258,11 @@ def main() -> None:
     kept_count = 0
 
     for (cat, bucket), grp in all_df.groupby(["category", "sentiment_bucket"]):
-        if len(grp) < args.min_samples:
+        grp = grp.dropna(subset=["symbol", "event_date"]).drop_duplicates(["symbol", "event_date"])
+        if len(grp) < max(5, args.min_samples):
             continue
         vals = grp["ret_1d_pct"].dropna()
-        if vals.empty:
+        if len(vals) < max(5, args.min_samples):
             continue
         key = (str(cat), str(bucket))
         new_rule = {
@@ -282,6 +287,7 @@ def main() -> None:
     unchanged_count = len(existing_map) - added_count - updated_count - kept_count
     rules = list(existing_map.values())
     rules.sort(key=lambda r: (r["avg_1d_pct"], r["samples"]), reverse=True)
+    rules.extend(preserved_patterns.values())
 
     payload = {
         "market": args.market,

@@ -13,6 +13,7 @@ from stock_core.forward_validation import (
 from stock_core.forward_comparison import compare_models
 from stock_core.price_report import write_previous_session_report, write_price_report
 from stock_core.news_evidence import write_news_links
+from stock_core.model_intelligence import calibrated_confidence, write_intelligence
 
 PREDICTIONS = Path("data/forward_predictions.jsonl")
 OUTCOMES = Path("data/forward_outcomes.jsonl")
@@ -38,8 +39,12 @@ def capture(market, report_dir=None):
     with report.open(encoding="utf-8-sig", newline="") as stream:
         rows = capture_rows(market, day, csv.DictReader(stream),
                             model_version(directory / "learned_rules.json"), now, code_version(market))
+    prior_outcomes = read_jsonl(OUTCOMES)
+    for row in rows:
+        row.update(calibrated_confidence(market, row["score"], prior_outcomes, now))
     count = append_unique(PREDICTIONS, rows, "id")
     refresh_price_reports(now)
+    write_intelligence()
     valid = sum(r["quality_status"] == "valid" for r in rows)
     print(f"[{market}] Recorded {count} new predictions; {valid}/{len(rows)} quality-valid")
     if not rows:
@@ -120,6 +125,7 @@ def grade():
     comparison = compare_models(predictions, outcomes)
     comparison["updated_utc"] = now.isoformat()
     Path("docs/forward_comparison.json").write_text(json.dumps(comparison, indent=2), encoding="utf-8")
+    write_intelligence()
     print(json.dumps(summary, indent=2))
 
 
@@ -131,8 +137,19 @@ if __name__ == "__main__":
     cap.add_argument("--report-dir")
     window = sub.add_parser("check-window")
     window.add_argument("market", choices=MARKETS)
+    health = sub.add_parser("record-health")
+    health.add_argument("market", choices=MARKETS)
+    health.add_argument("status", choices=("success", "failure", "skipped_window"))
+    health.add_argument("--run-id", required=True)
     sub.add_parser("grade")
     args = parser.parse_args()
+    if args.command == "record-health":
+        append_unique(Path("data/capture_health.jsonl"), [{
+            "id": f"{args.market}:{args.run_id}", "market": args.market, "status": args.status,
+            "recorded_at": dt.datetime.now(dt.timezone.utc).isoformat(),
+        }], "id")
+        write_intelligence()
+        raise SystemExit(0)
     if args.command == "check-window":
         import sys
         now = dt.datetime.now(dt.timezone.utc)

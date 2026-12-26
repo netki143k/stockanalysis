@@ -128,6 +128,7 @@ def main() -> None:
     rulebook = json.loads(rules_path.read_text(encoding="utf-8"))
     rule_lookup: Dict[Tuple[str, str], Dict] = {
         (r["category"], r["sentiment_bucket"]): r for r in rulebook.get("rules", [])
+        if "category" in r and "sentiment_bucket" in r
     }
 
     regime = get_market_regime("^GSPC", "^VIX")
@@ -159,6 +160,7 @@ def main() -> None:
     for row, articles in fetched:
         results.append(analyze_stock(
             row, articles, snaps, rule_lookup, regime, analyzer, policy, "last_close_usd",
+            rulebook.get("rules", []),
         ))
 
     out_df = pd.DataFrame(results).sort_values("score", ascending=False).reset_index(drop=True)

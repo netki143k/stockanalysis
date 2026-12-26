@@ -84,8 +84,12 @@ def derive_rule_rows(events_df: pd.DataFrame, min_samples: int = 5) -> Dict:
     rules = []
     grouped = events_df.groupby(["category", "sentiment_bucket"])
     for (cat, bucket), grp in grouped:
+        date_col = next((c for c in ("day0_date", "event_date", "date") if c in grp.columns), None)
+        if "symbol" not in grp.columns or date_col is None:
+            continue
+        grp = grp.dropna(subset=["symbol", date_col]).drop_duplicates(["symbol", date_col])
         n = len(grp)
-        if n < min_samples:
+        if n < max(5, min_samples):
             continue
         avg_gap = float(grp["gap_pct"].mean())
         avg_1d = float(grp["ret_1d_pct"].mean())

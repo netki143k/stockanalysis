@@ -57,6 +57,7 @@ def code_version(market):
         Path("stock_core/stock_analysis.py"), Path("stock_core/rating.py"),
         Path("stock_core/market_metrics.py"),
         Path("stock_core/news_evidence.py"),
+        Path("stock_core/forward_validation.py"), Path("stock_core/model_intelligence.py"),
     ]
     digest = hashlib.sha256()
     for path in paths:
@@ -108,6 +109,14 @@ def capture_rows(market, report_date, records, version, now, code_hash=None):
         predicted = number("expected_move_pct")
         evidence = parse_news_evidence(record.get("news_evidence_json"))
         top_title = record.get("top_headline", "")
+        from stock_core.model_intelligence import instant
+        published = [instant(item.get("published_at")) for item in evidence]
+        ages = [(now - stamp).total_seconds() / 3600 for stamp in published
+                if stamp is not None and stamp <= now]
+        try:
+            patterns = json.loads(record.get("matched_patterns_json") or "[]")
+        except (TypeError, ValueError):
+            patterns = []
         rows.append({
             "id": identifier,
             "market": market, "date": report_date.isoformat(), "symbol": symbol,
@@ -122,6 +131,10 @@ def capture_rows(market, report_date, records, version, now, code_hash=None):
                                       if item.get("title") == top_title), ""),
             "news_evidence": evidence,
             "filter_note": record.get("filter_note", ""),
+            "market_regime": record.get("market_regime") or "UNKNOWN",
+            "explanation": record.get("score_explanation") or record.get("filter_note") or "",
+            "matched_patterns": [p for p in patterns if isinstance(p, str)] if isinstance(patterns, list) else [],
+            "newest_news_age_hours": round(min(ages), 2) if ages else None,
             "predicted_pct": predicted,
             "currency": "INR" if market == "india" else "USD",
             "reference_close": reference,

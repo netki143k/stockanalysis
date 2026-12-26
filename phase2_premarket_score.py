@@ -106,7 +106,8 @@ def get_market_regime(index_sym: str = "^NSEI", vix_sym: str = "^INDIAVIX") -> D
 
 
 def build_rule_lookup(rulebook: Dict) -> Dict[Tuple[str, str], Dict]:
-    return {(r["category"], r["sentiment_bucket"]): r for r in rulebook.get("rules", [])}
+    return {(r["category"], r["sentiment_bucket"]): r for r in rulebook.get("rules", [])
+            if "category" in r and "sentiment_bucket" in r}
 
 
 
@@ -159,6 +160,7 @@ def main() -> None:
     for row, articles in fetched:
         results.append(analyze_stock(
             row, articles, snaps, rule_lookup, regime, analyzer, policy, "last_close_inr",
+            rulebook.get("rules", []),
         ))
 
     out_df = pd.DataFrame(results).sort_values("score", ascending=False).reset_index(drop=True)

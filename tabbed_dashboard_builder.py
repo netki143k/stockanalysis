@@ -42,6 +42,8 @@ from enrichment_helpers import (
     _render_simple_cards,
 )
 from stock_core.forward_validation import read_jsonl
+from stock_core.intelligence_view import render_intelligence
+from stock_core.model_intelligence import instant, write_intelligence
 from stock_core.price_report import previous_session_rows
 
 
@@ -214,6 +216,13 @@ def _build_tab_llm_feed(docs: Path) -> str:
         headline_text = str(x.get("news_headline") or x.get("headline") or x.get("title") or "")
         headline = html.escape(headline_text)
         source_link = _news_source_link(x.get("url"), headline_text)
+        published = instant(x.get("published_at"))
+        if published:
+            age = (dt.datetime.now(dt.timezone.utc) - published).total_seconds() / 3600
+            freshness = (f"Published {format_ist(published)}" +
+                         (" · Older than 24h" if age > 24 else ""))
+        else:
+            freshness = "Publication time unavailable"
         reason = html.escape(str(x.get("why_it_matters") or x.get("reason") or x.get("rationale") or x.get("summary") or ""))
         risk = html.escape(str(x.get("key_risk") or ""))
 
@@ -230,6 +239,7 @@ def _build_tab_llm_feed(docs: Path) -> str:
             f'<div style="font-size:12px;color:#2563eb;font-weight:600;">{cat}</div>'
             f'<div style="font-size:13.5px;font-weight:600;color:#111827;">{headline}</div>'
             f'<div style="font-size:13px;">{source_link}</div>'
+            f'<div class="meta">{html.escape(freshness)}</div>'
             f'{reason_html}{risk_html}'
             f'</div>'
         )
@@ -390,6 +400,7 @@ def build_tabbed_index_html(docs: Path = Path("docs")) -> Path:
     tab_llm = _build_tab_llm_feed(docs)
     tab_p1 = _build_tab_phase1()
     tab_previous = _build_tab_previous_session()
+    tab_intelligence = render_intelligence(write_intelligence())
 
     page = f"""<!doctype html>
 <html lang="en">
@@ -434,6 +445,7 @@ def build_tabbed_index_html(docs: Path = Path("docs")) -> Path:
   .tbl {{ width:100%; border-collapse:collapse; font-size:12.5px; }}
   .tbl th, .tbl td {{ text-align:left; padding:7px 8px; border-bottom:1px solid #f3f4f6; }}
   .tbl th {{ color:#374151; border-bottom:1px solid var(--border); }}
+  .scroll-table {{ overflow-x:auto; max-width:100%; }}
   .empty-box {{ background:#fff; border:1px dashed #d1d5db; border-radius:12px; padding:18px; color:var(--muted); font-size:13px; }}
   footer {{ margin-top:24px; font-size:11px; color:var(--muted); }}
   @media (max-width: 640px) {{
@@ -464,12 +476,14 @@ def build_tabbed_index_html(docs: Path = Path("docs")) -> Path:
     <button class="tab-btn" data-tab="llm" onclick="showTab('llm')">LLM News Feed</button>
     <button class="tab-btn" data-tab="p1" onclick="showTab('p1')">Phase 1 Dashboard</button>
     <button class="tab-btn" data-tab="previous" onclick="showTab('previous')">Previous Session</button>
+    <button class="tab-btn" data-tab="intelligence" onclick="showTab('intelligence')">Model Intelligence</button>
   </nav>
 
   <section id="tab-rec" class="tab-panel active">{tab_rec}</section>
   <section id="tab-llm" class="tab-panel">{tab_llm}</section>
   <section id="tab-p1" class="tab-panel">{tab_p1}</section>
   <section id="tab-previous" class="tab-panel">{tab_previous}</section>
+  <section id="tab-intelligence" class="tab-panel">{tab_intelligence}</section>
 
   <footer>This is for informational purposes only. For financial advice, consult a professional.</footer>
 </div>

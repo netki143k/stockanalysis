@@ -262,6 +262,24 @@ def _verify_rule(df: pd.DataFrame, pattern: str, expected_dir: str) -> Dict:
     }
 
 
+def _verify_rule_holdout(df: pd.DataFrame, pattern: str, direction: str) -> Dict:
+    """Require independent chronological training and validation evidence."""
+    result = _verify_rule(df, pattern, direction)
+    if not result["passed"]:
+        return result
+    events = _pattern_events(df, pattern).dropna(subset=["excess_1d_pct", "ret_1d_pct"])
+    dates = sorted(events["date"].unique())
+    if len(dates) < 2:
+        return {**result, "passed": False, "reason": "insufficient_holdout_dates"}
+    split = dates[max(1, min(len(dates) - 1, int(len(dates) * 0.7)))]
+    train = _verify_rule(events[events["date"] < split], pattern, direction)
+    holdout = _verify_rule(events[events["date"] >= split], pattern, direction)
+    passed = train["passed"] and holdout["passed"]
+    return {**result, "passed": passed, "holdout_samples": holdout["samples"],
+            "holdout_excess_pct": holdout.get("avg_excess_1d_pct"), "holdout_start": split,
+            "reason": "verified_on_holdout" if passed else "holdout_or_training_gate_failed"}
+
+
 def _refine_market(folder: Path, market_label: str, bench_ticker: str, api_key: str) -> None:
     rules_path = folder / "learned_rules.json"
     noise_path = folder / "noise_phrases.json"
@@ -353,7 +371,7 @@ def _refine_market(folder: Path, market_label: str, bench_ticker: str, api_key: 
         rationale = str(prop.get("rationale") or "").strip()
         if not pat or len(pat) < 3 or pat in existing_set:
             continue
-        res = _verify_rule(df, pat, direction)
+        res = _verify_rule_holdout(df, pat, direction)
         entry = {
             "pattern": pat,
             "direction": direction,
@@ -376,6 +394,9 @@ def _refine_market(folder: Path, market_label: str, bench_ticker: str, api_key: 
                     "win_rate": res["excess_win_rate_pct"],
                     "vol_confirm": res["vol_confirm"],
                     "source": "llm_phase1_verified",
+                    "holdout_start": res.get("holdout_start"),
+                    "holdout_samples": res.get("holdout_samples"),
+                    "holdout_excess_pct": res.get("holdout_excess_pct"),
                     "updated_utc": now_utc,
                 }
             )

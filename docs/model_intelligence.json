@@ -1,0 +1,79 @@
+{
+  "updated_utc": "2026-12-26T22:22:32.300105+00:00",
+  "markets": {
+    "india": {
+      "weekly": [],
+      "regimes": {},
+      "calibration": [],
+      "health": {
+        "captured": 0,
+        "excluded": 0,
+        "stale_news": 0,
+        "missing_news_time": 0,
+        "exclusion_reasons": {},
+        "last_capture": null,
+        "pending": 0
+      },
+      "drift": {
+        "recent_minus_baseline_win_pp": null,
+        "alert": false,
+        "recent": {
+          "signals": 0,
+          "sessions": 0,
+          "win_rate_pct": null,
+          "avg_net_pct": null,
+          "avg_excess_pct": null,
+          "mae_pct": null
+        },
+        "baseline": {
+          "signals": 0,
+          "sessions": 0,
+          "win_rate_pct": null,
+          "avg_net_pct": null,
+          "avg_excess_pct": null,
+          "mae_pct": null
+        }
+      }
+    },
+    "us": {
+      "weekly": [],
+      "regimes": {},
+      "calibration": [],
+      "health": {
+        "captured": 0,
+        "excluded": 0,
+        "stale_news": 0,
+        "missing_news_time": 0,
+        "exclusion_reasons": {},
+        "last_capture": null,
+        "pending": 0
+      },
+      "drift": {
+        "recent_minus_baseline_win_pp": null,
+        "alert": false,
+        "recent": {
+          "signals": 0,
+          "sessions": 0,
+          "win_rate_pct": null,
+          "avg_net_pct": null,
+          "avg_excess_pct": null,
+          "mae_pct": null
+        },
+        "baseline": {
+          "signals": 0,
+          "sessions": 0,
+          "win_rate_pct": null,
+          "avg_net_pct": null,
+          "avg_excess_pct": null,
+          "mae_pct": null
+        }
+      }
+    }
+  },
+  "llm_vs_rules": [],
+  "rules": {},
+  "history": [],
+  "signals": [],
+  "forward_rules": [],
+  "price_series": []
+}

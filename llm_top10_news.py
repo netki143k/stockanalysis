@@ -59,6 +59,12 @@ def summarize_rules(rulebook: Dict, max_rules: int = 25) -> str:
         return "No rules loaded."
     lines = []
     for r in rules:
+        if r.get("pattern"):
+            lines.append(f"- Verified phrase {r['pattern']} | {r.get('direction')} | "
+                         f"n={r.get('samples')} | holdout={r.get('holdout_samples', 'legacy')}")
+            continue
+        if not all(isinstance(r.get(k), (int, float)) for k in ("avg_1d_pct", "p75_1d_pct")):
+            continue
         lines.append(
             f"- {r.get('category')} | {r.get('sentiment_bucket')}: "
             f"avg_1d={r.get('avg_1d_pct'):+.2f}%, win={r.get('win_rate_pct')}%, "
@@ -144,6 +150,7 @@ def validate_picks(picks, allowed):
         accepted.append({**pick, "market": "India" if market == "INDIA" else "US",
                          "symbol": symbol, "score": max(0, min(100, round(score))),
                          "impact": impact, "url": url, "headline": article["title"],
+                         "published_at": article.get("published_at"),
                          "sentiment": article.get("sentiment_label", "UNKNOWN")})
     accepted.sort(key=lambda x: x["score"], reverse=True)
     return [{**row, "rank": i} for i, row in enumerate(accepted[:10], 1)]
