@@ -1,6 +1,13 @@
 name: Daily Stock Dashboard
 
 on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "data/**"
+      - "data_us/**"
+      - "docs/**"
+      - "README*.md"
   schedule:
     # 03:00 UTC = 08:30 IST (Mon-Fri, before NSE market open)
     - cron: "0 3 * * 1-5"
@@ -17,6 +24,7 @@ concurrency:
 
 jobs:
   build-dashboard:
+    if: github.actor != 'github-actions[bot]'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
