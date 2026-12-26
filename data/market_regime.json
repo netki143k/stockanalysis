@@ -1,0 +1,12 @@
+{
+  "index_symbol": "^NSEI",
+  "vix_symbol": "^INDIAVIX",
+  "index_close": 25280.4,
+  "index_dma20": 25742.56,
+  "vix": 12.66,
+  "status": "RISK-OFF",
+  "risk_off": true,
+  "buy_threshold": 68.0,
+  "strong_buy_threshold": 82.0,
+  "note": "Defensive regime: raised thresholds (BUY 68+, STRONG BUY 82+)."
+}

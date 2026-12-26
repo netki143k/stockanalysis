@@ -1,0 +1,13 @@
+{
+  "updated_utc": "2026-12-26 16:12 UTC",
+  "india": {
+    "market": "India (NSE)",
+    "evaluated_signals": 0,
+    "buckets": {}
+  },
+  "us": {
+    "market": "US",
+    "evaluated_signals": 0,
+    "buckets": {}
+  }
+}

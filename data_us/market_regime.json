@@ -1,0 +1,12 @@
+{
+  "index_symbol": "^GSPC",
+  "vix_symbol": "^VIX",
+  "index_close": 7430.93,
+  "index_dma20": 7241.39,
+  "vix": 14.82,
+  "status": "RISK-ON",
+  "risk_off": false,
+  "buy_threshold": 60.0,
+  "strong_buy_threshold": 75.0,
+  "note": "Normal thresholds (BUY 60+, STRONG BUY 75+)."
+}

@@ -1,0 +1,101 @@
+symbol,company_name,sector
+AAPL,Apple Inc.,Information Technology
+MSFT,Microsoft,Information Technology
+NVDA,Nvidia,Information Technology
+AMZN,Amazon,Consumer Discretionary
+AVGO,Broadcom,Information Technology
+META,Meta Platforms,Communication Services
+GOOGL,Alphabet Inc. (Class A),Communication Services
+GOOG,Alphabet Inc. (Class C),Communication Services
+TSLA,"Tesla, Inc.",Consumer Discretionary
+BRK-B,Berkshire Hathaway,Financials
+LLY,Lilly (Eli),Health Care
+WMT,Walmart,Consumer Staples
+MU,Micron Technology,Information Technology
+V,Visa Inc.,Financials
+JPM,JPMorgan Chase,Financials
+AMD,Advanced Micro Devices,Information Technology
+XOM,ExxonMobil,Energy
+JNJ,Johnson & Johnson,Health Care
+MA,Mastercard,Financials
+CSCO,Cisco,Information Technology
+ABBV,AbbVie,Health Care
+PLTR,Palantir Technologies,Information Technology
+COST,Costco,Consumer Staples
+PANW,Palo Alto Networks,Information Technology
+CVX,Chevron Corporation,Energy
+PG,Procter & Gamble,Consumer Staples
+KO,Coca-Cola Company (The),Consumer Staples
+ORCL,Oracle Corporation,Information Technology
+GE,GE Aerospace,Industrials
+MRK,Merck & Co.,Health Care
+HD,Home Depot (The),Consumer Discretionary
+BAC,Bank of America,Financials
+UNH,UnitedHealth Group,Health Care
+INTC,Intel,Information Technology
+ANET,Arista Networks,Information Technology
+PM,Philip Morris International,Consumer Staples
+RTX,RTX Corporation,Industrials
+TMO,Thermo Fisher Scientific,Health Care
+CAT,Caterpillar Inc.,Industrials
+NFLX,Netflix,Communication Services
+IBM,IBM,Information Technology
+TXN,Texas Instruments,Information Technology
+CRWD,CrowdStrike,Information Technology
+MS,Morgan Stanley,Financials
+AMGN,Amgen,Health Care
+WFC,Wells Fargo,Financials
+GS,Goldman Sachs,Financials
+AMAT,Applied Materials,Information Technology
+LIN,Linde plc,Materials
+DIS,Walt Disney Company (The),Communication Services
+DELL,Dell Technologies,Information Technology
+LRCX,Lam Research,Information Technology
+GEV,GE Vernova,Industrials
+VZ,Verizon,Communication Services
+AXP,American Express,Financials
+GILD,Gilead Sciences,Health Care
+MCD,McDonald's,Consumer Discretionary
+WELL,Welltower,Real Estate
+APH,Amphenol,Information Technology
+PEP,PepsiCo,Consumer Staples
+ABT,Abbott Laboratories,Health Care
+C,Citigroup,Financials
+TMUS,T-Mobile US,Communication Services
+KLAC,KLA Corporation,Information Technology
+QCOM,Qualcomm,Information Technology
+BLK,BlackRock,Financials
+NEE,NextEra Energy,Utilities
+ADI,Analog Devices,Information Technology
+DE,Deere & Company,Industrials
+UNP,Union Pacific Corporation,Industrials
+DHR,Danaher Corporation,Health Care
+APP,AppLovin,Communication Services
+SCHW,Charles Schwab Corporation,Financials
+T,AT&T,Communication Services
+COP,ConocoPhillips,Energy
+TJX,TJX Companies,Consumer Discretionary
+PFE,Pfizer,Health Care
+ISRG,Intuitive Surgical,Health Care
+FTNT,Fortinet,Information Technology
+MRVL,Marvell Technology,Information Technology
+LMT,Lockheed Martin,Industrials
+CB,Chubb Limited,Financials
+STX,Seagate Technology,Information Technology
+SPGI,S&P Global,Financials
+WDC,Western Digital,Information Technology
+ACN,Accenture,Information Technology
+VRTX,Vertex Pharmaceuticals,Health Care
+PGR,Progressive Corporation,Financials
+ETN,Eaton Corporation,Industrials
+MO,Altria,Consumer Staples
+BA,Boeing,Industrials
+PLD,Prologis,Real Estate
+MCK,McKesson,Health Care
+UBER,Uber,Industrials
+ADP,Automatic Data Processing,Industrials
+CRM,Salesforce,Information Technology
+LOW,Lowe's,Consumer Discretionary
+SBUX,Starbucks,Consumer Discretionary
+PH,Parker Hannifin,Industrials
+MDT,Medtronic,Health Care
