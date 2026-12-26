@@ -50,6 +50,6 @@ jobs:
           git add data/learned_rules.json data/nse_universe_1000plus.csv data_us/learned_rules.json data_us/us_universe_1000plus.csv
           if ! git diff --cached --quiet; then
             git commit -m "chore: weekend Phase 1 rule refresh (1000 NSE & 1000 US stocks)"
-            git pull --rebase -X theirs origin main
+            git pull --rebase --autostash -X theirs origin main
             git push origin main
           fi

@@ -80,6 +80,6 @@ jobs:
           git add data/ data_us/ docs/
           if ! git diff --cached --quiet; then
             git commit -m "chore: update daily top 100 -> top 10 stock dashboard"
-            git pull --rebase -X theirs origin main
+            git pull --rebase --autostash -X theirs origin main
             git push origin main
           fi
