@@ -238,23 +238,49 @@ def main() -> None:
         return
 
     all_df = pd.read_csv(events_path)
-    rules = []
+    # Load existing rules first so NO existing rule is ever removed
+    existing_map: Dict[Tuple[str, str], Dict] = {}
+    if rules_path.exists():
+        try:
+            old_payload = json.loads(rules_path.read_text(encoding="utf-8"))
+            for r in old_payload.get("rules", []):
+                key = (str(r.get("category", "")), str(r.get("sentiment_bucket", "")))
+                existing_map[key] = r
+        except Exception as exc:
+            print(f"Warning: could not read existing rules ({exc}); starting fresh merge.")
+
+    added_count = 0
+    updated_count = 0
+    kept_count = 0
+
     for (cat, bucket), grp in all_df.groupby(["category", "sentiment_bucket"]):
         if len(grp) < args.min_samples:
             continue
         vals = grp["ret_1d_pct"].dropna()
         if vals.empty:
             continue
-        rules.append({
-            "category": cat,
-            "sentiment_bucket": bucket,
+        key = (str(cat), str(bucket))
+        new_rule = {
+            "category": key[0],
+            "sentiment_bucket": key[1],
             "samples": int(len(vals)),
             "avg_1d_pct": round(float(vals.mean()), 2),
             "median_1d_pct": round(float(vals.median()), 2),
             "p75_1d_pct": round(float(np.percentile(vals, 75)), 2),
             "win_rate_pct": round(float((vals > 0).mean() * 100.0), 1),
             "avg_abn_1d_pct": round(float(grp["abn_1d_pct"].dropna().mean()), 2),
-        })
+        }
+        if key not in existing_map:
+            existing_map[key] = new_rule
+            added_count += 1
+        elif new_rule["samples"] >= int(existing_map[key].get("samples", 0)):
+            existing_map[key] = new_rule
+            updated_count += 1
+        else:
+            kept_count += 1
+
+    unchanged_count = len(existing_map) - added_count - updated_count - kept_count
+    rules = list(existing_map.values())
     rules.sort(key=lambda r: (r["avg_1d_pct"], r["samples"]), reverse=True)
 
     payload = {
@@ -265,7 +291,11 @@ def main() -> None:
         "rules": rules,
     }
     rules_path.write_text(json.dumps(payload, indent=2), encoding="utf-8")
-    print(f"\nSaved {len(rules)} rules (from {payload['total_events']} events across {payload['trained_stocks']} stocks) -> {rules_path}")
+    print(
+        f"\nMerged {len(rules)} total rules -> {rules_path} "
+        f"(Added: {added_count}, Updated: {updated_count}, "
+        f"Preserved stronger/older: {kept_count + max(0, unchanged_count)})"
+    )
 
 
 if __name__ == "__main__":
