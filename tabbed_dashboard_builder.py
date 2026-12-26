@@ -1,7 +1,7 @@
 """
 Tabbed Dashboard Builder -> docs/index.html (India + US)
 
-Three clean, mobile-friendly tabs with zero external dependencies:
+Four clean, mobile-friendly tabs with zero external dependencies:
   1. Stock Recommendations (Main) — Market traffic light, Holdings alerts, simple Buy/Wait/Avoid cards
   2. LLM News Feed                — Ranked Gemini daily picks + catalyst headlines & reasons
   3. Phase 1 Dashboard            — Stocks in universe, learned rules count, newly verified LLM rules,
@@ -38,6 +38,8 @@ from enrichment_helpers import (
     _render_market_mood_card,
     _render_simple_cards,
 )
+from stock_core.forward_validation import read_jsonl
+from stock_core.price_report import previous_session_rows
 
 
 def _count_csv_rows(path: Path) -> int:
@@ -305,11 +307,64 @@ def _build_tab_phase1() -> str:
     )
 
 
+def _build_tab_previous_session(data_dir: Path = Path("data"), now=None) -> str:
+    now = now or dt.datetime.now(dt.timezone.utc)
+    rows = previous_session_rows(
+        read_jsonl(data_dir / "forward_predictions.jsonl"),
+        read_jsonl(data_dir / "forward_outcomes.jsonl"), now)
+    if not rows:
+        return ('<div class="empty-box">No completed captured sessions yet. '
+                'Run Forward Prediction Validation before the market opens and grade after close.</div>')
+
+    def text(value):
+        return html.escape(str(value)) if value is not None and value != "" else "—"
+
+    def price(value, currency):
+        if value is None:
+            return "—"
+        try:
+            return f"{html.escape(str(currency or ''))} {float(value):,.2f}".strip()
+        except (TypeError, ValueError):
+            return "—"
+
+    parts = ['<div class="subtitle">Latest completed captured session per market. '
+             'Forecasts are compared with the observed closing price.</div>']
+    for market, label in (("india", "India (NSE)"), ("us", "US (NYSE/NASDAQ)")):
+        selected = [r for r in rows if r["market"] == market]
+        if not selected:
+            parts.append(f'<div class="empty-box">{label} · No completed session captured.</div>')
+            continue
+        body = []
+        for row in selected:
+            bg, fg = _badge_style(str(row.get("rating") or ""))
+            headline = text(row.get("top_headline"))
+            url = str(row.get("top_headline_url") or "")
+            if url.startswith(("https://", "http://")):
+                headline = f'<a href="{html.escape(url, quote=True)}" target="_blank" rel="noopener noreferrer">{headline}</a>'
+            body.append(
+                f'<tr><td><strong>{text(row.get("symbol"))}</strong><br><small>{text(row.get("company_name"))}</small></td>'
+                f'<td><span class="badge" style="background:{bg};color:{fg}">{text(row.get("rating"))}</span></td>'
+                f'<td>{text(row.get("score"))}</td>'
+                f'<td>{price(row.get("reference_close"), row.get("currency"))}</td>'
+                f'<td>{price(row.get("predicted_close"), row.get("currency"))}</td>'
+                f'<td>{price(row.get("actual_close"), row.get("currency"))}<br><small>{text(row.get("status"))}</small></td>'
+                f'<td>{text(row.get("absolute_error_pct"))}{"%" if row.get("absolute_error_pct") is not None else ""}</td>'
+                f'<td>{headline}<br><small>{text(row.get("filter_note"))}</small></td></tr>')
+        parts.append(
+            f'<div class="panel"><h3>{label} · {text(selected[0]["date"])}</h3>'
+            f'<div style="overflow-x:auto"><table class="tbl"><thead><tr>'
+            f'<th>Stock</th><th>Rating</th><th>Score</th><th>Reference close</th>'
+            f'<th>Predicted close</th><th>Actual close</th><th>Abs. error</th><th>Headline / note</th>'
+            f'</tr></thead><tbody>{"".join(body)}</tbody></table></div></div>')
+    return "".join(parts)
+
+
 def build_tabbed_index_html(docs: Path = Path("docs")) -> Path:
     now_utc = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     tab_rec = _build_tab_recommendations(docs)
     tab_llm = _build_tab_llm_feed(docs)
     tab_p1 = _build_tab_phase1()
+    tab_previous = _build_tab_previous_session()
 
     page = f"""<!doctype html>
 <html lang="en">
@@ -371,11 +426,13 @@ def build_tabbed_index_html(docs: Path = Path("docs")) -> Path:
     <button class="tab-btn active" data-tab="rec" onclick="showTab('rec')">Stock Recommendations</button>
     <button class="tab-btn" data-tab="llm" onclick="showTab('llm')">LLM News Feed</button>
     <button class="tab-btn" data-tab="p1" onclick="showTab('p1')">Phase 1 Dashboard</button>
+    <button class="tab-btn" data-tab="previous" onclick="showTab('previous')">Previous Session</button>
   </nav>
 
   <section id="tab-rec" class="tab-panel active">{tab_rec}</section>
   <section id="tab-llm" class="tab-panel">{tab_llm}</section>
   <section id="tab-p1" class="tab-panel">{tab_p1}</section>
+  <section id="tab-previous" class="tab-panel">{tab_previous}</section>
 
   <footer>This is for informational purposes only. For financial advice, consult a professional.</footer>
 </div>

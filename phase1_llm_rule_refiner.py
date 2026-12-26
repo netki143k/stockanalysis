@@ -38,7 +38,7 @@ except Exception:
     yf = None
 
 MODEL_NAME = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
-MIN_SAMPLES = int(os.getenv("MIN_RULE_SAMPLES", "15"))
+MIN_SAMPLES = max(5, int(os.getenv("MIN_RULE_SAMPLES", "5")))
 MIN_BULL_HIT_PCT = 55.0
 MAX_BEAR_HIT_PCT = 45.0
 BIG_MOVE_THRESHOLD_PCT = 4.0
@@ -155,7 +155,7 @@ def _load_latest_checkpoint(folder: Path) -> Optional[pd.DataFrame]:
     """Find the richest Phase 1 historical events CSV inside folder."""
     csvs = sorted(folder.glob("*.csv"), key=lambda p: p.stat().st_size, reverse=True)
     for p in csvs:
-        if "universe" in p.name.lower() or "watchlist" in p.name.lower():
+        if p.name != "historical_events.csv":
             continue
         try:
             df = pd.read_csv(p)
@@ -164,7 +164,8 @@ def _load_latest_checkpoint(folder: Path) -> Optional[pd.DataFrame]:
         hcol = _pick_col(df, ["headline", "title", "news", "event_text"])
         rcol = _pick_col(df, ["ret_1d_pct", "actual_1d_pct", "ret_1d", "return_1d", "actual_1d", "pct_change_1d"])
         if hcol and rcol and len(df) >= 30:
-            dcol = _pick_col(df, ["date", "event_date", "news_date", "pub_date", "published"])
+            dcol = _pick_col(df, ["day0_date", "date", "event_date", "news_date", "pub_date", "published"])
+            scol = _pick_col(df, ["symbol", "ticker"])
             vcol = _pick_col(df, ["vol_ratio_20d", "vol_ratio", "volume_ratio"])
             out = pd.DataFrame()
             bcol = _pick_col(df, ["full_text", "body", "content", "article", "summary", "description", "snippet"])
@@ -176,6 +177,7 @@ def _load_latest_checkpoint(folder: Path) -> Optional[pd.DataFrame]:
             out["headline_lc"] = out["full_text"].str.lower()
             out["ret_1d_pct"] = pd.to_numeric(df[rcol], errors="coerce")
             out["date"] = pd.to_datetime(df[dcol], errors="coerce").dt.strftime("%Y-%m-%d") if dcol else ""
+            out["symbol"] = df[scol].fillna("").astype(str).str.strip().str.upper() if scol else ""
             out["vol_ratio_20d"] = pd.to_numeric(df[vcol], errors="coerce") if vcol else np.nan
             out = out.dropna(subset=["ret_1d_pct"]).copy()
             if not out.empty and out["ret_1d_pct"].abs().median() < 0.15 and out["ret_1d_pct"].abs().max() < 1.0:
@@ -187,7 +189,7 @@ def _load_latest_checkpoint(folder: Path) -> Optional[pd.DataFrame]:
 
 def _attach_excess_returns(df: pd.DataFrame, bench_ticker: str) -> pd.DataFrame:
     df = df.copy()
-    df["excess_1d_pct"] = df["ret_1d_pct"]
+    df["excess_1d_pct"] = np.nan
     if yf is None or not df["date"].str.len().eq(10).any():
         return df
     valid_dates = sorted([d for d in df["date"].unique() if len(d) == 10])
@@ -201,7 +203,7 @@ def _attach_excess_returns(df: pd.DataFrame, bench_ticker: str) -> pd.DataFrame:
         if isinstance(close, pd.DataFrame):
             close = close.iloc[:, 0]
         bmap = {idx.strftime("%Y-%m-%d"): float(v) for idx, v in (close.pct_change() * 100.0).dropna().items()}
-        df["bench_1d_pct"] = df["date"].map(bmap).fillna(0.0)
+        df["bench_1d_pct"] = df["date"].map(bmap)
         df["excess_1d_pct"] = df["ret_1d_pct"] - df["bench_1d_pct"]
     except Exception:
         pass
@@ -212,10 +214,21 @@ def _rule_key(r: Dict) -> str:
     return str(r.get("pattern") or r.get("keyword") or r.get("rule") or "").strip().lower()
 
 
+def _pattern_events(df: pd.DataFrame, pattern: str) -> pd.DataFrame:
+    """Count a phrase once per stock and trading date, not per article."""
+    if not pattern.strip() or not {"symbol", "date", "headline_lc"}.issubset(df.columns):
+        return df.iloc[0:0].copy()
+    mask = df["headline_lc"].str.contains(
+        r"\b" + re.escape(pattern.strip().lower()) + r"\b", regex=True, na=False)
+    sub = df[mask].copy()
+    sub["symbol"] = sub["symbol"].fillna("").astype(str).str.strip().str.upper()
+    sub = sub[sub["symbol"].ne("") & sub["date"].notna() & sub["date"].astype(str).str.len().eq(10)]
+    return sub.drop_duplicates(["symbol", "date"])
+
+
 def _verify_rule(df: pd.DataFrame, pattern: str, expected_dir: str) -> Dict:
     pat = pattern.strip().lower()
-    mask = df["headline_lc"].str.contains(re.escape(pat), regex=True, na=False)
-    sub = df[mask]
+    sub = _pattern_events(df, pat).dropna(subset=["excess_1d_pct", "ret_1d_pct"])
     n = int(len(sub))
     if n < MIN_SAMPLES:
         return {"passed": False, "reason": f"low_samples ({n} < {MIN_SAMPLES})", "samples": n}
@@ -265,7 +278,7 @@ def _refine_market(folder: Path, market_label: str, bench_ticker: str, api_key: 
 
     # Identify repeated generic/noisy headlines & big unmatched movers
     freq = df["headline"].value_counts().head(15)
-    repeated_list = [f"({cnt}x) {hl}" for hl, cnt in freq.items() if cnt >= 4]
+    repeated_list = [f"({cnt}x) {hl}" for hl, cnt in freq.items() if cnt >= 5]
 
     if existing_keys:
         pat_re = "|".join(re.escape(k) for k in existing_keys[:120])
@@ -303,7 +316,8 @@ def _refine_market(folder: Path, market_label: str, bench_ticker: str, api_key: 
         '  "noise_phrases": ["lowercase generic headline phrase to ignore"]\n'
         "}\n"
         "Rules: Propose 8-15 high-signal event-driven phrases NOT already in EXISTING RULE PATTERNS. "
-        "Do NOT include ticker names or company names. Only genuine market catalysts."
+        "Do NOT include ticker names or company names. Only genuine market catalysts. "
+        f"Each pattern must occur on at least {MIN_SAMPLES} distinct stock-days."
     )
 
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL_NAME}:generateContent?key={api_key}"
@@ -383,6 +397,7 @@ def _refine_market(folder: Path, market_label: str, bench_ticker: str, api_key: 
         str(s).strip().lower()
         for s in (parsed.get("noise_phrases") or [])
         if str(s).strip() and len(str(s).strip()) >= 5
+        and len(_pattern_events(df, str(s))) >= MIN_SAMPLES
     ]
     merged_noise = sorted(noise_set | set(new_noise))
     noise_path.write_text(json.dumps(merged_noise, indent=2), encoding="utf-8")

@@ -43,11 +43,20 @@ def code_version(market):
         Path("phase1_learn_rules.py" if market == "india" else "us_phase1_learn_rules.py"),
         Path("stock_core/stock_analysis.py"), Path("stock_core/rating.py"),
         Path("stock_core/market_metrics.py"),
+        Path("stock_core/news_evidence.py"),
     ]
     digest = hashlib.sha256()
     for path in paths:
         digest.update(path.read_bytes())
     return digest.hexdigest()[:16]
+
+
+def parse_news_evidence(raw):
+    try:
+        items = json.loads(raw or "[]") if isinstance(raw, str) else raw
+    except (ValueError, TypeError):
+        return []
+    return [item for item in items if isinstance(item, dict)] if isinstance(items, list) else []
 
 
 def capture_rows(market, report_date, records, version, now, code_hash=None):
@@ -84,6 +93,8 @@ def capture_rows(market, report_date, records, version, now, code_hash=None):
             identifier += f":excluded:{now.astimezone(dt.timezone.utc).isoformat()}"
         reference = number(price_field)
         predicted = number("expected_move_pct")
+        evidence = parse_news_evidence(record.get("news_evidence_json"))
+        top_title = record.get("top_headline", "")
         rows.append({
             "id": identifier,
             "market": market, "date": report_date.isoformat(), "symbol": symbol,
@@ -91,6 +102,13 @@ def capture_rows(market, report_date, records, version, now, code_hash=None):
             "rules_hash": version, "score": number("score"),
             "code_hash": code_hash,
             "rating": str(record.get("rating", "")),
+            "company_name": record.get("company_name", ""),
+            "sector": record.get("sector", ""),
+            "top_headline": top_title,
+            "top_headline_url": next((item.get("url", "") for item in evidence
+                                      if item.get("title") == top_title), ""),
+            "news_evidence": evidence,
+            "filter_note": record.get("filter_note", ""),
             "predicted_pct": predicted,
             "currency": "INR" if market == "india" else "USD",
             "reference_close": reference,

@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 
 from stock_core.forward_validation import capture_rows, session_outcome
-from stock_core.price_report import price_report_rows, write_price_report
+from stock_core.price_report import previous_session_rows, price_report_rows, write_price_report
 
 
 class PriceReportTests(unittest.TestCase):
@@ -32,3 +32,17 @@ class PriceReportTests(unittest.TestCase):
             path = Path(tmp)
             write_price_report(path / "p.jsonl", path / "o.jsonl", path / "report.csv")
             self.assertIn("predicted_close", (path / "report.csv").read_text(encoding="utf-8"))
+
+    def test_previous_session_uses_latest_completed_date_per_market(self):
+        predictions = [
+            {"id": f"{market}:{day}", "market": market, "date": day, "symbol": "X",
+             "quality_status": "valid", "score": 70, "rating": "BUY"}
+            for market in ("india", "us")
+            for day in ("2026-07-02", "2026-07-03", "2026-07-06")
+        ]
+        # Monday before either market opens, with no weekend predictions.
+        now = dt.datetime(2026, 7, 6, 2, 30, tzinfo=dt.timezone.utc)
+        rows = previous_session_rows(predictions, [], now)
+        self.assertEqual({(r["market"], r["date"]) for r in rows},
+                         {("india", "2026-07-03"), ("us", "2026-07-03")})
+        self.assertTrue(all(r["status"] == "PENDING" for r in rows))

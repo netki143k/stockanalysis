@@ -3,9 +3,11 @@
 Market-specific news classification is supplied through a policy.
 """
 from dataclasses import dataclass
+import json
 from typing import Callable
 
 from stock_core.rating import assign_rating
+from stock_core.news_evidence import headline_context
 
 
 @dataclass(frozen=True)
@@ -37,6 +39,7 @@ def analyze_stock(row, articles, snaps, rule_lookup, regime, analyzer, policy, p
     vetoed = False
     has_real_catalyst = False
     noise_skipped = 0
+    news_evidence = []
 
     for art in articles:
         title = art["title"]
@@ -47,10 +50,19 @@ def analyze_stock(row, articles, snaps, rule_lookup, regime, analyzer, policy, p
             continue
         seen.add(norm)
 
-        if has_hard_veto(title):
+        veto = has_hard_veto(title)
+        if veto:
             vetoed = True
 
-        if is_noise_headline(title):
+        noise = is_noise_headline(title)
+        published = art.get("published_ist") or art.get("published_et")
+        evidence = {
+            "title": title, "url": art.get("link", ""),
+            "published_at": published.isoformat() if hasattr(published, "isoformat") else published,
+            "veto": veto, "noise": noise, "used_for_scoring": not noise,
+        }
+        news_evidence.append(evidence)
+        if noise:
             noise_skipped += 1
             continue
 
@@ -59,6 +71,8 @@ def analyze_stock(row, articles, snaps, rule_lookup, regime, analyzer, policy, p
             has_real_catalyst = True
 
         sent = score_sentiment(analyzer, title)
+        evidence.update({"category": cat, "sentiment": sent})
+        evidence.update(headline_context(title, analyzer, sent))
         bucket = sentiment_bucket(sent)
         sentiments.append(sent)
 
@@ -131,4 +145,5 @@ def analyze_stock(row, articles, snaps, rule_lookup, regime, analyzer, policy, p
         "data_quality": "; ".join(quality_flags) if quality_flags else "OK",
         "top_category": top_category,
         "top_headline": top_headline,
+        "news_evidence_json": json.dumps(news_evidence, ensure_ascii=False),
     }

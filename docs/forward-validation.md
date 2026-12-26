@@ -89,3 +89,30 @@ close, actual close-to-close change and price error. Absolute error is measured
 as a percentage of the actual close. EXCLUDED rows failed data-quality checks.
 The report retains the original forecast for comparison. A reference close can
 be stale if the data provider has not updated.
+
+## Previous session reference
+
+The `StockAnalysis_PreviousSession` tab and `data/previous_session_report.csv`
+show the latest completed captured session for each market. They include the
+original rating, score, headline, forecast, observed close and price error.
+Weekends and holidays use the most recent captured session. Missing outcomes
+remain pending. The tab includes all valid ratings for reference.
+
+## News evidence and LLM rules
+
+New captures retain the original RSS links, headlines, publication times,
+sentiment diagnostics and scoring flags. Find them in
+`data/forward_news_links.csv` or the `StockAnalysis_NewsLinks` Sheets tab.
+Older predictions cannot recover links that were never saved.
+
+Gemini picks must cite an exact supplied article URL for the same stock.
+Unsupported picks are discarded. Context sentiment flags mixed and some
+negated headlines for review. The production scoring formula remains unchanged
+until the diagnostic has been validated.
+
+The LLM rule refiner requires at least five distinct stock-day occurrences of
+the same phrase. Duplicate articles for a stock on the same day count once.
+The existing excess-return and directional gates must also pass. Set
+`MIN_RULE_SAMPLES` higher to require more evidence. Benchmark data must be
+available for a directional rule to pass. Five occurrences alone do not
+establish predictive accuracy.

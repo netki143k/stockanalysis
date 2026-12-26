@@ -1,16 +1,18 @@
 """Publish ledger snapshots to an explicitly configured Google spreadsheet."""
+import datetime as dt
 import json
 import os
 from pathlib import Path
 from urllib.parse import quote
 
 from stock_core.forward_validation import read_jsonl
-from stock_core.price_report import PRICE_COLUMNS, price_report_rows
+from stock_core.price_report import PRICE_COLUMNS, previous_session_rows, price_report_rows
+from stock_core.news_evidence import NEWS_COLUMNS, news_link_rows
 
 PREDICTION_COLUMNS = ("id", "market", "date", "symbol", "captured_at", "rules_hash",
                       "score", "rating", "predicted_pct", "currency", "reference_close", "predicted_close",
                       "code_hash", "quality_status", "quality_reason",
-                      "momentum_5d_pct", "sentiment")
+                      "momentum_5d_pct", "sentiment", "top_headline", "top_headline_url")
 OUTCOME_COLUMNS = ("id", "market", "date", "symbol", "rating", "score", "predicted_pct",
                    "forecast_actual_pct", "gross_pct", "net_pct", "benchmark_pct",
                    "cost_pct", "graded_at", "previous_close", "session_open", "actual_close")
@@ -34,7 +36,8 @@ def main():
     metadata.raise_for_status()
     tabs = {s["properties"]["title"]: s["properties"] for s in metadata.json().get("sheets", [])}
     names = ("StockAnalysis_Predictions", "StockAnalysis_Outcomes", "StockAnalysis_Summary",
-             "StockAnalysis_Comparisons", "StockAnalysis_PriceReport")
+             "StockAnalysis_Comparisons", "StockAnalysis_PriceReport", "StockAnalysis_PreviousSession",
+             "StockAnalysis_NewsLinks")
     requests = [{"addSheet": {"properties": {"title": name}}} for name in names if name not in tabs]
     if requests:
         response = session.post(base + ":batchUpdate", json={"requests": requests}, timeout=60)
@@ -61,8 +64,11 @@ def main():
             comparison_rows.append([market, model, *[
                 json.dumps(values[c]) if isinstance(values.get(c), list) else
                 (values.get(c) if values.get(c) is not None else "") for c in comparison_columns]])
-    prices = price_report_rows(read_jsonl("data/forward_predictions.jsonl"),
-                               read_jsonl("data/forward_outcomes.jsonl"))
+    predictions = read_jsonl("data/forward_predictions.jsonl")
+    outcomes = read_jsonl("data/forward_outcomes.jsonl")
+    prices = price_report_rows(predictions, outcomes)
+    previous = previous_session_rows(predictions, outcomes, dt.datetime.now(dt.timezone.utc))
+    news = news_link_rows(predictions)
     tables = {
         names[0]: table("data/forward_predictions.jsonl", PREDICTION_COLUMNS),
         names[1]: table("data/forward_outcomes.jsonl", OUTCOME_COLUMNS),
@@ -72,6 +78,10 @@ def main():
         names[3]: comparison_rows,
         names[4]: [list(PRICE_COLUMNS)] + [
             [row.get(c) if row.get(c) is not None else "" for c in PRICE_COLUMNS] for row in prices],
+        names[5]: [list(PRICE_COLUMNS)] + [
+            [row.get(c) if row.get(c) is not None else "" for c in PRICE_COLUMNS] for row in previous],
+        names[6]: [list(NEWS_COLUMNS)] + [
+            [row.get(c) if row.get(c) is not None else "" for c in NEWS_COLUMNS] for row in news],
     }
     for name, values in tables.items():
         # Expand dedicated tabs before writing large ledgers.
@@ -87,6 +97,13 @@ def main():
         response = session.put(base + "/values/" + target, params={"valueInputOption": "RAW"},
                                json={"values": values}, timeout=120)
         response.raise_for_status()
+        # Remove obsolete generated rows when a previous-session snapshot shrinks.
+        # Limit the clear to the columns managed by this exporter.
+        if len(values) < rows:
+            last_column = chr(ord("A") + len(values[0]) - 1)
+            remainder = quote(f"'{name}'!A{len(values) + 1}:{last_column}{rows}", safe="")
+            response = session.post(base + "/values/" + remainder + ":clear", json={}, timeout=60)
+            response.raise_for_status()
     print("Google Sheets snapshots updated.")
 
 

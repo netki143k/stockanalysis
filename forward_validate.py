@@ -10,11 +10,19 @@ from stock_core.forward_validation import (
     MARKETS, append_unique, capture_rows, code_version, model_version, read_jsonl, session_outcome,
 )
 from stock_core.forward_comparison import compare_models
-from stock_core.price_report import write_price_report
+from stock_core.price_report import write_previous_session_report, write_price_report
+from stock_core.news_evidence import write_news_links
 
 PREDICTIONS = Path("data/forward_predictions.jsonl")
 OUTCOMES = Path("data/forward_outcomes.jsonl")
 PRICE_REPORT = Path("data/forward_price_report.csv")
+PREVIOUS_REPORT = Path("data/previous_session_report.csv")
+
+
+def refresh_price_reports(now):
+    write_price_report(PREDICTIONS, OUTCOMES, PRICE_REPORT)
+    write_previous_session_report(PREDICTIONS, OUTCOMES, PREVIOUS_REPORT, now)
+    write_news_links(PREDICTIONS, Path("data/forward_news_links.csv"))
 
 
 def capture(market, report_dir=None):
@@ -30,7 +38,7 @@ def capture(market, report_dir=None):
         rows = capture_rows(market, day, csv.DictReader(stream),
                             model_version(directory / "learned_rules.json"), now, code_version(market))
     count = append_unique(PREDICTIONS, rows, "id")
-    write_price_report(PREDICTIONS, OUTCOMES, PRICE_REPORT)
+    refresh_price_reports(now)
     valid = sum(r["quality_status"] == "valid" for r in rows)
     print(f"[{market}] Recorded {count} new predictions; {valid}/{len(rows)} quality-valid")
     if not rows:
@@ -85,7 +93,7 @@ def grade():
         if outcome is not None:
             results.append(outcome)
     append_unique(OUTCOMES, results, "id")
-    write_price_report(PREDICTIONS, OUTCOMES, PRICE_REPORT)
+    refresh_price_reports(now)
     outcomes = read_jsonl(OUTCOMES)
     summary = {"updated_utc": now.isoformat(), "markets": {}}
     for market in MARKETS:

@@ -54,6 +54,10 @@ jobs:
         if: env.RUN_MODE == 'grade'
         run: python forward_validate.py grade
 
+      - name: Rebuild dashboard with previous session
+        if: env.RUN_MODE == 'grade'
+        run: python tabbed_dashboard_builder.py
+
       - name: Publish comparisons to Google Sheets
         if: always() && (steps.india.outcome == 'success' || steps.us.outcome == 'success' || (env.RUN_MODE == 'grade' && success()))
         continue-on-error: true
@@ -73,7 +77,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for path in data/forward_predictions.jsonl data/forward_outcomes.jsonl data/forward_price_report.csv docs/forward_validation.json docs/forward_comparison.json; do
+          for path in data/forward_predictions.jsonl data/forward_outcomes.jsonl data/forward_price_report.csv data/previous_session_report.csv data/forward_news_links.csv docs/forward_validation.json docs/forward_comparison.json docs/index.html; do
             if [ -f "$path" ]; then git add -- "$path"; fi
           done
           if ! git diff --cached --quiet; then

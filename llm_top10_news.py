@@ -14,6 +14,7 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import json
+import math
 import os
 import re
 from pathlib import Path
@@ -29,6 +30,7 @@ from enrichment_helpers import (
     load_enrichment_bundle,
     post_gemini_with_retry,
 )
+from stock_core.forward_validation import parse_news_evidence
 
 IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
 GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite")
@@ -94,12 +96,57 @@ def format_all_stocks(
         if note.lower() == "nan":
             note = ""
         en_suffix = format_stock_enrichment_suffix(sym, en_map)
+        evidence = report_evidence(r.get("news_evidence_json"))
+        evidence_text = json.dumps(evidence, ensure_ascii=False) if evidence else "[]"
         lines.append(
             f"[{market}] {sym} ({sec}) | {rating} score={score}{en_suffix} | "
             f"close={currency}{price} trend={trend} rsi={rsi} sent={sent} | "
-            f"cat={cat} {('note=' + note) if note else ''} | headline: {hl}"
+            f"cat={cat} {('note=' + note) if note else ''} | headline: {hl} | evidence={evidence_text}"
         )
     return lines
+
+
+def report_evidence(raw):
+    items = [x for x in parse_news_evidence(raw)
+             if x.get("url") and x.get("title") and x.get("used_for_scoring")]
+    return sorted(items, key=lambda x: abs(float(x.get("context_sentiment") or 0)), reverse=True)[:3]
+
+
+def allowed_evidence(report_path):
+    if not report_path or not report_path.exists():
+        return {}
+    frame = pd.read_csv(report_path)
+    return {str(r.get("symbol", "")).strip().upper():
+            {x["url"]: x for x in report_evidence(r.get("news_evidence_json"))}
+            for _, r in frame.iterrows()}
+
+
+def validate_picks(picks, allowed):
+    """Keep only unique picks grounded in an article supplied for that stock."""
+    accepted, seen = [], set()
+    if not isinstance(picks, list):
+        return []
+    for pick in picks:
+        if not isinstance(pick, dict):
+            continue
+        market = str(pick.get("market", "")).strip().upper()
+        symbol = str(pick.get("symbol", "")).strip().upper()
+        url = str(pick.get("url", "")).strip()
+        article = allowed.get(market, {}).get(symbol, {}).get(url)
+        impact = str(pick.get("impact", "")).upper()
+        try:
+            score = float(pick.get("score"))
+        except (TypeError, ValueError):
+            continue
+        if not article or (market, symbol) in seen or impact not in ("BULLISH", "BEARISH", "NEUTRAL") or not math.isfinite(score):
+            continue
+        seen.add((market, symbol))
+        accepted.append({**pick, "market": "India" if market == "INDIA" else "US",
+                         "symbol": symbol, "score": max(0, min(100, round(score))),
+                         "impact": impact, "url": url, "headline": article["title"],
+                         "sentiment": article.get("sentiment_label", "UNKNOWN")})
+    accepted.sort(key=lambda x: x["score"], reverse=True)
+    return [{**row, "rank": i} for i, row in enumerate(accepted[:10], 1)]
 
 
 def call_gemini(
@@ -126,6 +173,9 @@ Below are:
 Your job:
 - Go through the COMPLETE news list for ALL India (NSE) and ALL US stocks below—do NOT skip stocks further down the list—and evaluate every stock against ALL of our learned rules provided above.
 - Ignore noisy listicles, generic "Nifty 50 Outlook" / "Share Market News" blogs, "X vs Y" comparisons, and no-news stocks.
+- Use the supplied evidence URLs and publication times. Distinguish reported facts from interpretation.
+- Treat mixed or negated headlines cautiously. Consider both positive and negative evidence.
+- Do not invent earnings surprises, sources, price targets or rule matches. Lower conviction when evidence is weak.
 - Penalize stocks with regulatory/legal/fraud risks, earnings misses, guidance cuts, downtrends (trend=DOWN), or expensive P/E vs sector peers without growth.
 - Factor in sector rotation (prefer RISK-ON sectors) and flag upcoming earnings (EARNINGS_SOON) as event risk in why_it_matters.
 - After evaluating every stock's complete news and matching rules, assign a final rating (STRONG BUY / BUY / HOLD / AVOID) and conviction score (0-100), then return the **Top 10 highest-conviction suggestions** across India and US (ideally ~5 India + ~5 US when strong candidates exist).
@@ -139,7 +189,7 @@ Return ONLY a valid JSON array of up to 10 objects with these exact keys:
 - "catalyst": short label (e.g. "Earnings Beat", "Order Win", "Rule Match + Uptrend", "Regulatory Risk")
 - "headline": concise summary of the stock's key news
 - "why_it_matters": 1-2 sentences citing the matching learned rule, trend/RSI alignment, fundamentals/sector/earnings context, and why it makes the Top 10
-- "url": ""
+- "url": exact URL from that stock's supplied evidence
 
 === INDIA MARKET REGIME ===
 Status: {india_regime.get('status', 'N/A')} | VIX: {india_regime.get('vix')} | Note: {india_regime.get('note', '')}
@@ -202,11 +252,19 @@ Status: {us_regime.get('status', 'N/A')} | VIX: {us_regime.get('vix')} | Note: {
     if resp is None or not resp.ok:
         print('Skipping LLM Top 10 for this run so the dashboard build still succeeds.')
         return []
-    data = resp.json()
-    text = data["candidates"][0]["content"]["parts"][0]["text"].strip()
+    try:
+        data = resp.json()
+        text = data["candidates"][0]["content"]["parts"][0]["text"].strip()
+    except (ValueError, KeyError, IndexError, TypeError):
+        print("Gemini returned no usable candidate; skipping picks.")
+        return []
     text = re.sub(r"^```json\s*|\s*```$", "", text, flags=re.IGNORECASE).strip()
-    parsed = json.loads(text)
-    return parsed if isinstance(parsed, list) else parsed.get("top_10", [])
+    try:
+        parsed = json.loads(text)
+        return parsed if isinstance(parsed, list) else parsed.get("top_10", [])
+    except (ValueError, AttributeError):
+        print("Gemini returned an invalid JSON response; skipping picks.")
+        return []
 
 
 def main() -> None:
@@ -254,6 +312,12 @@ def main() -> None:
         sector_heatmap_txt=heatmap_txt,
         watchlist_alerts_txt=alerts_txt,
     )
+    top10 = validate_picks(top10, {
+        "INDIA": allowed_evidence(india_report), "US": allowed_evidence(us_report),
+    })
+    if not top10:
+        print("No evidence-grounded picks returned; keeping the previous report.")
+        return
 
     payload = {
         "date": target_date.isoformat(),
