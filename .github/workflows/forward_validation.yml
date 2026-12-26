@@ -34,9 +34,19 @@ jobs:
       - name: Install dependencies
         run: python -m pip install -r requirements.txt
 
+      - name: Check pre-market capture window
+        id: window
+        if: env.RUN_MODE == 'india' || env.RUN_MODE == 'us'
+        run: |
+          eligible=$(python forward_validate.py check-window "$RUN_MODE")
+          echo "eligible=$eligible" >> "$GITHUB_OUTPUT"
+          if [ "$eligible" != "true" ]; then
+            echo "Capture skipped outside the market's weekday pre-open window." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
       - name: Score and capture India
         id: india
-        if: env.RUN_MODE == 'india'
+        if: env.RUN_MODE == 'india' && steps.window.outputs.eligible == 'true'
         continue-on-error: true
         run: |
           python phase2_premarket_score.py --watchlist data/watchlist_top100.csv --out-dir "$RUNNER_TEMP/forward-report"
@@ -44,7 +54,7 @@ jobs:
 
       - name: Score and capture US
         id: us
-        if: env.RUN_MODE == 'us'
+        if: env.RUN_MODE == 'us' && steps.window.outputs.eligible == 'true'
         continue-on-error: true
         run: |
           python us_phase2_premarket_score.py --watchlist data_us/watchlist_top100.csv --out-dir "$RUNNER_TEMP/forward-report"

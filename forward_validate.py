@@ -1,4 +1,5 @@
 """Capture or grade forward predictions without changing the scoring scripts."""
+from stock_core.display_time import format_ist
 import argparse
 import csv
 import datetime as dt
@@ -7,7 +8,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from stock_core.forward_validation import (
-    MARKETS, append_unique, capture_rows, code_version, model_version, read_jsonl, session_outcome,
+    MARKETS, append_unique, capture_rows, capture_window_reason, code_version, model_version, read_jsonl, session_outcome,
 )
 from stock_core.forward_comparison import compare_models
 from stock_core.price_report import write_previous_session_report, write_price_report
@@ -42,7 +43,7 @@ def capture(market, report_dir=None):
     valid = sum(r["quality_status"] == "valid" for r in rows)
     print(f"[{market}] Recorded {count} new predictions; {valid}/{len(rows)} quality-valid")
     if not rows:
-        print(f"[{market}] Capture skipped: outside same-day pre-market window or empty report; UTC={now.isoformat()}")
+        print(f"[{market}] Capture skipped: outside same-day pre-market window or empty report; time={format_ist(now)}")
     if valid < len(rows):
         reasons = sorted({r["quality_reason"] for r in rows if r["quality_reason"]})
         print(f"[{market}] Excluded from grading: {', '.join(reasons)}")
@@ -128,8 +129,17 @@ if __name__ == "__main__":
     cap = sub.add_parser("capture")
     cap.add_argument("market", choices=MARKETS)
     cap.add_argument("--report-dir")
+    window = sub.add_parser("check-window")
+    window.add_argument("market", choices=MARKETS)
     sub.add_parser("grade")
     args = parser.parse_args()
+    if args.command == "check-window":
+        import sys
+        now = dt.datetime.now(dt.timezone.utc)
+        reason = capture_window_reason(args.market, now)
+        print(f"[{args.market}] {format_ist(now)}: {reason or 'capture window open'}", file=sys.stderr)
+        print("false" if reason else "true")
+        raise SystemExit(0)
     if args.command == "capture":
         raise SystemExit(0 if capture(args.market, args.report_dir) else 1)
     grade()

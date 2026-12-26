@@ -24,11 +24,14 @@ Run directly in D:\\stockanalysis\\stockanalysis\\:
 
 from __future__ import annotations
 
+from stock_core.display_time import format_ist
+
 import datetime as dt
 import html
 import json
 from pathlib import Path
 from typing import Any, Dict, List, Tuple
+from urllib.parse import urlencode, urlsplit
 
 import pandas as pd
 
@@ -165,6 +168,25 @@ def _badge_style(label: str) -> Tuple[str, str]:
     return "#fef3c7", "#92400e"
 
 
+def _news_source_link(url, headline):
+    """Render a saved article URL, or a clearly labeled search for legacy picks."""
+    url = str(url or "").strip()
+    try:
+        parsed = urlsplit(url)
+        valid = parsed.scheme.lower() in ("http", "https") and bool(parsed.hostname)
+    except ValueError:
+        valid = False
+    if valid:
+        label = "Read original article"
+    elif headline:
+        url = "https://news.google.com/search?" + urlencode({"q": str(headline)})
+        label = "Search for article · source URL unavailable"
+    else:
+        return ""
+    return (f'<a href="{html.escape(url, quote=True)}" target="_blank" '
+            f'rel="noopener noreferrer">{label} ↗</a>')
+
+
 def _build_tab_llm_feed(docs: Path) -> str:
     raw_path = docs / "llm_top10_news.json"
     raw = json.loads(raw_path.read_text(encoding="utf-8")) if raw_path.exists() else {}
@@ -178,19 +200,21 @@ def _build_tab_llm_feed(docs: Path) -> str:
 
     updated = ""
     if isinstance(raw, dict):
-        updated = str(raw.get("updated_utc") or raw.get("date") or "")
+        updated = format_ist(raw.get("updated_utc") or raw.get("date") or "")
 
     cards: List[str] = []
     for idx, x in enumerate(items, 1):
         market = html.escape(str(x.get("market") or ""))
         sym = html.escape(str(x.get("symbol") or x.get("ticker") or ""))
-        verdict = str(x.get("verdict") or x.get("sentiment") or x.get("rating") or "HOLD").upper()
+        verdict = str(x.get("impact") or x.get("verdict") or x.get("sentiment") or x.get("rating") or "HOLD").upper()
         bg, fg = _badge_style(verdict)
         conf = x.get("confidence") if x.get("confidence") is not None else x.get("score")
         conf_str = f"{conf}/100" if conf is not None else "—"
         cat = html.escape(str(x.get("catalyst_type") or x.get("category") or "News Catalyst"))
-        headline = html.escape(str(x.get("news_headline") or x.get("headline") or x.get("title") or ""))
-        reason = html.escape(str(x.get("reason") or x.get("rationale") or x.get("summary") or ""))
+        headline_text = str(x.get("news_headline") or x.get("headline") or x.get("title") or "")
+        headline = html.escape(headline_text)
+        source_link = _news_source_link(x.get("url"), headline_text)
+        reason = html.escape(str(x.get("why_it_matters") or x.get("reason") or x.get("rationale") or x.get("summary") or ""))
         risk = html.escape(str(x.get("key_risk") or ""))
 
         risk_html = f'<div style="font-size:12px;color:#991b1b;margin-top:2px;"><strong>Risk:</strong> {risk}</div>' if risk else ""
@@ -205,6 +229,7 @@ def _build_tab_llm_feed(docs: Path) -> str:
             f'</div>'
             f'<div style="font-size:12px;color:#2563eb;font-weight:600;">{cat}</div>'
             f'<div style="font-size:13.5px;font-weight:600;color:#111827;">{headline}</div>'
+            f'<div style="font-size:13px;">{source_link}</div>'
             f'{reason_html}{risk_html}'
             f'</div>'
         )
@@ -224,7 +249,7 @@ def _phase1_market_block(title: str, folder: Path, universe_csv: str) -> str:
     n_proposed = len(sugs)
     n_verified = sum(1 for s in sugs if s.get("passed"))
     n_rejected = max(0, n_proposed - n_verified)
-    last_ref = html.escape(str(review.get("updated_utc") or "Not run yet"))
+    last_ref = html.escape(format_ist(review.get("updated_utc") or "Not run yet"))
 
     noise_path = folder / "noise_phrases.json"
     noise_list = []
@@ -360,7 +385,7 @@ def _build_tab_previous_session(data_dir: Path = Path("data"), now=None) -> str:
 
 
 def build_tabbed_index_html(docs: Path = Path("docs")) -> Path:
-    now_utc = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+    now_ist = format_ist()
     tab_rec = _build_tab_recommendations(docs)
     tab_llm = _build_tab_llm_feed(docs)
     tab_p1 = _build_tab_phase1()
@@ -411,6 +436,18 @@ def build_tabbed_index_html(docs: Path = Path("docs")) -> Path:
   .tbl th {{ color:#374151; border-bottom:1px solid var(--border); }}
   .empty-box {{ background:#fff; border:1px dashed #d1d5db; border-radius:12px; padding:18px; color:var(--muted); font-size:13px; }}
   footer {{ margin-top:24px; font-size:11px; color:var(--muted); }}
+  @media (max-width: 640px) {{
+    .wrap {{ padding:12px 10px 28px; }}
+    h1 {{ font-size:20px; }}
+    .tabs {{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:4px; }}
+    .tab-btn {{ min-height:44px; padding:8px 4px; font-size:13px; white-space:normal; }}
+    .grid {{ grid-template-columns:minmax(0,1fr); }}
+    .card, .panel {{ min-width:0; overflow-wrap:anywhere; }}
+    .panel {{ padding:10px; }}
+    .kpi-grid {{ grid-template-columns:repeat(2,minmax(0,1fr)); }}
+    .tbl {{ min-width:600px; }}
+    .panel > div, .tab-panel > div {{ max-width:100%; }}
+  }}
 </style>
 </head>
 <body>
@@ -418,7 +455,7 @@ def build_tabbed_index_html(docs: Path = Path("docs")) -> Path:
   <header>
     <div>
       <h1>India &amp; US Stock Analysis Dashboard</h1>
-      <div class="meta">Updated {html.escape(now_utc)}</div>
+      <div class="meta">Updated {html.escape(now_ist)}</div>
     </div>
   </header>
 

@@ -14,6 +14,8 @@ Includes:
 
 from __future__ import annotations
 
+from stock_core.display_time import format_ist
+
 import datetime as dt
 import html
 import json
@@ -300,7 +302,7 @@ def build_html(
     alert_chips_html = render_watchlist_alert_chips_html(en_bundle.get("watchlist_alerts", {}))
     india_rows: List[Dict] = payload["india_rows"]
     us_rows: List[Dict] = payload["us_rows"]
-    updated_at: str = payload["updated_utc"]
+    updated_at: str = format_ist(payload["updated_utc"])
     nse_date: str = payload["nse_report_date"] or "Not yet run"
     us_date: str = payload["us_report_date"] or "Not yet run"
 

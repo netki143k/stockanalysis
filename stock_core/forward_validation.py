@@ -12,6 +12,19 @@ MARKETS = {
 }
 
 
+def capture_window_reason(market, now):
+    """Return why a capture is ineligible, or an empty string in the window."""
+    if now.tzinfo is None:
+        raise ValueError("Prediction timestamp must include a timezone")
+    zone, opening, _, _, _ = MARKETS[market]
+    local = now.astimezone(ZoneInfo(zone))
+    if local.weekday() >= 5:
+        return "weekend"
+    if not dt.time(6) <= local.time() < opening:
+        return "outside_pre_market_window"
+    return ""
+
+
 def read_jsonl(path):
     path = Path(path)
     if not path.exists():
@@ -66,7 +79,7 @@ def capture_rows(market, report_date, records, version, now, code_hash=None):
     local = now.astimezone(ZoneInfo(zone))
     # Only record same-day, weekday pre-market reports. Holidays remain pending
     # until a matching market session exists.
-    if local.date() != report_date or local.weekday() >= 5 or not dt.time(6) <= local.time() < opening:
+    if local.date() != report_date or capture_window_reason(market, now):
         return []
     rows = []
     for record in records:

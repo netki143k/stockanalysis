@@ -5,6 +5,7 @@ import os
 from pathlib import Path
 from urllib.parse import quote
 
+from stock_core.display_time import format_ist
 from stock_core.forward_validation import read_jsonl
 from stock_core.price_report import PRICE_COLUMNS, previous_session_rows, price_report_rows
 from stock_core.news_evidence import NEWS_COLUMNS, news_link_rows
@@ -83,6 +84,16 @@ def main():
         names[6]: [list(NEWS_COLUMNS)] + [
             [row.get(c) if row.get(c) is not None else "" for c in NEWS_COLUMNS] for row in news],
     }
+    # Convert timestamps only at the presentation boundary. The ledgers retain
+    # their timezone-aware originals for grading and deduplication.
+    timestamp_columns = {"captured_at", "graded_at", "published_at"}
+    for values in tables.values():
+        for index, column in enumerate(values[0]):
+            if column in timestamp_columns:
+                values[0][index] = column + "_ist"
+                for row in values[1:]:
+                    if row[index]:
+                        row[index] = format_ist(row[index])
     for name, values in tables.items():
         # Expand dedicated tabs before writing large ledgers.
         grid = tabs[name]["gridProperties"]

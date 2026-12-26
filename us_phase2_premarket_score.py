@@ -13,6 +13,8 @@ Features:
 
 from __future__ import annotations
 
+from stock_core.display_time import format_ist
+
 import argparse
 import concurrent.futures
 import datetime as dt
@@ -133,7 +135,7 @@ def main() -> None:
 
     watchlist = pd.read_csv(args.watchlist)
     symbols = [str(s).strip() for s in watchlist["symbol"].tolist()]
-    print(f"Running US Pre-Market Analysis ({dt.datetime.now(ET).strftime('%Y-%m-%d %H:%M ET')})")
+    print(f"Running US Pre-Market Analysis ({format_ist()})")
     print(f"Regime: {regime['status']} | VIX: {regime['vix']} | Watchlist: {len(watchlist)} | Workers: {args.workers}")
 
     snaps = batch_price_snapshots(symbols)

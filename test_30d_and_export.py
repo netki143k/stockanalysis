@@ -16,6 +16,8 @@ Run locally in D:\\stockanalysis\\stockanalysis\\:
 
 from __future__ import annotations
 
+from stock_core.display_time import format_ist
+
 import datetime as dt
 import html
 import json
@@ -339,7 +341,7 @@ def build_backtest_scorecard_html(data: Dict) -> str:
     return (
         '<section style="margin:20px auto;max-width:1040px;font-family:system-ui,-apple-system,sans-serif;padding:0 12px;">'
         '<h1 style="margin:0 0 4px;font-size:22px;">Local Test Results (India + US)</h1>'
-        f'<p style="margin:0;font-size:12.5px;color:#6b7280;">Updated {html.escape(str(data.get("updated_utc","")))} · Equal-weight 1-day simulation after estimated trading costs.</p>'
+        f'<p style="margin:0;font-size:12.5px;color:#6b7280;">Updated {html.escape(format_ist(data.get("updated_utc","")))} · Equal-weight 1-day simulation after estimated trading costs.</p>'
         + _render_market_section(data.get("india") or {})
         + _render_market_section(data.get("us") or {})
         + '<p style="margin-top:16px;font-size:11px;color:#6b7280;">This is for informational purposes only. For financial advice, consult a professional.</p>'
