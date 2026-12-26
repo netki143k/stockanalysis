@@ -44,7 +44,7 @@ def load_json(path: Path, default):
 
 
 def summarize_rules(rulebook: Dict, max_rules: int = 25) -> str:
-    rules = rulebook.get("rules", [])[:max_rules]
+    rules = rulebook.get("rules", [])
     if not rules:
         return "No rules loaded."
     lines = []
@@ -105,10 +105,10 @@ Below are:
 3) ALL {len(india_lines)} India (NSE) stocks and ALL {len(us_lines)} US stocks with today's score, trend, RSI, rating, and top news headline.
 
 Your job:
-- Cross-check every stock's fresh news against our learned rules, trend status, RSI, and market regime.
-- Ignore noisy listicles, "X vs Y" comparisons, and weak/no-news stocks.
-- Penalize stocks with regulatory/legal/fraud risks or downtrends (trend=DOWN).
-- Select the **Top 10 highest-conviction actionable suggestions** across India and US (ideally ~5 India + ~5 US when strong candidates exist).
+- Go through the COMPLETE news list for ALL India (NSE) and ALL US stocks below?do NOT skip stocks further down the list?and evaluate every stock against ALL of our learned rules provided above.
+- Ignore noisy listicles, generic "Nifty 50 Outlook" / "Share Market News" blogs, "X vs Y" comparisons, and no-news stocks.
+- Penalize stocks with regulatory/legal/fraud risks, earnings misses, guidance cuts, or downtrends (trend=DOWN).
+- After evaluating every stock's complete news and matching rules, assign a final rating (STRONG BUY / BUY / HOLD / AVOID) and conviction score (0-100), then return the **Top 10 highest-conviction suggestions** across India and US (ideally ~5 India + ~5 US when strong candidates exist).
 
 Return ONLY a valid JSON array of up to 10 objects with these exact keys:
 - "rank": integer 1 to 10
@@ -152,7 +152,7 @@ Status: {us_regime.get('status', 'N/A')} | VIX: {us_regime.get('vix')} | Note: {
             ]
             if model_name not in avail and avail:
                 preferred = [
-                    "gemini-2.5-flash", "gemini-flash-latest", "gemini-2.5-flash-lite",
+                    "gemini-3.5-flash-lite", "gemini-flash-latest", "gemini-3.5-flash-lite-lite",
                     "gemini-2.0-flash", "gemini-1.5-flash", "gemini-pro-latest",
                 ]
                 chosen = next((p for p in preferred if p in avail), None)
