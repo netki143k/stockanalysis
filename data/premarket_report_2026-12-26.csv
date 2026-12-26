@@ -1,11 +1,11 @@
 symbol,company_name,sector,last_close_inr,news_count,avg_sentiment,matched_rules,expected_move_pct,upside_p75_pct,hist_win_rate_pct,score,rating,top_category,top_headline
 POLYCAB.NS,Polycab India,Cables,7085.0,2,0.35,2,0.39,2.23,59.2,55.3,HOLD,General,"Home Improvement Trends in 2026: Safety, Quality and Changing Consumer Preferences Take Centre Stage - Indian Retailer"
 SHRIRAMFIN.NS,Shriram Finance,Financials,872.3,7,0.308,7,0.05,1.24,52.5,51.7,HOLD,General,"Sensex, Nifty open higher tracking Asian gains and easing crude prices; realty leads sectoral rally - DD News"
-INFY.NS,Infosys,IT,1083.5,15,0.221,15,-0.1,2.23,57.8,50.6,HOLD,General,"Worst Nifty losers of 2026: Infosys, HDFC Bank, 8 others that dragged the benchmark lower. See full list - The Economic Times"
-ICICIBANK.NS,ICICI Bank,Banking,1630.0,15,0.146,15,-0.07,2.23,57.6,49.4,HOLD,General,"Sensex jumps 422 points, Nifty reclaims 26K mark on buying in IT, banking shares - DD News"
+INFY.NS,Infosys,IT,1083.5,15,0.19,15,-0.09,2.23,58.5,50.3,HOLD,General,"Worst Nifty losers of 2026: Infosys, HDFC Bank, 8 others that dragged the benchmark lower. See full list - The Economic Times"
+ICICIBANK.NS,ICICI Bank,Banking,1630.0,15,0.169,15,-0.07,2.23,57.3,49.7,HOLD,General,"Sensex jumps 422 points, Nifty reclaims 26K mark on buying in IT, banking shares - DD News"
+LT.NS,Larsen & Toubro,Infrastructure,4220.0,7,0.178,7,0.06,2.23,53.6,49.7,HOLD,General,"Sensex jumps 422 points, Nifty reclaims 26K mark on buying in IT, banking shares - DD News"
 BAJFINANCE.NS,Bajaj Finance,Financials,1075.0,15,0.145,15,-0.06,2.23,54.5,48.8,HOLD,General,"Sensex jumps 422 points, Nifty reclaims 26K mark on buying in IT, banking shares - DD News"
-HDFCBANK.NS,HDFC Bank,Banking,859.8,15,0.106,15,-0.24,2.29,59.4,48.3,HOLD,General,"Worst Nifty losers of 2026: Infosys, HDFC Bank, 8 others that dragged the benchmark lower. See full list - The Economic Times"
-SBIN.NS,State Bank of India,Banking,1092.0,15,0.08,15,-0.19,2.23,59.1,48.0,HOLD,General,Indian banks hit by fresh cyberattacks; here's how to protect your accounts - bfsi.economictimes.indiatimes.com
-RELIANCE.NS,Reliance Industries,Energy,1228.8,14,0.085,14,-0.1,1.29,53.5,47.4,HOLD,Earnings,NDTV Profit Live TV: Watch Business News & Stock Market Live - NDTV Profit
-LT.NS,Larsen & Toubro,Infrastructure,4220.0,10,0.011,10,-0.28,2.23,57.0,46.0,HOLD,General,"Sensex jumps 422 points, Nifty reclaims 26K mark on buying in IT, banking shares - DD News"
-TCS.NS,Tata Consultancy Services,IT,2474.9,11,0.008,11,-0.51,2.23,60.3,45.6,HOLD,General,"Worst Nifty losers of 2026: Infosys, HDFC Bank, 8 others that dragged the benchmark lower. See full list - The Economic Times"
+SBIN.NS,State Bank of India,Banking,1092.0,15,0.095,15,-0.23,2.23,59.9,48.3,HOLD,General,"Sensex jumps 422 points, Nifty reclaims 26K mark on buying in IT, banking shares - DD News"
+RELIANCE.NS,Reliance Industries,Energy,1228.8,14,0.073,14,-0.09,1.29,54.1,47.3,HOLD,Earnings,NDTV Profit Live TV: Watch Business News & Stock Market Live - NDTV Profit
+HDFCBANK.NS,HDFC Bank,Banking,859.8,15,0.069,15,-0.32,2.29,58.7,47.2,HOLD,General,"Worst Nifty losers of 2026: Infosys, HDFC Bank, 8 others that dragged the benchmark lower. See full list - The Economic Times"
+TCS.NS,Tata Consultancy Services,IT,2474.9,10,0.009,10,-0.55,2.23,60.8,45.5,HOLD,General,"Worst Nifty losers of 2026: Infosys, HDFC Bank, 8 others that dragged the benchmark lower. See full list - The Economic Times"
