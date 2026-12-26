@@ -84,12 +84,29 @@ def _extract_llm_items(raw: Any) -> List[Dict]:
 def _build_tab_recommendations(docs: Path) -> str:
     hm = _read_json(docs / "sector_heatmap.json")
     enr = _read_json(docs / "enriched_candidates.json")
+    if not enr:
+        raw_se = _read_json(docs / "stock_enrichment.json")
+        if raw_se:
+            if isinstance(raw_se, dict) and ("india" in raw_se or "us" in raw_se):
+                enr = raw_se
+            else:
+                items = list(raw_se.values()) if isinstance(raw_se, dict) else (raw_se if isinstance(raw_se, list) else [])
+                items = [x for x in items if isinstance(x, dict)]
+                ind, us = [], []
+                for x in items:
+                    sym = str(x.get("symbol") or x.get("ticker") or "")
+                    mkt = str(x.get("market") or "").lower()
+                    if "india" in mkt or sym.upper().endswith((".NS", ".BO")):
+                        ind.append(x)
+                    else:
+                        us.append(x)
+                enr = {"india": ind, "us": us}
     wl = _read_json(docs / "watchlist_alerts.json")
     bt = _read_json(docs / "backtest_30d.json")
 
     parts: List[str] = [
         '<div class="subtitle">Simple daily action plan — <strong>BUY</strong> = strong score, no near-term earnings &nbsp;·&nbsp; '
-        '<strong>WAIT</strong> = mixed or earnings ≤14d &nbsp;·&nbsp; <strong>AVOID</strong> = weak score.</div>'
+        '<strong>HOLD</strong> = mixed or earnings ≤14d &nbsp;·&nbsp; <strong>AVOID</strong> = weak score.</div>'
     ]
 
     if hm:
@@ -127,8 +144,8 @@ def _build_tab_recommendations(docs: Path) -> str:
         )
 
     if enr:
-        parts.append(_render_simple_cards("India Picks — Buy / Wait / Avoid", enr.get("india") or [], "INR"))
-        parts.append(_render_simple_cards("US Picks — Buy / Wait / Avoid", enr.get("us") or [], "USD"))
+        parts.append(_render_simple_cards("India Picks — Strong Buy / Buy / Hold / Avoid", enr.get("india") or [], "INR"))
+        parts.append(_render_simple_cards("US Picks — Strong Buy / Buy / Hold / Avoid", enr.get("us") or [], "USD"))
     else:
         parts.append(
             '<div class="empty-box">No enriched recommendations found yet. Run '
@@ -165,7 +182,7 @@ def _build_tab_llm_feed(docs: Path) -> str:
     for idx, x in enumerate(items, 1):
         market = html.escape(str(x.get("market") or ""))
         sym = html.escape(str(x.get("symbol") or x.get("ticker") or ""))
-        verdict = str(x.get("verdict") or x.get("sentiment") or x.get("rating") or "WAIT").upper()
+        verdict = str(x.get("verdict") or x.get("sentiment") or x.get("rating") or "HOLD").upper()
         bg, fg = _badge_style(verdict)
         conf = x.get("confidence") if x.get("confidence") is not None else x.get("score")
         conf_str = f"{conf}/100" if conf is not None else "—"

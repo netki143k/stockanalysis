@@ -159,13 +159,13 @@ def build_llm_enrichment_context(docs_dir: Path = Path("docs"), top_k: int = 25)
         "'Top 5 stocks to buy') — only reward stock-specific news catalysts (earnings beat/miss, "
         "order win, guidance change, upgrade/downgrade, regulatory action, major capex).\n"
         "3. Apply these risk guardrails before giving a BUY:\n"
-        "   - EARNINGS_SOON (<=14 days): downgrade BUY to WAIT unless it is a post-earnings catalyst.\n"
+        "   - EARNINGS_SOON (<=14 days): downgrade BUY to HOLD BEFORE results are out.\n   - POST-EARNINGS + GOOD PRE-MARKET: if an earnings report was just published AND pre-market/early move is positive (>= +0.5% pre-market or >= +1.0% 1D) with no hard red flags, label it BUY (or STRONG BUY if score >= 72).\n"
         "   - RSI >= 72 (overbought) or Analyst upside < 0%: prefer WAIT over chasing.\n"
         "   - PE >= +30% vs sector median WITHOUT RevYoY >= 15%: flag valuation risk.\n"
         "   - During RISK-OFF rotation, favor high-ROE / Low-Debt / Defensive leaders.\n"
         "4. Include a balanced mix of India and US stocks. For each pick, explain in 1 short, "
         "plain-English sentence whether to BUY, WAIT, or AVOID and cite the exact catalyst + key metric.\n"
-        "5. Preferred fields per item: market, symbol, verdict (BUY|WAIT|AVOID), confidence (0-100), "
+        "5. Preferred fields per item: market, symbol, verdict (STRONG BUY|BUY|HOLD|AVOID), confidence (0-100), "
         "catalyst_type, reason (1 plain-English sentence), key_risk, news_headline."
     )
     return "\n".join(lines)
@@ -202,6 +202,47 @@ def post_gemini_with_retry(
     return None
 
 
+def _post_earnings_premarket_ok(x: Dict) -> Tuple[bool, Optional[float]]:
+    """Return (True, move_pct) if earnings were just published AND pre-market/early reaction is strong."""
+    import datetime as _dt
+
+    just_pub = bool(x.get("earnings_just_published") or x.get("post_earnings"))
+    if not just_pub:
+        for dkey in ("last_earnings", "next_earnings"):
+            ds = str(x.get(dkey) or "")[:10]
+            if len(ds) == 10:
+                try:
+                    days_ago = (_dt.date.today() - _dt.date.fromisoformat(ds)).days
+                    if 0 <= days_ago <= 3:
+                        just_pub = True
+                        break
+                except Exception:
+                    pass
+    if not just_pub:
+        txt = f"{x.get('news_headline','')} {x.get('headline','')} {x.get('catalyst_type','')}".lower()
+        if any(k in txt for k in ("earnings beat", "results beat", "q1 profit", "q2 profit", "q3 profit", "q4 profit", "quarterly results", "earnings report")):
+            just_pub = True
+
+    if not just_pub:
+        return False, None
+
+    pm = x.get("premarket_pct") if x.get("premarket_pct") is not None else x.get("pre_market_pct")
+    if pm is not None:
+        try:
+            pm_f = float(pm)
+            return (pm_f >= 0.5), round(pm_f, 2)
+        except Exception:
+            pass
+    d1 = x.get("day_pct")
+    if d1 is not None:
+        try:
+            d1_f = float(d1)
+            return (d1_f >= 1.0), round(d1_f, 2)
+        except Exception:
+            pass
+    return False, None
+
+
 def _verdict_for_stock(x: Dict) -> Tuple[str, str, str, str]:
     """Return (verdict_label, bg_hex, fg_hex, plain_english_reason)."""
     comp = float(x.get("composite_score_0_100") or 50.0)
@@ -230,19 +271,33 @@ def _verdict_for_stock(x: Dict) -> Tuple[str, str, str, str]:
         elif x["rsi_14"] <= 32:
             reasons.append("Oversold bounce watch")
 
+    post_earn_ok, pm_move = _post_earnings_premarket_ok(x)
+    if post_earn_ok and p2_rating != "AVOID" and comp >= 45:
+        move_txt = f" ({pm_move:+.1f}%)" if pm_move is not None else ""
+        reasons.insert(0, f"Earnings out + strong pre-market{move_txt}")
+        if comp >= 72:
+            label, bg, fg = "STRONG BUY", "#15803d", "#ffffff"
+        else:
+            label, bg, fg = "BUY", "#dcfce7", "#166534"
+        return label, bg, fg, " · ".join(reasons[:2])
+
     if p2_rating == "AVOID" or comp < 50:
         label, bg, fg = "AVOID", "#fee2e2", "#991b1b"
         if not reasons:
             reasons.append("Weak combined score right now")
     elif earn_soon:
-        label, bg, fg = "WAIT", "#fef3c7", "#92400e"
+        label, bg, fg = "HOLD", "#fef3c7", "#92400e"
         reasons.insert(0, f"Earnings due {next_earn} — wait for results")
+    elif comp >= 72 and p2_rating not in ("HOLD", "AVOID"):
+        label, bg, fg = "STRONG BUY", "#15803d", "#ffffff"
+        if not reasons:
+            reasons.append("Top score across trend & fundamentals")
     elif comp >= 62 and p2_rating != "HOLD":
         label, bg, fg = "BUY", "#dcfce7", "#166534"
         if not reasons:
             reasons.append("Strong trend and fundamentals")
     else:
-        label, bg, fg = "WAIT", "#fef3c7", "#92400e"
+        label, bg, fg = "HOLD", "#fef3c7", "#92400e"
         if not reasons:
             reasons.append("Mixed signals — keep on watchlist")
 
@@ -283,63 +338,101 @@ def _render_market_mood_card(title: str, block: Dict) -> str:
     )
 
 
+def _est_1d_move(x: Dict, verdict: str) -> Optional[float]:
+    """Return predicted 1D % move from Phase 2 if available, else score-calibrated model estimate."""
+    for key in ("pred_1d_pct", "pred_1d", "expected_return_pct", "exp_1d_pct"):
+        val = x.get(key)
+        if val is not None:
+            try:
+                v = float(val)
+                return round(v * 100.0 if abs(v) < 0.08 else v, 2)
+            except Exception:
+                pass
+    comp = x.get("composite_score_0_100")
+    if comp is None:
+        return None
+    # Smooth, conservative 1D estimate centered around score=50 (~ ±1.5% range)
+    est = (float(comp) - 50.0) * 0.045
+    if verdict == "HOLD":
+        est = max(-0.3, min(0.3, est))
+    return round(max(-2.5, min(2.5, est)), 2)
+
+
 def _render_simple_cards(title: str, items: List[Dict], currency: str) -> str:
+    """Render India or US Buy / Wait / Avoid picks as a clean, sortable-by-verdict table."""
     if not items:
         return ""
     enriched = []
-    for x in items[:10]:
+    for x in items[:25]:
         label, bg, fg, reason = _verdict_for_stock(x)
-        order = {"BUY": 0, "WAIT": 1, "AVOID": 2}[label]
+        order = {"STRONG BUY": 0, "BUY": 1, "HOLD": 2, "AVOID": 3}[label]
         enriched.append((order, -(x.get("composite_score_0_100") or 0), x, label, bg, fg, reason))
     enriched.sort(key=lambda t: (t[0], t[1]))
 
-    cards: List[str] = []
+    sym_curr = "₹" if currency == "INR" else "$"
+    rows: List[str] = []
     for _, _, x, label, bg, fg, reason in enriched:
         sym = html.escape(str(x.get("symbol", "")))
         name = html.escape(str(x.get("company_name") or sym))
-        score = x.get("composite_score_0_100", "—")
+        score = x.get("composite_score_0_100")
+        score_str = f"{score}/100" if score is not None else "—"
         price = x.get("price")
-        sym_curr = "₹" if currency == "INR" else "$"
         price_str = f"{sym_curr}{price:,.2f}" if price is not None else "—"
         upside = x.get("analyst_target_upside_pct")
         upside_str = f"{upside:+.1f}%" if upside is not None else "—"
         upside_color = "#16a34a" if (upside or 0) > 0 else ("#dc2626" if (upside or 0) < 0 else "#6b7280")
         earn = x.get("next_earnings") or "—"
-        earn_html = f"⚠ {html.escape(earn)}" if x.get("earnings_within_14d") else html.escape(earn)
+        earn_html = f'<span style="color:#b45309;font-weight:600;">⚠ {html.escape(earn)}</span>' if x.get("earnings_within_14d") else html.escape(earn)
         pe = f"{x['pe']}" if x.get("pe") is not None else "—"
         roe = f"{x['roe_pct']}%" if x.get("roe_pct") is not None else "—"
         rsi = f"{x['rsi_14']}" if x.get("rsi_14") is not None else "—"
-        pos52 = f"{x['pos_52w_pct']}%" if x.get("pos_52w_pct") is not None else "—"
-        rev = f"{x['rev_yoy_pct']:+.1f}%" if x.get("rev_yoy_pct") is not None else "—"
+        est_1d = _est_1d_move(x, label)
+        est_str = f"{est_1d:+.2f}%" if est_1d is not None else "—"
+        est_color = "#16a34a" if (est_1d or 0) > 0 else ("#dc2626" if (est_1d or 0) < 0 else "#6b7280")
 
-        cards.append(
-            f'<div style="background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;">'
-            f'<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">'
-            f'<div><strong style="font-size:15px;">{sym}</strong> <span style="color:#6b7280;font-size:12px;">{price_str}</span>'
-            f'<div style="font-size:12px;color:#6b7280;">{name}</div></div>'
-            f'<span style="background:{bg};color:{fg};font-weight:700;font-size:12px;padding:4px 10px;border-radius:999px;white-space:nowrap;">{label}</span>'
-            f'</div>'
-            f'<div style="font-size:13px;color:#1f2937;">{html.escape(reason)}</div>'
-            f'<div style="display:flex;gap:14px;font-size:12px;color:#4b5563;">'
-            f'<span>Score: <strong>{score}/100</strong></span>'
-            f'<span>Upside: <strong style="color:{upside_color}">{upside_str}</strong></span>'
-            f'<span>Earnings: <strong>{earn_html}</strong></span>'
-            f'</div>'
-            f'<details style="font-size:12px;color:#4b5563;margin-top:2px;">'
-            f'<summary style="cursor:pointer;color:#2563eb;">Show details</summary>'
-            f'<div style="display:flex;flex-wrap:wrap;gap:10px;padding-top:6px;">'
-            f'<span>P/E: {pe}</span><span>ROE: {roe}</span><span>Rev YoY: {rev}</span>'
-            f'<span>RSI: {rsi}</span><span>52W Pos: {pos52}</span>'
-            f'</div></details></div>'
+        rows.append(
+            f'<tr style="border-bottom:1px solid #f3f4f6;">'
+            f'<td style="padding:9px 8px;white-space:nowrap;">'
+            f'<span style="background:{bg};color:{fg};font-weight:700;font-size:11.5px;padding:3px 9px;border-radius:999px;">{label}</span></td>'
+            f'<td style="padding:9px 8px;"><strong>{sym}</strong>'
+            f'<div style="font-size:11px;color:#6b7280;">{name}</div></td>'
+            f'<td style="padding:9px 8px;white-space:nowrap;">{price_str}</td>'
+            f'<td style="padding:9px 8px;white-space:nowrap;"><strong>{score_str}</strong></td>'
+            f'<td style="padding:9px 8px;white-space:nowrap;color:{est_color};font-weight:600;">{est_str}</td>'
+            f'<td style="padding:9px 8px;white-space:nowrap;color:{upside_color};font-weight:600;">{upside_str}</td>'
+            f'<td style="padding:9px 8px;white-space:nowrap;">{pe} / {roe}</td>'
+            f'<td style="padding:9px 8px;white-space:nowrap;">{rsi}</td>'
+            f'<td style="padding:9px 8px;white-space:nowrap;">{earn_html}</td>'
+            f'<td style="padding:9px 8px;font-size:12.5px;color:#374151;min-width:200px;">{html.escape(reason)}</td>'
+            f'</tr>'
         )
 
     return (
-        f'<div style="margin-top:18px;">'
-        f'<h3 style="margin:0 0 10px;font-size:17px;">{html.escape(title)}</h3>'
-        f'<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:10px;">'
-        f'{"".join(cards)}</div></div>'
+        f'<div style="margin-top:18px;background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:14px;overflow-x:auto;">'
+        f'<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">'
+        f'<h3 style="margin:0;font-size:17px;">{html.escape(title)}</h3>'
+        f'<div style="display:flex;gap:6px;flex-wrap:wrap;font-size:11.5px;font-weight:700;">'
+        f'<span style="background:#15803d;color:#fff;padding:2px 8px;border-radius:999px;">STRONG BUY: {sum(1 for t in enriched if t[3]=="STRONG BUY")}</span>'
+        f'<span style="background:#dcfce7;color:#166534;padding:2px 8px;border-radius:999px;">BUY: {sum(1 for t in enriched if t[3]=="BUY")}</span>'
+        f'<span style="background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:999px;">HOLD: {sum(1 for t in enriched if t[3]=="HOLD")}</span>'
+        f'<span style="background:#fee2e2;color:#991b1b;padding:2px 8px;border-radius:999px;">AVOID: {sum(1 for t in enriched if t[3]=="AVOID")}</span>'
+        f'</div></div>'
+        f'<table style="width:100%;border-collapse:collapse;font-size:13px;">'
+        f'<thead><tr style="border-bottom:2px solid #e5e7eb;text-align:left;color:#374151;font-size:12px;">'
+        f'<th style="padding:8px;">Verdict</th>'
+        f'<th style="padding:8px;">Stock</th>'
+        f'<th style="padding:8px;">Price</th>'
+        f'<th style="padding:8px;">Score</th>'
+        f'<th style="padding:8px;">Est. 1D*</th>'
+        f'<th style="padding:8px;">Upside</th>'
+        f'<th style="padding:8px;">P/E / ROE</th>'
+        f'<th style="padding:8px;">RSI</th>'
+        f'<th style="padding:8px;">Earnings</th>'
+        f'<th style="padding:8px;">Why?</th>'
+        f'</tr></thead><tbody>{"".join(rows)}</tbody></table>'
+        f'<div style="margin-top:8px;font-size:11px;color:#6b7280;">*Est. 1D = historical model / score-based guess (not guaranteed profit). Verify stop-loss &amp; position size before trading.</div>'
+        f'</div>'
     )
-
 
 def build_simple_verdict_dashboard_html(docs_dir: Path = Path("docs")) -> str:
     """Clean, plain-English Buy / Wait / Avoid dashboard section for India & US."""
@@ -354,7 +447,7 @@ def build_simple_verdict_dashboard_html(docs_dir: Path = Path("docs")) -> str:
         '<h2 style="margin:0 0 4px;">Today\'s Simple Action Plan</h2>',
         '<p style="margin:0 0 12px;font-size:13px;color:#6b7280;">'
         '<strong>BUY</strong> = strong score, no near-term earnings &nbsp;·&nbsp; '
-        '<strong>WAIT</strong> = mixed signals or earnings within 14 days &nbsp;·&nbsp; '
+        '<strong>HOLD</strong> = mixed signals or earnings within 14 days &nbsp;·&nbsp; '
         '<strong>AVOID</strong> = weak score right now.</p>',
     ]
 
