@@ -1,0 +1,74 @@
+name: Daily Stock Dashboard (GitHub Pages)
+
+on:
+  schedule:
+    # 03:00 UTC = 08:30 IST (Mon-Fri, before NSE market open)
+    - cron: "0 3 * * 1-5"
+    # 13:45 UTC = 08:45 EST / 09:45 EDT (Mon-Fri, before/at US market open)
+    - cron: "45 13 * * 1-5"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Ensure NSE learned rules exist
+        run: |
+          if [ ! -f data/learned_rules.json ]; then
+            python phase1_learn_rules.py --universe watchlist_sample.csv --days 365 --sleep 0.2 --min-samples 3
+          fi
+
+      - name: Ensure US learned rules exist
+        run: |
+          if [ ! -f data_us/learned_rules.json ]; then
+            python us_phase1_learn_rules.py --universe us_watchlist_sample.csv --days 365 --sleep 0.2 --min-samples 3
+          fi
+
+      - name: Run NSE Phase 2 Pre-Market Analysis
+        run: python phase2_premarket_score.py --watchlist watchlist_sample.csv --rules data/learned_rules.json --hours 24 --sleep 0.2
+
+      - name: Run US Phase 2 Pre-Market Analysis
+        run: python us_phase2_premarket_score.py --watchlist us_watchlist_sample.csv --rules data_us/learned_rules.json --hours 24 --sleep 0.2
+
+      - name: Build GitHub Pages Dashboard
+        run: python build_dashboard.py
+
+      - name: Commit updated reports and dashboard
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/ data_us/ docs/
+          git diff --cached --quiet || git commit -m "chore: update daily stock dashboard"
+          git push
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

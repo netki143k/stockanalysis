@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daily Strong Buy Stock Dashboard</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --card: #121a30;
+      --card-border: #223052;
+      --text: #eef2ff;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --pos: #22c55e;
+      --neg: #f43f5e;
+      --warn: #f59e0b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+    .wrap {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 24px 16px 48px;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 1.75rem;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-top: 4px;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    .stat {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .stat-label {
+      color: var(--muted);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .stat-val {
+      font-size: 1.45rem;
+      font-weight: 700;
+      margin-top: 4px;
+    }
+    .section {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 20px;
+    }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    h2 {
+      margin: 0;
+      font-size: 1.15rem;
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    button, input {
+      background: #0d1426;
+      color: var(--text);
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 0.85rem;
+    }
+    button { cursor: pointer; }
+    button.active {
+      background: var(--accent);
+      color: #08101f;
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+    input { min-width: 190px; }
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 860px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 8px;
+      border-bottom: 1px solid #1c2742;
+      vertical-align: top;
+      font-size: 0.88rem;
+    }
+    th {
+      color: var(--muted);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .num { text-align: right; white-space: nowrap; }
+    .sym { font-weight: 700; }
+    .sub { color: var(--muted); font-size: 0.78rem; }
+    .score-cell { font-weight: 700; color: var(--accent); }
+    .pos { color: var(--pos); font-weight: 600; }
+    .neg { color: var(--neg); font-weight: 600; }
+    .flat { color: var(--muted); }
+    .badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .badge-strong-buy { background: rgba(34, 197, 94, 0.22); color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.45); }
+    .badge-buy { background: rgba(56, 189, 248, 0.18); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.4); }
+    .badge-hold { background: rgba(245, 158, 11, 0.18); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.35); }
+    .badge-avoid { background: rgba(244, 63, 94, 0.18); color: #fda4af; border: 1px solid rgba(244, 63, 94, 0.4); }
+    .mkt-tag {
+      font-size: 0.65rem;
+      padding: 1px 5px;
+      border-radius: 4px;
+      margin-left: 4px;
+      vertical-align: middle;
+      font-weight: 700;
+    }
+    .mkt-nse { background: #312e81; color: #c7d2fe; }
+    .mkt-us { background: #14532d; color: #bbf7d0; }
+    .cat {
+      display: inline-block;
+      font-size: 0.7rem;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.12);
+      padding: 1px 6px;
+      border-radius: 4px;
+      margin-bottom: 3px;
+    }
+    .headline { color: #cbd5e1; font-size: 0.8rem; max-width: 340px; }
+    footer {
+      color: var(--muted);
+      font-size: 0.78rem;
+      text-align: center;
+      margin-top: 24px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>Daily Strong Buy Stock Dashboard</h1>
+        <div class="subtitle">Automated pre-market news &amp; rule-based scoring for NSE (India) and US markets</div>
+      </div>
+      <div class="subtitle">Last built: 2026-12-26 14:44 UTC</div>
+    </header>
+
+    <div class="stats">
+      <div class="stat">
+        <div class="stat-label">Strong Buy Signals</div>
+        <div class="stat-val" style="color: var(--pos);">0</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Buy Signals</div>
+        <div class="stat-val" style="color: var(--accent);">0</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">NSE Report Date</div>
+        <div class="stat-val" style="font-size: 1.15rem;">Not yet run</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">US Report Date</div>
+        <div class="stat-val" style="font-size: 1.15rem;">2026-12-26</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-head">
+        <h2>Top 10 Picks (Strong Buy &amp; Highest Score)</h2>
+        <span class="subtitle">10 stocks scored across latest runs</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th class="num">#</th>
+              <th>Stock</th>
+              <th>Rating</th>
+              <th class="num">Score</th>
+              <th class="num">Last Close</th>
+              <th class="num">Exp 1D</th>
+              <th class="num">P75 Upside</th>
+              <th class="num">Win Rate</th>
+              <th>Top Catalyst</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-market="US" data-rating="HOLD" data-search="amzn amazon us general"><td class="num">1</td><td><div class="sym">AMZN <span class="mkt-tag mkt-us">US</span></div><div class="sub">Amazon</div></td><td><span class="badge badge-hold">HOLD</span></td><td class="num score-cell">54.0</td><td class="num">$274.21</td><td class="num"><span class="pos">+0.37%</span></td><td class="num"><span class="pos">+1.55%</span></td><td class="num">51.8%</td><td><span class="cat">General</span><div class="headline">Amazon: Accelerating AWS Growth, Custom Silicon, Improving Retail Margins, And An Attractive Valuation - Seeking Alpha</div></td></tr>
+<tr data-market="US" data-rating="HOLD" data-search="meta meta platforms us general"><td class="num">2</td><td><div class="sym">META <span class="mkt-tag mkt-us">US</span></div><div class="sub">Meta Platforms</div></td><td><span class="badge badge-hold">HOLD</span></td><td class="num score-cell">49.3</td><td class="num">$736.89</td><td class="num"><span class="pos">+0.65%</span></td><td class="num"><span class="pos">+9.60%</span></td><td class="num">50.7%</td><td><span class="cat">General</span><div class="headline">Certain Class B Common Stock of Meta Platforms, Inc. are subject to a Lock-Up Agreement Ending on 26-DEC-2026. - marketscreener.com</div></td></tr>
+<tr data-market="US" data-rating="HOLD" data-search="aapl apple us general"><td class="num">3</td><td><div class="sym">AAPL <span class="mkt-tag mkt-us">US</span></div><div class="sub">Apple</div></td><td><span class="badge badge-hold">HOLD</span></td><td class="num score-cell">47.7</td><td class="num">$345.67</td><td class="num"><span class="neg">-0.16%</span></td><td class="num"><span class="pos">+1.55%</span></td><td class="num">51.0%</td><td><span class="cat">General</span><div class="headline">Apple (AAPL) vs. Amazon (AMZN): Which Is the Better Buy? - Cabot Wealth Network</div></td></tr>
+<tr data-market="US" data-rating="HOLD" data-search="tsla tesla us general"><td class="num">4</td><td><div class="sym">TSLA <span class="mkt-tag mkt-us">US</span></div><div class="sub">Tesla</div></td><td><span class="badge badge-hold">HOLD</span></td><td class="num score-cell">47.6</td><td class="num">$393.52</td><td class="num"><span class="pos">+0.01%</span></td><td class="num"><span class="pos">+3.33%</span></td><td class="num">52.2%</td><td><span class="cat">General</span><div class="headline">1 &quot;Magnificent Seven&quot; Stock to Buy Ahead of 2027, and 1 to Sell - The Globe and Mail</div></td></tr>
+<tr data-market="US" data-rating="HOLD" data-search="jpm jpmorgan chase us general"><td class="num">5</td><td><div class="sym">JPM <span class="mkt-tag mkt-us">US</span></div><div class="sub">JPMorgan Chase</div></td><td><span class="badge badge-hold">HOLD</span></td><td class="num score-cell">46.2</td><td class="num">$311.50</td><td class="num"><span class="flat">-0.00%</span></td><td class="num"><span class="pos">+1.55%</span></td><td class="num">50.5%</td><td><span class="cat">General</span><div class="headline">JPM Global Equity Premium Income Active UCITS ETF - USD (dist) (JEPG.L) stock price, news, quote and history - Yahoo Finance UK</div></td></tr>
+<tr data-market="US" data-rating="HOLD" data-search="msft microsoft us general"><td class="num">6</td><td><div class="sym">MSFT <span class="mkt-tag mkt-us">US</span></div><div class="sub">Microsoft</div></td><td><span class="badge badge-hold">HOLD</span></td><td class="num score-cell">45.9</td><td class="num">$466.63</td><td class="num"><span class="neg">-0.10%</span></td><td class="num"><span class="pos">+3.33%</span></td><td class="num">52.7%</td><td><span class="cat">General</span><div class="headline">This Magnificent Seven Stock Could Surprise Wall Street in 2027 - 24/7 Wall St.</div></td></tr>
+<tr data-market="US" data-rating="HOLD" data-search="lly eli lilly us general"><td class="num">7</td><td><div class="sym">LLY <span class="mkt-tag mkt-us">US</span></div><div class="sub">Eli Lilly</div></td><td><span class="badge badge-hold">HOLD</span></td><td class="num score-cell">45.9</td><td class="num">$1,349.81</td><td class="num"><span class="neg">-0.05%</span></td><td class="num"><span class="pos">+1.55%</span></td><td class="num">50.9%</td><td><span class="cat">General</span><div class="headline">What Eli Lilly (LLY) Doubters Got Wrong - Simply Wall St</div></td></tr>
+<tr data-market="US" data-rating="HOLD" data-search="googl alphabet us general"><td class="num">8</td><td><div class="sym">GOOGL <span class="mkt-tag mkt-us">US</span></div><div class="sub">Alphabet</div></td><td><span class="badge badge-hold">HOLD</span></td><td class="num score-cell">45.8</td><td class="num">$292.91</td><td class="num"><span class="pos">+0.01%</span></td><td class="num"><span class="pos">+1.55%</span></td><td class="num">51.8%</td><td><span class="cat">General</span><div class="headline">If Anthropic and Broadcom Are Both Worth $2 Trillion, Alphabet Stock Is a Screaming Buy - The Motley Fool</div></td></tr>
+<tr data-market="US" data-rating="AVOID" data-search="nvda nvidia us earnings"><td class="num">9</td><td><div class="sym">NVDA <span class="mkt-tag mkt-us">US</span></div><div class="sub">Nvidia</div></td><td><span class="badge badge-avoid">AVOID</span></td><td class="num score-cell">44.3</td><td class="num">$141.83</td><td class="num"><span class="neg">-0.16%</span></td><td class="num"><span class="pos">+2.55%</span></td><td class="num">54.2%</td><td><span class="cat">Earnings</span><div class="headline">Walmart Stock Costs About 3 Times as Much as Nvidia&#x27;s for Every Dollar of Profit. Here&#x27;s What I Think It&#x27;s Worth. - Nasdaq</div></td></tr>
+<tr data-market="US" data-rating="AVOID" data-search="avgo broadcom us general"><td class="num">10</td><td><div class="sym">AVGO <span class="mkt-tag mkt-us">US</span></div><div class="sub">Broadcom</div></td><td><span class="badge badge-avoid">AVOID</span></td><td class="num score-cell">43.9</td><td class="num">$398.38</td><td class="num"><span class="neg">-0.44%</span></td><td class="num"><span class="pos">+1.55%</span></td><td class="num">57.6%</td><td><span class="cat">General</span><div class="headline">Not Nvidia. Not Broadcom. This Stock Gets Paid Either Way in the AI Chip War. - Nasdaq</div></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-head">
+        <h2>All Tracked Stocks</h2>
+        <div class="controls">
+          <button class="active" data-filter="ALL">All</button>
+          <button data-filter="STRONG BUY">Strong Buy</button>
+          <button data-filter="NSE">NSE</button>
+          <button data-filter="US">US</button>
+          <input type="search" id="searchBox" placeholder="Search symbol or company..." />
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table id="allTable">
+          <thead>
+            <tr>
+              <th class="num">#</th>
+              <th>Stock</th>
+              <th>Rating</th>
+              <th class="num">Score</th>
+              <th class="num">Last Close</th>
+              <th class="num">Exp 1D</th>
+              <th class="num">P75 Upside</th>
+              <th class="num">Win Rate</th>
+              <th>Top Catalyst</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-market="US" data-rating="HOLD" data-search="amzn amazon us general"><td class="num">1</td><td><div class="sym">AMZN <span class="mkt-tag mkt-us">US</span></div><div class="sub">Amazon</div></td><td><span class="badge badge-hold">HOLD</span></td><td class="num score-cell">54.0</td><td class="num">$274.21</td><td class="num"><span class="pos">+0.37%</span></td><td class="num"><span class="pos">+1.55%</span></td><td class="num">51.8%</td><td><span class="cat">General</span><div class="headline">Amazon: Accelerating AWS Growth, Custom Silicon, Improving Retail Margins, And An Attractive Valuation - Seeking Alpha</div></td></tr>
+<tr data-market="US" data-rating="HOLD" data-search="meta meta platforms us general"><td class="num">2</td><td><div class="sym">META <span class="mkt-tag mkt-us">US</span></div><div class="sub">Meta Platforms</div></td><td><span class="badge badge-hold">HOLD</span></td><td class="num score-cell">49.3</td><td class="num">$736.89</td><td class="num"><span class="pos">+0.65%</span></td><td class="num"><span class="pos">+9.60%</span></td><td class="num">50.7%</td><td><span class="cat">General</span><div class="headline">Certain Class B Common Stock of Meta Platforms, Inc. are subject to a Lock-Up Agreement Ending on 26-DEC-2026. - marketscreener.com</div></td></tr>
+<tr data-market="US" data-rating="HOLD" data-search="aapl apple us general"><td class="num">3</td><td><div class="sym">AAPL <span class="mkt-tag mkt-us">US</span></div><div class="sub">Apple</div></td><td><span class="badge badge-hold">HOLD</span></td><td class="num score-cell">47.7</td><td class="num">$345.67</td><td class="num"><span class="neg">-0.16%</span></td><td class="num"><span class="pos">+1.55%</span></td><td class="num">51.0%</td><td><span class="cat">General</span><div class="headline">Apple (AAPL) vs. Amazon (AMZN): Which Is the Better Buy? - Cabot Wealth Network</div></td></tr>
+<tr data-market="US" data-rating="HOLD" data-search="tsla tesla us general"><td class="num">4</td><td><div class="sym">TSLA <span class="mkt-tag mkt-us">US</span></div><div class="sub">Tesla</div></td><td><span class="badge badge-hold">HOLD</span></td><td class="num score-cell">47.6</td><td class="num">$393.52</td><td class="num"><span class="pos">+0.01%</span></td><td class="num"><span class="pos">+3.33%</span></td><td class="num">52.2%</td><td><span class="cat">General</span><div class="headline">1 &quot;Magnificent Seven&quot; Stock to Buy Ahead of 2027, and 1 to Sell - The Globe and Mail</div></td></tr>
+<tr data-market="US" data-rating="HOLD" data-search="jpm jpmorgan chase us general"><td class="num">5</td><td><div class="sym">JPM <span class="mkt-tag mkt-us">US</span></div><div class="sub">JPMorgan Chase</div></td><td><span class="badge badge-hold">HOLD</span></td><td class="num score-cell">46.2</td><td class="num">$311.50</td><td class="num"><span class="flat">-0.00%</span></td><td class="num"><span class="pos">+1.55%</span></td><td class="num">50.5%</td><td><span class="cat">General</span><div class="headline">JPM Global Equity Premium Income Active UCITS ETF - USD (dist) (JEPG.L) stock price, news, quote and history - Yahoo Finance UK</div></td></tr>
+<tr data-market="US" data-rating="HOLD" data-search="msft microsoft us general"><td class="num">6</td><td><div class="sym">MSFT <span class="mkt-tag mkt-us">US</span></div><div class="sub">Microsoft</div></td><td><span class="badge badge-hold">HOLD</span></td><td class="num score-cell">45.9</td><td class="num">$466.63</td><td class="num"><span class="neg">-0.10%</span></td><td class="num"><span class="pos">+3.33%</span></td><td class="num">52.7%</td><td><span class="cat">General</span><div class="headline">This Magnificent Seven Stock Could Surprise Wall Street in 2027 - 24/7 Wall St.</div></td></tr>
+<tr data-market="US" data-rating="HOLD" data-search="lly eli lilly us general"><td class="num">7</td><td><div class="sym">LLY <span class="mkt-tag mkt-us">US</span></div><div class="sub">Eli Lilly</div></td><td><span class="badge badge-hold">HOLD</span></td><td class="num score-cell">45.9</td><td class="num">$1,349.81</td><td class="num"><span class="neg">-0.05%</span></td><td class="num"><span class="pos">+1.55%</span></td><td class="num">50.9%</td><td><span class="cat">General</span><div class="headline">What Eli Lilly (LLY) Doubters Got Wrong - Simply Wall St</div></td></tr>
+<tr data-market="US" data-rating="HOLD" data-search="googl alphabet us general"><td class="num">8</td><td><div class="sym">GOOGL <span class="mkt-tag mkt-us">US</span></div><div class="sub">Alphabet</div></td><td><span class="badge badge-hold">HOLD</span></td><td class="num score-cell">45.8</td><td class="num">$292.91</td><td class="num"><span class="pos">+0.01%</span></td><td class="num"><span class="pos">+1.55%</span></td><td class="num">51.8%</td><td><span class="cat">General</span><div class="headline">If Anthropic and Broadcom Are Both Worth $2 Trillion, Alphabet Stock Is a Screaming Buy - The Motley Fool</div></td></tr>
+<tr data-market="US" data-rating="AVOID" data-search="nvda nvidia us earnings"><td class="num">9</td><td><div class="sym">NVDA <span class="mkt-tag mkt-us">US</span></div><div class="sub">Nvidia</div></td><td><span class="badge badge-avoid">AVOID</span></td><td class="num score-cell">44.3</td><td class="num">$141.83</td><td class="num"><span class="neg">-0.16%</span></td><td class="num"><span class="pos">+2.55%</span></td><td class="num">54.2%</td><td><span class="cat">Earnings</span><div class="headline">Walmart Stock Costs About 3 Times as Much as Nvidia&#x27;s for Every Dollar of Profit. Here&#x27;s What I Think It&#x27;s Worth. - Nasdaq</div></td></tr>
+<tr data-market="US" data-rating="AVOID" data-search="avgo broadcom us general"><td class="num">10</td><td><div class="sym">AVGO <span class="mkt-tag mkt-us">US</span></div><div class="sub">Broadcom</div></td><td><span class="badge badge-avoid">AVOID</span></td><td class="num score-cell">43.9</td><td class="num">$398.38</td><td class="num"><span class="neg">-0.44%</span></td><td class="num"><span class="pos">+1.55%</span></td><td class="num">57.6%</td><td><span class="cat">General</span><div class="headline">Not Nvidia. Not Broadcom. This Stock Gets Paid Either Way in the AI Chip War. - Nasdaq</div></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <footer>
+      <em>This is for informational purposes only. For financial advice, consult a professional.</em>
+    </footer>
+  </div>
+
+  <script>
+    const buttons = document.querySelectorAll('.controls button[data-filter]');
+    const searchBox = document.getElementById('searchBox');
+    const rows = document.querySelectorAll('#allTable tbody tr');
+    let activeFilter = 'ALL';
+
+    function applyFilters() {
+      const q = (searchBox.value || '').trim().toLowerCase();
+      rows.forEach((tr) => {
+        const mkt = tr.getAttribute('data-market') || '';
+        const rating = tr.getAttribute('data-rating') || '';
+        const search = tr.getAttribute('data-search') || '';
+        let ok = true;
+        if (activeFilter === 'STRONG BUY') ok = rating === 'STRONG BUY';
+        else if (activeFilter === 'NSE' || activeFilter === 'US') ok = mkt === activeFilter;
+        if (ok && q) ok = search.includes(q);
+        tr.style.display = ok ? '' : 'none';
+      });
+    }
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        buttons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeFilter = btn.getAttribute('data-filter');
+        applyFilters();
+      });
+    });
+    searchBox.addEventListener('input', applyFilters);
+  </script>
+</body>
+</html>
