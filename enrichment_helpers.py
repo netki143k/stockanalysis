@@ -34,6 +34,8 @@ def build_llm_enrichment_context(docs_dir: Path = Path("docs"), top_k: int = 25)
     hm = _read_json(docs_dir / "sector_heatmap.json")
     enr = _read_json(docs_dir / "enriched_candidates.json")
     wl = _read_json(docs_dir / "watchlist_alerts.json")
+    oe_all = _read_json(docs_dir / "official_earnings.json")
+    bt = _read_json(docs_dir / "backtest_30d.json")
 
     lines: List[str] = []
 
@@ -132,6 +134,10 @@ def build_llm_enrichment_context(docs_dir: Path = Path("docs"), top_k: int = 25)
                     rec = x.get("recommendation") or "n/a"
                     up = f"{x['analyst_target_upside_pct']:+.1f}%" if x.get("analyst_target_upside_pct") is not None else "n/a"
                     parts.append(f"Analyst[{rec},upside={up}]")
+                oe_map = (oe_all.get(key) or {}) if isinstance(oe_all, dict) else {}
+                oe_rec = oe_map.get(str(x.get("symbol", ""))) or {}
+                if oe_rec.get("verified_recent"):
+                    parts.append(f"OFFICIAL_FILING[{oe_rec.get('source')}:{oe_rec.get('form')}:{oe_rec.get('filing_date')}]")
                 tag = x.get("valuation_tag")
                 if tag and tag not in ("N/A", "Neutral"):
                     parts.append(f"Tags[{tag}]")
@@ -152,7 +158,16 @@ def build_llm_enrichment_context(docs_dir: Path = Path("docs"), top_k: int = 25)
 
     # 4. Strict Decision & Output Rubric
     lines.append(
-        "\n=== 4. INSTRUCTIONS FOR MORE ACCURATE BUY / WAIT / AVOID VERDICTS ===\n"
+        "\n=== 3.5 RECENT NET-OF-COST MODEL ACCURACY (CALIBRATE CONFIDENCE) ===\n"
+        + "\n".join(
+            f"[{lbl}] Net BUY win: {((bt.get(k) or {}).get('buy_net_win_rate_pct'))}% | "
+            f"Net avg 1D: {((bt.get(k) or {}).get('buy_net_avg_1d_pct'))}% | "
+            f"RT cost: {((bt.get(k) or {}).get('round_trip_cost_pct'))}% | "
+            f"Period: {(bt.get(k) or {}).get('start_date')}->{(bt.get(k) or {}).get('end_date')}"
+            for lbl, k in (("India", "india"), ("US", "us"))
+            if (bt.get(k) or {}).get("status") == "OK"
+        )
+        + "\n\n=== 4. INSTRUCTIONS FOR MORE ACCURATE STRONG BUY / BUY / HOLD / AVOID VERDICTS ===\n"
         "1. Read EVERY stock's complete news headline(s) TOGETHER with its Phase 2 score, "
         "learned rules, sector rotation, fundamentals, peer P/E comps, technicals, and earnings date.\n"
         "2. Reject/penalize generic market-wrap or listicle headlines (e.g., 'Nifty 50 Outlook', "
@@ -165,7 +180,9 @@ def build_llm_enrichment_context(docs_dir: Path = Path("docs"), top_k: int = 25)
         "   - During RISK-OFF rotation, favor high-ROE / Low-Debt / Defensive leaders.\n"
         "4. Include a balanced mix of India and US stocks. For each pick, explain in 1 short, "
         "plain-English sentence whether to BUY, WAIT, or AVOID and cite the exact catalyst + key metric.\n"
-        "5. Preferred fields per item: market, symbol, verdict (STRONG BUY|BUY|HOLD|AVOID), confidence (0-100), "
+        "5. Prioritize OFFICIAL_FILING (SEC EDGAR / NSE) over secondary blogs; ignore rumors/listicles.\n"
+        "6. Keep risk discipline: suggest <=1% account risk per pick (cap 20% single stock) and avoid putting >25% of BUY picks in one sector.\n"
+        "7. Preferred fields per item: market, symbol, verdict (STRONG BUY|BUY|HOLD|AVOID), confidence (0-100), "
         "catalyst_type, reason (1 plain-English sentence), key_risk, news_headline."
     )
     return "\n".join(lines)
