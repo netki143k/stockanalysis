@@ -172,10 +172,20 @@ Status: {us_regime.get('status', 'N/A')} | VIX: {us_regime.get('vix')} | Note: {
             "responseMimeType": "application/json",
         },
     }
-    resp = requests.post(endpoint, json=body, timeout=90)
+    import time
+    resp = None
+    for attempt in range(3):
+        resp = requests.post(endpoint, json=body, timeout=90)
+        if resp.status_code not in (429, 500, 503):
+            break
+        wait = 5 * (2 ** attempt)
+        print(f"Gemini temporary error ({resp.status_code}); retrying in {wait}s...")
+        time.sleep(wait)
     if not resp.ok:
         print(f"Gemini API error ({resp.status_code}) on model '{model_name}': {resp.text[:500]}")
-    resp.raise_for_status()
+    if not resp.ok:
+        print('Skipping LLM Top 10 for this run so the dashboard build still succeeds.')
+        return []
     data = resp.json()
     text = data["candidates"][0]["content"]["parts"][0]["text"].strip()
     text = re.sub(r"^```json\s*|\s*```$", "", text, flags=re.IGNORECASE).strip()
