@@ -22,6 +22,14 @@ from typing import Dict, List, Optional
 import pandas as pd
 import requests
 
+from enrichment_helpers import (
+    format_sector_heatmap_text,
+    format_stock_enrichment_suffix,
+    format_watchlist_alerts_text,
+    load_enrichment_bundle,
+    post_gemini_with_retry,
+)
+
 IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
 GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite")
 
@@ -57,9 +65,16 @@ def summarize_rules(rulebook: Dict, max_rules: int = 25) -> str:
     return "\n".join(lines)
 
 
-def format_all_stocks(report_path: Optional[Path], market: str, currency: str, price_col: str) -> List[str]:
+def format_all_stocks(
+    report_path: Optional[Path],
+    market: str,
+    currency: str,
+    price_col: str,
+    enrichment_stocks: Optional[Dict] = None,
+) -> List[str]:
     if not report_path or not report_path.exists():
         return []
+    en_map = enrichment_stocks or {}
     df = pd.read_csv(report_path).sort_values("score", ascending=False)
     lines = []
     for _, r in df.iterrows():
@@ -78,8 +93,9 @@ def format_all_stocks(report_path: Optional[Path], market: str, currency: str, p
         note = str(r.get("filter_note", "")).strip()
         if note.lower() == "nan":
             note = ""
+        en_suffix = format_stock_enrichment_suffix(sym, en_map)
         lines.append(
-            f"[{market}] {sym} ({sec}) | {rating} score={score} | "
+            f"[{market}] {sym} ({sec}) | {rating} score={score}{en_suffix} | "
             f"close={currency}{price} trend={trend} rsi={rsi} sent={sent} | "
             f"cat={cat} {('note=' + note) if note else ''} | headline: {hl}"
         )
@@ -95,19 +111,23 @@ def call_gemini(
     us_rules_txt: str,
     india_regime: Dict,
     us_regime: Dict,
+    sector_heatmap_txt: str = "",
+    watchlist_alerts_txt: str = "",
 ) -> List[Dict]:
     prompt = f"""You are a senior equity portfolio manager.
 Date: {target_date.isoformat()}
 
 Below are:
 1) Market Regimes for India (NSE) and US (NYSE/NASDAQ)
-2) Our historical Phase 1 learned rules (category + sentiment -> actual historical 1D move & win rate)
-3) ALL {len(india_lines)} India (NSE) stocks and ALL {len(us_lines)} US stocks with today's score, trend, RSI, rating, and top news headline.
+2) Sector Heatmap & Rotation (NSE indices & US SPDR ETFs) and Holdings Watchlist Alerts
+3) Our historical Phase 1 learned rules (category + sentiment -> actual historical 1D move & win rate)
+4) ALL {len(india_lines)} India (NSE) stocks and ALL {len(us_lines)} US stocks with today's score, composite fundamentals/comps/earnings/dividend/tags (where available), trend, RSI, rating, and top news headline.
 
 Your job:
-- Go through the COMPLETE news list for ALL India (NSE) and ALL US stocks below?do NOT skip stocks further down the list?and evaluate every stock against ALL of our learned rules provided above.
+- Go through the COMPLETE news list for ALL India (NSE) and ALL US stocks below—do NOT skip stocks further down the list—and evaluate every stock against ALL of our learned rules provided above.
 - Ignore noisy listicles, generic "Nifty 50 Outlook" / "Share Market News" blogs, "X vs Y" comparisons, and no-news stocks.
-- Penalize stocks with regulatory/legal/fraud risks, earnings misses, guidance cuts, or downtrends (trend=DOWN).
+- Penalize stocks with regulatory/legal/fraud risks, earnings misses, guidance cuts, downtrends (trend=DOWN), or expensive P/E vs sector peers without growth.
+- Factor in sector rotation (prefer RISK-ON sectors) and flag upcoming earnings (EARNINGS_SOON) as event risk in why_it_matters.
 - After evaluating every stock's complete news and matching rules, assign a final rating (STRONG BUY / BUY / HOLD / AVOID) and conviction score (0-100), then return the **Top 10 highest-conviction suggestions** across India and US (ideally ~5 India + ~5 US when strong candidates exist).
 
 Return ONLY a valid JSON array of up to 10 objects with these exact keys:
@@ -118,7 +138,7 @@ Return ONLY a valid JSON array of up to 10 objects with these exact keys:
 - "score": integer 0-100 (your final conviction score)
 - "catalyst": short label (e.g. "Earnings Beat", "Order Win", "Rule Match + Uptrend", "Regulatory Risk")
 - "headline": concise summary of the stock's key news
-- "why_it_matters": 1-2 sentences citing the matching learned rule, trend/RSI alignment, and why it makes the Top 10
+- "why_it_matters": 1-2 sentences citing the matching learned rule, trend/RSI alignment, fundamentals/sector/earnings context, and why it makes the Top 10
 - "url": ""
 
 === INDIA MARKET REGIME ===
@@ -126,6 +146,12 @@ Status: {india_regime.get('status', 'N/A')} | VIX: {india_regime.get('vix')} | N
 
 === US MARKET REGIME ===
 Status: {us_regime.get('status', 'N/A')} | VIX: {us_regime.get('vix')} | Note: {us_regime.get('note', '')}
+
+=== SECTOR HEATMAP & ROTATION ===
+{sector_heatmap_txt or 'Not available.'}
+
+=== HOLDINGS WATCHLIST ALERTS ===
+{watchlist_alerts_txt or 'None.'}
 
 === INDIA LEARNED RULES ===
 {india_rules_txt}
@@ -172,15 +198,7 @@ Status: {us_regime.get('status', 'N/A')} | VIX: {us_regime.get('vix')} | Note: {
             "responseMimeType": "application/json",
         },
     }
-    import time
-    resp = None
-    for attempt in range(3):
-        resp = requests.post(endpoint, json=body, timeout=90)
-        if resp.status_code not in (429, 500, 503):
-            break
-        wait = 5 * (2 ** attempt)
-        print(f"Gemini temporary error ({resp.status_code}); retrying in {wait}s...")
-        time.sleep(wait)
+    resp = post_gemini_with_retry(endpoint, body, max_retries=3, timeout=90)
     if not resp.ok:
         print(f"Gemini API error ({resp.status_code}) on model '{model_name}': {resp.text[:500]}")
     if not resp.ok:
@@ -205,10 +223,15 @@ def main() -> None:
         print("Add GEMINI_API_KEY in GitHub Repo Settings -> Secrets -> Actions to enable it.")
         return
 
+    enrichment = load_enrichment_bundle(Path("docs"))
+    en_stocks = enrichment.get("stock_enrichment", {}).get("stocks", {})
+    heatmap_txt = format_sector_heatmap_text(enrichment.get("sector_heatmap", {}))
+    alerts_txt = format_watchlist_alerts_text(enrichment.get("watchlist_alerts", {}))
+
     india_report = find_report(Path("data"), target_date)
     us_report = find_report(Path("data_us"), target_date)
-    india_lines = format_all_stocks(india_report, "India", "₹", "last_close_inr")
-    us_lines = format_all_stocks(us_report, "US", "$", "last_close_usd")
+    india_lines = format_all_stocks(india_report, "India", "₹", "last_close_inr", en_stocks)
+    us_lines = format_all_stocks(us_report, "US", "$", "last_close_usd", en_stocks)
     total_stocks = len(india_lines) + len(us_lines)
 
     if total_stocks == 0:
@@ -220,7 +243,7 @@ def main() -> None:
     india_regime = load_json(Path("data/market_regime.json"), {})
     us_regime = load_json(Path("data_us/market_regime.json"), {})
 
-    print(f"Sending {len(india_lines)} India + {len(us_lines)} US stocks + learned rules to {GEMINI_MODEL}...")
+    print(f"Sending {len(india_lines)} India + {len(us_lines)} US stocks + enrichment + learned rules to {GEMINI_MODEL}...")
     top10 = call_gemini(
         api_key,
         target_date,
@@ -230,6 +253,8 @@ def main() -> None:
         summarize_rules(us_rules),
         india_regime,
         us_regime,
+        sector_heatmap_txt=heatmap_txt,
+        watchlist_alerts_txt=alerts_txt,
     )
 
     payload = {

@@ -22,6 +22,13 @@ from typing import Dict, List, Optional
 
 import pandas as pd
 
+from enrichment_helpers import (
+    load_enrichment_bundle,
+    render_enrichment_inline_html,
+    render_sector_heatmaps_html,
+    render_watchlist_alert_chips_html,
+)
+
 
 def find_latest_report(folder: Path) -> Optional[Path]:
     if not folder.exists():
@@ -181,7 +188,7 @@ def render_holdings_strip(all_rows: List[Dict]) -> str:
     return f'<div class="holdings-bar"><div class="holdings-title">My Holdings Alerts</div><div class="holdings-list">{"".join(chips)}</div></div>'
 
 
-def render_rows(rows: List[Dict], market_key: str) -> str:
+def render_rows(rows: List[Dict], market_key: str, en_stocks: Optional[Dict] = None) -> str:
     if not rows:
         return (
             '<tr><td colspan="9" style="text-align:center;color:var(--muted);padding:24px;">'
@@ -207,12 +214,14 @@ def render_rows(rows: List[Dict], market_key: str) -> str:
         if r.get("data_quality") and r["data_quality"] != "OK":
             badges_extra += f'<div class="warn-tag">⚠ {html.escape(r["data_quality"])}</div>'
 
+        en_html = render_enrichment_inline_html(r["symbol"], en_stocks or {})
+
         out.append(
             f'<tr class="stock-row{extra_cls}" data-group="{market_key}" data-market="{mkt}" '
             f'data-rating="{html.escape(r["rating"].upper())}" '
             f'data-search="{sym_esc.lower()} {name_esc.lower()} {sec_esc.lower()} {cat_esc.lower()}">'
             f'<td class="num" data-label="#">{idx}</td>'
-            f'<td data-label="Stock"><div class="sym">{sym_esc}</div><div class="sub">{name_esc} · {sec_esc}</div>{badges_extra}</td>'
+            f'<td data-label="Stock"><div class="sym">{sym_esc}</div><div class="sub">{name_esc} · {sec_esc}</div>{badges_extra}{en_html}</td>'
             f'<td data-label="Rating">{rating_badge(r["rating"])}<div class="sub"><span class="{trend_cls}">Trend {trend}</span> · {rsi_txt}</div></td>'
             f'<td class="num score-cell" data-label="Score">{r["score"]:.1f}</td>'
             f'<td class="num" data-label="Price / Plan"><div>{fmt_price(r["last_close"], r["currency"])}</div><div class="sub">{plan}</div></td>'
@@ -276,7 +285,19 @@ def render_llm_news_section(llm_news: Dict) -> str:
     )
 
 
-def build_html(payload: Dict, india_regime: Dict, us_regime: Dict, perf: Dict, history_dates: List[str], llm_news: Dict) -> str:
+def build_html(
+    payload: Dict,
+    india_regime: Dict,
+    us_regime: Dict,
+    perf: Dict,
+    history_dates: List[str],
+    llm_news: Dict,
+    enrichment: Optional[Dict] = None,
+) -> str:
+    en_bundle = enrichment or {}
+    en_stocks = en_bundle.get("stock_enrichment", {}).get("stocks", {})
+    sector_hm_html = render_sector_heatmaps_html(en_bundle.get("sector_heatmap", {}))
+    alert_chips_html = render_watchlist_alert_chips_html(en_bundle.get("watchlist_alerts", {}))
     india_rows: List[Dict] = payload["india_rows"]
     us_rows: List[Dict] = payload["us_rows"]
     updated_at: str = payload["updated_utc"]
@@ -398,6 +419,23 @@ def build_html(payload: Dict, india_regime: Dict, us_regime: Dict, perf: Dict, h
     .extra-row {{ display: none; }}
     .jump-links a {{ color: var(--accent); text-decoration: none; font-size: 0.84rem; margin-right: 10px; font-weight: 600; }}
     #historyModal {{ display: none; background: #0d1426; border: 1px solid var(--accent); border-radius: 12px; padding: 14px; margin-bottom: 16px; }}
+    .hm-wrap {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 10px; margin-bottom: 14px; }}
+    .hm-card {{ background: var(--card); border: 1px solid var(--card-border); border-radius: 12px; padding: 12px 14px; }}
+    .hm-head {{ display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }}
+    .hm-grid {{ display: grid; grid-template-columns: repeat(auto-fill, minmax(115px, 1fr)); gap: 6px; }}
+    .hm-cell {{ border-radius: 8px; padding: 6px 8px; border: 1px solid var(--card-border); font-size: 0.78rem; }}
+    .hm-pos {{ background: rgba(34,197,94,0.12); border-color: rgba(34,197,94,0.35); }}
+    .hm-neg {{ background: rgba(244,63,94,0.12); border-color: rgba(244,63,94,0.35); }}
+    .hm-neu {{ background: #0d1426; }}
+    .hm-name {{ font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }}
+    .hm-val {{ font-weight: 700; margin-top: 2px; }}
+    .en-row {{ display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }}
+    .en-pill {{ font-size: 0.66rem; padding: 1px 5px; border-radius: 4px; background: #1e293b; color: #cbd5e1; white-space: nowrap; }}
+    .en-comp {{ background: rgba(56,189,248,0.18); color: #7dd3fc; font-weight: 600; }}
+    .en-earn {{ background: rgba(245,158,11,0.22); color: #fcd34d; font-weight: 600; }}
+    .en-tag {{ font-size: 0.64rem; padding: 1px 5px; border-radius: 999px; background: rgba(129,140,248,0.16); color: #c7d2fe; }}
+    .alert-chip {{ flex-wrap: wrap; }}
+    .alert-flag {{ font-size: 0.66rem; padding: 1px 6px; border-radius: 4px; background: rgba(245,158,11,0.18); color: #fcd34d; }}
     footer {{ color: var(--muted); font-size: 0.78rem; text-align: center; margin-top: 24px; }}
 
     /* Mobile stacked card view */
@@ -437,6 +475,8 @@ def build_html(payload: Dict, india_regime: Dict, us_regime: Dict, perf: Dict, h
     </div>
 
     {render_holdings_strip(india_rows + us_rows)}
+    {alert_chips_html}
+    {sector_hm_html}
     {render_perf_panel(perf)}
     {render_llm_news_section(llm_news)}
 
@@ -484,7 +524,7 @@ def build_html(payload: Dict, india_regime: Dict, us_regime: Dict, perf: Dict, h
       <div class="table-wrap">
         <table>
           {table_head}
-          <tbody>{render_rows(india_rows, "india")}</tbody>
+          <tbody>{render_rows(india_rows, "india", en_stocks)}</tbody>
         </table>
       </div>
       <div class="toggle-wrap">{india_toggle}</div>
@@ -498,7 +538,7 @@ def build_html(payload: Dict, india_regime: Dict, us_regime: Dict, perf: Dict, h
       <div class="table-wrap">
         <table>
           {table_head}
-          <tbody>{render_rows(us_rows, "us")}</tbody>
+          <tbody>{render_rows(us_rows, "us", en_stocks)}</tbody>
         </table>
       </div>
       <div class="toggle-wrap">{us_toggle}</div>
@@ -597,6 +637,7 @@ def main() -> None:
     us_regime = load_json_safe(Path("data_us/market_regime.json"), {"status": "NEUTRAL", "note": "Run Phase 2 to populate."})
     perf = load_json_safe(Path("docs/performance.json"), {})
     llm_news = load_json_safe(Path("docs/llm_top10_news.json"), {})
+    enrichment = load_enrichment_bundle(Path("docs"))
 
     payload = {
         "updated_utc": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
@@ -610,7 +651,10 @@ def main() -> None:
     docs_dir.mkdir(parents=True, exist_ok=True)
     hist_dates = save_history_snapshot(docs_dir, payload)
     (docs_dir / "latest.json").write_text(json.dumps(payload, indent=2), encoding="utf-8")
-    (docs_dir / "index.html").write_text(build_html(payload, india_regime, us_regime, perf, hist_dates, llm_news), encoding="utf-8")
+    (docs_dir / "index.html").write_text(
+        build_html(payload, india_regime, us_regime, perf, hist_dates, llm_news, enrichment),
+        encoding="utf-8",
+    )
     print(f"Built docs/index.html — India Top 10/{len(india_rows)}, US Top 10/{len(us_rows)}, History snapshots: {len(hist_dates)}")
 
 

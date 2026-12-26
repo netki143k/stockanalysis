@@ -62,6 +62,9 @@ jobs:
       - name: Update Daily Performance Tracker
         run: python track_performance.py
 
+      - name: Enrich Fundamentals, Sector Heatmaps & Watchlist Alerts
+        run: python enrich_fundamentals_and_sectors.py --top 30 --workers 6
+
       - name: Run LLM Top 10 Daily News Analysis (Gemini)
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
