@@ -1,0 +1,207 @@
+"""
+Phase 2: Daily Pre-Market Analysis & Scoring (50 NSE Companies)
+---------------------------------------------------------------
+Loads the rules learned in Phase 1 (data/learned_rules.json), fetches
+overnight / recent news for your 50-stock daily watchlist before 09:15 IST,
+matches each stock's news against the historical rules, and outputs:
+  - Buy / Hold / Avoid rating
+  - Composite Score (0-100)
+  - Expected today's move (%) and high-conviction range based on Phase 1 data
+
+Usage:
+  python phase2_premarket_score.py --watchlist watchlist_sample.csv --rules data/learned_rules.json
+"""
+
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import json
+import time
+import urllib.parse
+from pathlib import Path
+from typing import Dict, List, Optional, Tuple
+
+import feedparser
+import pandas as pd
+import yfinance as yf
+from vaderSentiment.vaderSentiment import SentimentIntensityAnalyzer
+
+from phase1_learn_rules import (
+    IST,
+    classify_category,
+    normalize_headline,
+    score_sentiment,
+    sentiment_bucket,
+)
+
+
+def fetch_overnight_news(company_name: str, hours_back: int = 24, max_items: int = 15) -> List[Dict]:
+    cutoff = dt.datetime.now(IST) - dt.timedelta(hours=hours_back)
+    query = f'"{company_name}" stock OR share OR NSE when:1d'
+    encoded = urllib.parse.quote(query)
+    url = f"https://news.google.com/rss/search?q={encoded}&hl=en-IN&gl=IN&ceid=IN:en"
+    feed = feedparser.parse(url)
+    items = []
+    for entry in feed.entries[:max_items]:
+        published = None
+        if getattr(entry, "published_parsed", None):
+            published = dt.datetime(*entry.published_parsed[:6], tzinfo=dt.timezone.utc).astimezone(IST)
+        if published and published < cutoff:
+            continue
+        items.append({
+            "title": entry.get("title", "").strip(),
+            "link": entry.get("link", ""),
+            "published_ist": published,
+        })
+    return items
+
+
+def get_prev_snapshot(symbol: str) -> Dict[str, Optional[float]]:
+    try:
+        df = yf.download(symbol, period="1mo", auto_adjust=True, progress=False)
+        if df.empty:
+            return {"last_close": None, "vol_ratio": None, "ret_5d_pct": None}
+        if isinstance(df.columns, pd.MultiIndex):
+            df.columns = df.columns.get_level_values(0)
+        last_close = float(df["Close"].iloc[-1])
+        avg_vol = float(df["Volume"].iloc[:-1].tail(20).mean()) if len(df) > 2 else 0.0
+        last_vol = float(df["Volume"].iloc[-1])
+        vol_ratio = round(last_vol / avg_vol, 2) if avg_vol > 0 else None
+        ret_5d = None
+        if len(df) >= 6:
+            c5 = float(df["Close"].iloc[-6])
+            if c5 > 0:
+                ret_5d = round((last_close - c5) / c5 * 100.0, 2)
+        return {"last_close": round(last_close, 2), "vol_ratio": vol_ratio, "ret_5d_pct": ret_5d}
+    except Exception:
+        return {"last_close": None, "vol_ratio": None, "ret_5d_pct": None}
+
+
+def build_rule_lookup(rulebook: Dict) -> Dict[Tuple[str, str], Dict]:
+    lookup: Dict[Tuple[str, str], Dict] = {}
+    for r in rulebook.get("rules", []):
+        lookup[(r["category"], r["sentiment_bucket"])] = r
+    return lookup
+
+
+def rating_from_score(score: float) -> str:
+    if score >= 75:
+        return "STRONG BUY"
+    if score >= 60:
+        return "BUY"
+    if score >= 45:
+        return "HOLD"
+    return "AVOID"
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Phase 2: Pre-market scoring for 50 NSE watchlist stocks")
+    parser.add_argument("--watchlist", default="watchlist_sample.csv", help="CSV with symbol,company_name,sector")
+    parser.add_argument("--rules", default="data/learned_rules.json", help="Learned rulebook from Phase 1")
+    parser.add_argument("--hours", type=int, default=24, help="Overnight news lookback window in hours")
+    parser.add_argument("--sleep", type=float, default=0.35, help="Pause between RSS requests")
+    parser.add_argument("--out-dir", default="data", help="Output folder")
+    args = parser.parse_args()
+
+    out_dir = Path(args.out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    rules_path = Path(args.rules)
+    if not rules_path.exists():
+        raise FileNotFoundError(
+            f"Rulebook not found at {rules_path}. Run phase1_learn_rules.py first."
+        )
+    rulebook = json.loads(rules_path.read_text(encoding="utf-8"))
+    rule_lookup = build_rule_lookup(rulebook)
+
+    watchlist = pd.read_csv(args.watchlist)
+    analyzer = SentimentIntensityAnalyzer()
+    results = []
+
+    print(f"Running Pre-Market Analysis ({dt.datetime.now(IST).strftime('%Y-%m-%d %H:%M IST')})")
+    print(f"Watchlist: {len(watchlist)} stocks | Loaded rules: {len(rule_lookup)}")
+
+    for _, row in watchlist.iterrows():
+        sym = str(row["symbol"])
+        name = str(row["company_name"])
+        sector = str(row.get("sector", "Unknown"))
+        articles = fetch_overnight_news(name, hours_back=args.hours)
+
+        seen = set()
+        matched_moves = []
+        matched_p75 = []
+        matched_wins = []
+        sentiments = []
+        top_headline = ""
+        top_category = "None"
+        best_abs = -1.0
+
+        for art in articles:
+            title = art["title"]
+            if not title:
+                continue
+            norm = normalize_headline(title)
+            if norm[:60] in seen:
+                continue
+            seen.add(norm[:60])
+
+            cat = classify_category(title)
+            sent = score_sentiment(analyzer, title)
+            bucket = sentiment_bucket(sent)
+            sentiments.append(sent)
+
+            if abs(sent) > best_abs:
+                best_abs = abs(sent)
+                top_headline = title
+                top_category = cat
+
+            rule = rule_lookup.get((cat, bucket))
+            if rule:
+                matched_moves.append(rule["avg_1d_pct"])
+                matched_p75.append(rule["p75_1d_pct"])
+                matched_wins.append(rule["win_rate_pct"])
+
+        snap = get_prev_snapshot(sym)
+        avg_sent = round(sum(sentiments) / len(sentiments), 3) if sentiments else 0.0
+        exp_move = round(sum(matched_moves) / len(matched_moves), 2) if matched_moves else 0.0
+        exp_high = round(max(matched_p75), 2) if matched_p75 else 0.0
+        win_rate = round(sum(matched_wins) / len(matched_wins), 1) if matched_wins else 50.0
+
+        sent_pts = max(0.0, min(35.0, (avg_sent + 1.0) / 2.0 * 35.0))
+        move_pts = max(0.0, min(35.0, (exp_move + 3.0) / 8.0 * 35.0))
+        win_pts = max(0.0, min(20.0, win_rate / 100.0 * 20.0))
+        vol_pts = 10.0 if (snap["vol_ratio"] and snap["vol_ratio"] >= 1.3) else 5.0
+        total_score = round(sent_pts + move_pts + win_pts + vol_pts, 1)
+
+        results.append({
+            "symbol": sym,
+            "company_name": name,
+            "sector": sector,
+            "last_close_inr": snap["last_close"],
+            "news_count": len(seen),
+            "avg_sentiment": avg_sent,
+            "matched_rules": len(matched_moves),
+            "expected_move_pct": exp_move,
+            "upside_p75_pct": exp_high,
+            "hist_win_rate_pct": win_rate,
+            "score": total_score,
+            "rating": rating_from_score(total_score),
+            "top_category": top_category,
+            "top_headline": top_headline,
+        })
+        time.sleep(args.sleep)
+
+    out_df = pd.DataFrame(results).sort_values("score", ascending=False).reset_index(drop=True)
+    today_tag = dt.date.today().isoformat()
+    report_path = out_dir / f"premarket_report_{today_tag}.csv"
+    out_df.to_csv(report_path, index=False)
+
+    print("\n=== PRE-MARKET SHORTLIST ===")
+    cols = ["symbol", "rating", "score", "expected_move_pct", "upside_p75_pct", "news_count", "top_category"]
+    print(out_df[cols].to_string(index=False))
+    print(f"\nFull report saved -> {report_path}")
+
+
+if __name__ == "__main__":
+    main()
