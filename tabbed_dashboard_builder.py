@@ -1,0 +1,383 @@
+"""
+Tabbed Dashboard Builder -> docs/index.html (India + US)
+
+Three clean, mobile-friendly tabs with zero external dependencies:
+  1. Stock Recommendations (Main) — Market traffic light, Holdings alerts, simple Buy/Wait/Avoid cards
+  2. LLM News Feed                — Ranked Gemini daily picks + catalyst headlines & reasons
+  3. Phase 1 Dashboard            — Stocks in universe, learned rules count, newly verified LLM rules,
+                                    blocked noise phrases, and top rule table (India + US)
+
+Reads whatever exists cleanly (never crashes if a JSON file is missing):
+  - docs/sector_heatmap.json
+  - docs/enriched_candidates.json
+  - docs/watchlist_alerts.json
+  - docs/llm_top10_news.json
+  - docs/performance.json
+  - docs/backtest_30d.json
+  - data/ & data_us/: nse_universe_1000plus.csv, us_universe_1000plus.csv,
+                      learned_rules.json, suggested_rules_review.json, noise_phrases.json
+
+Run directly in D:\\stockanalysis\\stockanalysis\\:
+  .\\.python312\\python.exe tabbed_dashboard_builder.py
+  start docs\\index.html
+"""
+
+from __future__ import annotations
+
+import datetime as dt
+import html
+import json
+from pathlib import Path
+from typing import Any, Dict, List, Tuple
+
+import pandas as pd
+
+from enrichment_helpers import (
+    _human_alert,
+    _read_json,
+    _render_market_mood_card,
+    _render_simple_cards,
+)
+
+
+def _count_csv_rows(path: Path) -> int:
+    if not path.exists():
+        return 0
+    try:
+        return int(len(pd.read_csv(path)))
+    except Exception:
+        return 0
+
+
+def _load_rules_list(path: Path) -> List[Dict]:
+    if not path.exists():
+        return []
+    try:
+        raw = json.loads(path.read_text(encoding="utf-8"))
+    except Exception:
+        return []
+    if isinstance(raw, list):
+        return [r for r in raw if isinstance(r, dict)]
+    if isinstance(raw, dict):
+        if isinstance(raw.get("rules"), list):
+            return [r for r in raw["rules"] if isinstance(r, dict)]
+        out = []
+        for k, v in raw.items():
+            if isinstance(v, dict):
+                e = dict(v)
+                e.setdefault("pattern", k)
+                out.append(e)
+        return out
+    return []
+
+
+def _extract_llm_items(raw: Any) -> List[Dict]:
+    if isinstance(raw, list):
+        return [x for x in raw if isinstance(x, dict)]
+    if isinstance(raw, dict):
+        for key in ("top10", "picks", "suggestions", "items", "recommendations", "results"):
+            if isinstance(raw.get(key), list):
+                return [x for x in raw[key] if isinstance(x, dict)]
+    return []
+
+
+def _build_tab_recommendations(docs: Path) -> str:
+    hm = _read_json(docs / "sector_heatmap.json")
+    enr = _read_json(docs / "enriched_candidates.json")
+    wl = _read_json(docs / "watchlist_alerts.json")
+    bt = _read_json(docs / "backtest_30d.json")
+
+    parts: List[str] = [
+        '<div class="subtitle">Simple daily action plan — <strong>BUY</strong> = strong score, no near-term earnings &nbsp;·&nbsp; '
+        '<strong>WAIT</strong> = mixed or earnings ≤14d &nbsp;·&nbsp; <strong>AVOID</strong> = weak score.</div>'
+    ]
+
+    if hm:
+        parts.append('<div class="mood-row">')
+        parts.append(_render_market_mood_card("India Market (NSE)", hm.get("india") or {}))
+        parts.append(_render_market_mood_card("US Market (S&P Sectors)", hm.get("us") or {}))
+        parts.append("</div>")
+
+    # Compact 30-day proof strip if backtest_30d.json exists
+    if bt and (bt.get("india", {}).get("status") == "OK" or bt.get("us", {}).get("status") == "OK"):
+        tiles = []
+        for label, key in (("India 30D BUY Win", "india"), ("US 30D BUY Win", "us")):
+            m = bt.get(key) or {}
+            bv = (m.get("verdicts") or {}).get("BUY") or {}
+            if m.get("status") == "OK" and bv.get("hit_rate_pct") is not None:
+                tiles.append(
+                    f'<div class="kpi"><div class="kpi-label">{label}</div>'
+                    f'<div class="kpi-val green">{bv["hit_rate_pct"]}%</div>'
+                    f'<div class="kpi-sub">avg 1D {bv.get("avg_actual_1d_pct", 0):+.2f}% · n={bv.get("count", 0)}</div></div>'
+                )
+        if tiles:
+            parts.append('<div class="kpi-grid" style="margin-top:14px;">' + "".join(tiles) + "</div>")
+
+    # Plain-English holdings alerts
+    flagged = [h for h in (wl.get("holdings") or []) if h.get("triggers")]
+    if flagged:
+        chips = "".join(
+            f'<div class="alert-chip"><strong>{html.escape(str(h["symbol"]))}:</strong> '
+            f'{html.escape(" · ".join(_human_alert(t) for t in h["triggers"]))}</div>'
+            for h in flagged
+        )
+        parts.append(
+            f'<div style="margin-top:14px;"><div class="sec-mini">Your Holdings to Check</div>'
+            f'<div style="display:flex;flex-wrap:wrap;gap:8px;">{chips}</div></div>'
+        )
+
+    if enr:
+        parts.append(_render_simple_cards("India Picks — Buy / Wait / Avoid", enr.get("india") or [], "INR"))
+        parts.append(_render_simple_cards("US Picks — Buy / Wait / Avoid", enr.get("us") or [], "USD"))
+    else:
+        parts.append(
+            '<div class="empty-box">No enriched recommendations found yet. Run '
+            '<code>enrich_fundamentals_and_sectors.py</code> first.</div>'
+        )
+    return "\n".join(parts)
+
+
+def _badge_style(label: str) -> Tuple[str, str]:
+    s = label.upper()
+    if any(k in s for k in ("BUY", "BULL")):
+        return "#dcfce7", "#166534"
+    if any(k in s for k in ("AVOID", "BEAR", "SELL")):
+        return "#fee2e2", "#991b1b"
+    return "#fef3c7", "#92400e"
+
+
+def _build_tab_llm_feed(docs: Path) -> str:
+    raw_path = docs / "llm_top10_news.json"
+    raw = json.loads(raw_path.read_text(encoding="utf-8")) if raw_path.exists() else {}
+    items = _extract_llm_items(raw)
+
+    if not items:
+        return (
+            '<div class="empty-box">No LLM news picks found in <code>docs/llm_top10_news.json</code> yet. '
+            'Run <code>llm_top10_news.py</code> with <code>GEMINI_API_KEY</code> set.</div>'
+        )
+
+    updated = ""
+    if isinstance(raw, dict):
+        updated = str(raw.get("updated_utc") or raw.get("date") or "")
+
+    cards: List[str] = []
+    for idx, x in enumerate(items, 1):
+        market = html.escape(str(x.get("market") or ""))
+        sym = html.escape(str(x.get("symbol") or x.get("ticker") or ""))
+        verdict = str(x.get("verdict") or x.get("sentiment") or x.get("rating") or "WAIT").upper()
+        bg, fg = _badge_style(verdict)
+        conf = x.get("confidence") if x.get("confidence") is not None else x.get("score")
+        conf_str = f"{conf}/100" if conf is not None else "—"
+        cat = html.escape(str(x.get("catalyst_type") or x.get("category") or "News Catalyst"))
+        headline = html.escape(str(x.get("news_headline") or x.get("headline") or x.get("title") or ""))
+        reason = html.escape(str(x.get("reason") or x.get("rationale") or x.get("summary") or ""))
+        risk = html.escape(str(x.get("key_risk") or ""))
+
+        risk_html = f'<div style="font-size:12px;color:#991b1b;margin-top:2px;"><strong>Risk:</strong> {risk}</div>' if risk else ""
+        reason_html = f'<div style="font-size:13px;color:#1f2937;">{reason}</div>' if reason else ""
+
+        cards.append(
+            f'<div class="card">'
+            f'<div class="card-top">'
+            f'<div><span class="rank">#{idx}</span> <strong style="font-size:15px;">{sym}</strong> '
+            f'<span class="pill-gray">{market}</span></div>'
+            f'<span class="badge" style="background:{bg};color:{fg};">{html.escape(verdict)} ({html.escape(conf_str)})</span>'
+            f'</div>'
+            f'<div style="font-size:12px;color:#2563eb;font-weight:600;">{cat}</div>'
+            f'<div style="font-size:13.5px;font-weight:600;color:#111827;">{headline}</div>'
+            f'{reason_html}{risk_html}'
+            f'</div>'
+        )
+
+    hdr = f'<div class="subtitle">Gemini ranked news catalysts{" · Updated " + html.escape(updated) if updated else ""}.</div>'
+    return hdr + '<div class="grid">' + "".join(cards) + "</div>"
+
+
+def _phase1_market_block(title: str, folder: Path, universe_csv: str) -> str:
+    n_universe = _count_csv_rows(folder / universe_csv)
+    rules = _load_rules_list(folder / "learned_rules.json")
+    n_rules = len(rules)
+    n_llm_rules = sum(1 for r in rules if str(r.get("source", "")).startswith("llm_phase1"))
+
+    review = _read_json(folder / "suggested_rules_review.json")
+    sugs = review.get("suggestions") or []
+    n_proposed = len(sugs)
+    n_verified = sum(1 for s in sugs if s.get("passed"))
+    n_rejected = max(0, n_proposed - n_verified)
+    last_ref = html.escape(str(review.get("updated_utc") or "Not run yet"))
+
+    noise_path = folder / "noise_phrases.json"
+    noise_list = []
+    if noise_path.exists():
+        try:
+            noise_list = json.loads(noise_path.read_text(encoding="utf-8"))
+        except Exception:
+            noise_list = []
+    n_noise = len(noise_list) if isinstance(noise_list, list) else 0
+
+    # Sort top rules by win_rate / samples
+    def _sort_key(r: Dict) -> Tuple[int, float]:
+        samp = int(r.get("samples") or r.get("count") or 0)
+        wr = float(r.get("win_rate") or r.get("hit_rate") or 0.0)
+        return (samp, wr)
+
+    top_rules = sorted(rules, key=_sort_key, reverse=True)[:12]
+    rows = []
+    for r in top_rules:
+        pat = html.escape(str(r.get("pattern") or r.get("keyword") or r.get("rule") or "—"))
+        rating = str(r.get("rating") or r.get("direction") or "—").upper()
+        bg, fg = _badge_style(rating)
+        samp = r.get("samples") or r.get("count") or "—"
+        wr = r.get("win_rate") or r.get("hit_rate")
+        wr_str = f"{float(wr):.1f}%" if wr is not None else "—"
+        avg_r = r.get("avg_excess_1d") if r.get("avg_excess_1d") is not None else r.get("avg_ret_1d")
+        avg_str = f"{float(avg_r):+.2f}%" if avg_r is not None else "—"
+        src = "LLM Verified" if str(r.get("source", "")).startswith("llm_phase1") else "Statistical"
+        rows.append(
+            f"<tr><td><strong>{pat}</strong></td>"
+            f'<td><span class="badge" style="background:{bg};color:{fg};font-size:11px;padding:2px 7px;">{html.escape(rating)}</span></td>'
+            f"<td>{samp}</td><td>{wr_str}</td><td>{avg_str}</td><td><small>{src}</small></td></tr>"
+        )
+    table_body = "".join(rows) or '<tr><td colspan="6">No learned rules found yet.</td></tr>'
+
+    # Rejected/unproven rules preview inside <details>
+    rej_items = [s for s in sugs if not s.get("passed")]
+    rej_html = ""
+    if rej_items:
+        rej_li = "".join(
+            f"<li><strong>{html.escape(str(s.get('pattern','')))}</strong> "
+            f"({html.escape(str(s.get('direction','')))}) — {html.escape(str(s.get('reason','')))}</li>"
+            for s in rej_items[:15]
+        )
+        rej_html = (
+            f'<details style="margin-top:10px;font-size:12.5px;color:#4b5563;">'
+            f'<summary style="cursor:pointer;color:#2563eb;">Show {len(rej_items)} unproven LLM suggestions (not merged)</summary>'
+            f'<ul style="margin:6px 0 0 18px;padding:0;">{rej_li}</ul></details>'
+        )
+
+    return (
+        f'<div class="panel">'
+        f'<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:10px;">'
+        f'<h3 style="margin:0;">{html.escape(title)}</h3>'
+        f'<span style="font-size:12px;color:#6b7280;">Last LLM refinement: {last_ref}</span></div>'
+        f'<div class="kpi-grid">'
+        f'<div class="kpi"><div class="kpi-label">Stocks in Universe</div><div class="kpi-val">{n_universe:,}</div><div class="kpi-sub">{html.escape(universe_csv)}</div></div>'
+        f'<div class="kpi"><div class="kpi-label">Total Learned Rules</div><div class="kpi-val">{n_rules}</div><div class="kpi-sub">{n_llm_rules} from LLM gate</div></div>'
+        f'<div class="kpi"><div class="kpi-label">Last Run Rules Added</div><div class="kpi-val green">+{n_verified}</div><div class="kpi-sub">{n_proposed} proposed · {n_rejected} rejected</div></div>'
+        f'<div class="kpi"><div class="kpi-label">Noise Phrases Blocked</div><div class="kpi-val">{n_noise}</div><div class="kpi-sub">Fake / blog filter</div></div>'
+        f'</div>'
+        f'<div style="overflow-x:auto;margin-top:12px;">'
+        f'<table class="tbl"><thead><tr>'
+        f'<th>Rule Pattern</th><th>Signal</th><th>Samples</th><th>Win Rate</th><th>Avg 1D / Exc</th><th>Source</th>'
+        f'</tr></thead><tbody>{table_body}</tbody></table></div>'
+        f'{rej_html}'
+        f'</div>'
+    )
+
+
+def _build_tab_phase1() -> str:
+    hdr = (
+        '<div class="subtitle">Cumulative weekly training report — tracks stocks analyzed, total rules, '
+        'new LLM-discovered rules passing the backtest gate, and blocked fake/generic noise phrases.</div>'
+    )
+    return (
+        hdr
+        + _phase1_market_block("India (NSE) — Phase 1 Report", Path("data"), "nse_universe_1000plus.csv")
+        + _phase1_market_block("US (NYSE/NASDAQ) — Phase 1 Report", Path("data_us"), "us_universe_1000plus.csv")
+    )
+
+
+def build_tabbed_index_html(docs: Path = Path("docs")) -> Path:
+    now_utc = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+    tab_rec = _build_tab_recommendations(docs)
+    tab_llm = _build_tab_llm_feed(docs)
+    tab_p1 = _build_tab_phase1()
+
+    page = f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stock Analysis Dashboard — India &amp; US</title>
+<style>
+  :root {{ --bg:#f3f4f6; --card:#fff; --text:#111827; --muted:#6b7280; --border:#e5e7eb; --accent:#2563eb; }}
+  * {{ box-sizing:border-box; }}
+  body {{ margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--text); }}
+  .wrap {{ max-width:1160px; margin:0 auto; padding:16px 14px 40px; }}
+  header {{ display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:8px; margin-bottom:14px; }}
+  h1 {{ margin:0; font-size:22px; }}
+  .meta {{ font-size:12px; color:var(--muted); }}
+  .tabs {{ display:flex; gap:8px; flex-wrap:wrap; border-bottom:2px solid var(--border); margin-bottom:16px; }}
+  .tab-btn {{
+    appearance:none; border:none; background:transparent; padding:10px 16px;
+    font-size:14px; font-weight:600; color:var(--muted); cursor:pointer;
+    border-bottom:3px solid transparent; margin-bottom:-2px;
+  }}
+  .tab-btn.active {{ color:var(--accent); border-bottom-color:var(--accent); }}
+  .tab-panel {{ display:none; }}
+  .tab-panel.active {{ display:block; }}
+  .subtitle {{ font-size:13px; color:var(--muted); margin-bottom:12px; }}
+  .mood-row {{ display:flex; flex-wrap:wrap; gap:12px; }}
+  .grid {{ display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:12px; }}
+  .card {{ background:var(--card); border:1px solid var(--border); border-radius:12px; padding:12px 14px; display:flex; flex-direction:column; gap:6px; }}
+  .card-top {{ display:flex; justify-content:space-between; align-items:center; gap:8px; }}
+  .rank {{ font-size:12px; color:var(--muted); font-weight:700; }}
+  .pill-gray {{ background:#f3f4f6; color:#374151; font-size:11px; padding:2px 7px; border-radius:999px; font-weight:600; }}
+  .badge {{ font-size:12px; font-weight:700; padding:4px 10px; border-radius:999px; white-space:nowrap; }}
+  .panel {{ background:var(--card); border:1px solid var(--border); border-radius:14px; padding:16px; margin-bottom:14px; }}
+  .kpi-grid {{ display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:10px; }}
+  .kpi {{ background:#f9fafb; border:1px solid var(--border); border-radius:10px; padding:10px 12px; }}
+  .kpi-label {{ font-size:12px; color:var(--muted); }}
+  .kpi-val {{ font-size:22px; font-weight:700; margin:2px 0; }}
+  .kpi-val.green {{ color:#166534; }}
+  .kpi-sub {{ font-size:11px; color:var(--muted); }}
+  .sec-mini {{ font-size:14px; font-weight:700; margin-bottom:6px; }}
+  .alert-chip {{ background:#fff7ed; border:1px solid #fdba74; border-radius:10px; padding:8px 12px; font-size:13px; }}
+  .tbl {{ width:100%; border-collapse:collapse; font-size:12.5px; }}
+  .tbl th, .tbl td {{ text-align:left; padding:7px 8px; border-bottom:1px solid #f3f4f6; }}
+  .tbl th {{ color:#374151; border-bottom:1px solid var(--border); }}
+  .empty-box {{ background:#fff; border:1px dashed #d1d5db; border-radius:12px; padding:18px; color:var(--muted); font-size:13px; }}
+  footer {{ margin-top:24px; font-size:11px; color:var(--muted); }}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>India &amp; US Stock Analysis Dashboard</h1>
+      <div class="meta">Updated {html.escape(now_utc)}</div>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab-btn active" data-tab="rec" onclick="showTab('rec')">Stock Recommendations</button>
+    <button class="tab-btn" data-tab="llm" onclick="showTab('llm')">LLM News Feed</button>
+    <button class="tab-btn" data-tab="p1" onclick="showTab('p1')">Phase 1 Dashboard</button>
+  </nav>
+
+  <section id="tab-rec" class="tab-panel active">{tab_rec}</section>
+  <section id="tab-llm" class="tab-panel">{tab_llm}</section>
+  <section id="tab-p1" class="tab-panel">{tab_p1}</section>
+
+  <footer>This is for informational purposes only. For financial advice, consult a professional.</footer>
+</div>
+
+<script>
+function showTab(name) {{
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + name));
+}}
+</script>
+</body>
+</html>
+"""
+    docs.mkdir(parents=True, exist_ok=True)
+    out = docs / "index.html"
+    out.write_text(page, encoding="utf-8")
+    print(f"Built tabbed {out}")
+    return out
+
+
+if __name__ == "__main__":
+    build_tabbed_index_html()
