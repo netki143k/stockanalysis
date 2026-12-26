@@ -1,4 +1,4 @@
-name: Daily Stock Dashboard (GitHub Pages)
+name: Daily Stock Dashboard
 
 on:
   schedule:
@@ -10,19 +10,14 @@ on:
 
 permissions:
   contents: write
-  pages: write
-  id-token: write
 
 concurrency:
-  group: "pages"
+  group: "daily-dashboard"
   cancel-in-progress: false
 
 jobs:
-  build-and-deploy:
+  build-dashboard:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -53,7 +48,7 @@ jobs:
       - name: Run US Phase 2 Pre-Market Analysis
         run: python us_phase2_premarket_score.py --watchlist us_watchlist_sample.csv --rules data_us/learned_rules.json --hours 24 --sleep 0.2
 
-      - name: Build GitHub Pages Dashboard
+      - name: Build Dashboard HTML
         run: python build_dashboard.py
 
       - name: Commit updated reports and dashboard
@@ -66,12 +61,3 @@ jobs:
             git pull --rebase -X theirs origin main
             git push origin main
           fi
-
-      - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: docs
-
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
