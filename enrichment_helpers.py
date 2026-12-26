@@ -358,6 +358,50 @@ def _est_1d_move(x: Dict, verdict: str) -> Optional[float]:
     return round(max(-2.5, min(2.5, est)), 2)
 
 
+def _calc_max_alloc_label(x: Dict, verdict: str) -> str:
+    """Return suggested max position size for <=1% account risk (capped at 20% single stock)."""
+    if verdict in ("AVOID", "HOLD"):
+        return "—"
+    price = x.get("price")
+    sl = x.get("stop_loss") or x.get("sl")
+    stop_pct = None
+    if price and sl:
+        try:
+            p_f, s_f = float(price), float(sl)
+            if p_f > 0 and s_f < p_f:
+                stop_pct = (p_f - s_f) / p_f * 100.0
+        except Exception:
+            pass
+    if stop_pct is None or stop_pct <= 0.5:
+        stop_pct = 3.0 if verdict == "BUY" else 2.5
+    alloc = min(20.0, max(3.0, 1.0 / (stop_pct / 100.0)))
+    return f"≤1% risk (max {alloc:.0f}%)"
+
+
+def _sector_concentration_banner(enriched: List[tuple]) -> str:
+    """Warn if >25% of STRONG BUY / BUY picks sit in the same sector."""
+    buys = [t[2] for t in enriched if t[3] in ("STRONG BUY", "BUY")]
+    if len(buys) < 3:
+        return ""
+    counts: Dict[str, int] = {}
+    for x in buys:
+        sec = str(x.get("sector") or "Unknown").strip()
+        if sec and sec.lower() != "unknown":
+            counts[sec] = counts.get(sec, 0) + 1
+    warnings = []
+    for sec, cnt in sorted(counts.items(), key=lambda kv: kv[1], reverse=True):
+        pct = cnt / len(buys) * 100.0
+        if pct > 25.0:
+            warnings.append(f"{html.escape(sec)}: {cnt}/{len(buys)} ({pct:.0f}%)")
+    if not warnings:
+        return ""
+    return (
+        f'<div style="background:#fef3c7;border:1px solid #f59e0b;border-radius:8px;'
+        f'padding:7px 11px;font-size:12px;color:#92400e;margin-bottom:10px;">'
+        f'<strong>Sector Concentration Warning (&gt;25%):</strong> {" · ".join(warnings)}</div>'
+    )
+
+
 def _render_simple_cards(title: str, items: List[Dict], currency: str) -> str:
     """Render India or US Buy / Wait / Avoid picks as a clean, sortable-by-verdict table."""
     if not items:
@@ -370,6 +414,8 @@ def _render_simple_cards(title: str, items: List[Dict], currency: str) -> str:
     enriched.sort(key=lambda t: (t[0], t[1]))
 
     sym_curr = "₹" if currency == "INR" else "$"
+    off_earn_all = _read_json(Path("docs/official_earnings.json"))
+    off_earn_map = (off_earn_all.get("india" if currency == "INR" else "us") or {}) if isinstance(off_earn_all, dict) else {}
     rows: List[str] = []
     for _, _, x, label, bg, fg, reason in enriched:
         sym = html.escape(str(x.get("symbol", "")))
@@ -383,6 +429,11 @@ def _render_simple_cards(title: str, items: List[Dict], currency: str) -> str:
         upside_color = "#16a34a" if (upside or 0) > 0 else ("#dc2626" if (upside or 0) < 0 else "#6b7280")
         earn = x.get("next_earnings") or "—"
         earn_html = f'<span style="color:#b45309;font-weight:600;">⚠ {html.escape(earn)}</span>' if x.get("earnings_within_14d") else html.escape(earn)
+        oe = off_earn_map.get(str(x.get("symbol", ""))) or {}
+        if oe.get("verified_recent"):
+            src_tag = "NSE" if oe.get("source") == "NSE_FILINGS" else "SEC"
+            earn_html += f' <span style="background:#dcfce7;color:#166534;font-size:10px;padding:1px 5px;border-radius:999px;font-weight:700;">✓ {src_tag}</span>'
+        risk_lbl = _calc_max_alloc_label(x, label)
         pe = f"{x['pe']}" if x.get("pe") is not None else "—"
         roe = f"{x['roe_pct']}%" if x.get("roe_pct") is not None else "—"
         rsi = f"{x['rsi_14']}" if x.get("rsi_14") is not None else "—"
@@ -403,6 +454,7 @@ def _render_simple_cards(title: str, items: List[Dict], currency: str) -> str:
             f'<td style="padding:9px 8px;white-space:nowrap;">{pe} / {roe}</td>'
             f'<td style="padding:9px 8px;white-space:nowrap;">{rsi}</td>'
             f'<td style="padding:9px 8px;white-space:nowrap;">{earn_html}</td>'
+            f'<td style="padding:9px 8px;white-space:nowrap;font-size:11.5px;color:#374151;">{html.escape(risk_lbl)}</td>'
             f'<td style="padding:9px 8px;font-size:12.5px;color:#374151;min-width:200px;">{html.escape(reason)}</td>'
             f'</tr>'
         )
@@ -417,6 +469,7 @@ def _render_simple_cards(title: str, items: List[Dict], currency: str) -> str:
         f'<span style="background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:999px;">HOLD: {sum(1 for t in enriched if t[3]=="HOLD")}</span>'
         f'<span style="background:#fee2e2;color:#991b1b;padding:2px 8px;border-radius:999px;">AVOID: {sum(1 for t in enriched if t[3]=="AVOID")}</span>'
         f'</div></div>'
+        f'{_sector_concentration_banner(enriched)}'
         f'<table style="width:100%;border-collapse:collapse;font-size:13px;">'
         f'<thead><tr style="border-bottom:2px solid #e5e7eb;text-align:left;color:#374151;font-size:12px;">'
         f'<th style="padding:8px;">Verdict</th>'
@@ -428,7 +481,7 @@ def _render_simple_cards(title: str, items: List[Dict], currency: str) -> str:
         f'<th style="padding:8px;">P/E / ROE</th>'
         f'<th style="padding:8px;">RSI</th>'
         f'<th style="padding:8px;">Earnings</th>'
-        f'<th style="padding:8px;">Why?</th>'
+        f'<th style="padding:8px;">Max Risk</th><th style="padding:8px;">Why?</th>'
         f'</tr></thead><tbody>{"".join(rows)}</tbody></table>'
         f'<div style="margin-top:8px;font-size:11px;color:#6b7280;">*Est. 1D = historical model / score-based guess (not guaranteed profit). Verify stop-loss &amp; position size before trading.</div>'
         f'</div>'

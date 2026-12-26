@@ -67,6 +67,14 @@ def _fetch_benchmark_returns(ticker: str, start_date: str, end_date: str) -> Dic
         return {}
 
 
+
+# Realistic round-trip transaction + slippage costs (%)
+ROUND_TRIP_COST_PCT = {
+    "India (NSE)": 0.20,       # STT + brokerage + GST + slippage
+    "US (NYSE/NASDAQ)": 0.05,  # Spread + SEC/FINRA fee + slippage
+}
+
+
 def _load_market_df(csv_path: Path, market_label: str) -> Tuple[pd.DataFrame, str]:
     if not csv_path.exists():
         return pd.DataFrame(), f"Missing {csv_path}"
@@ -106,7 +114,7 @@ def _load_market_df(csv_path: Path, market_label: str) -> Tuple[pd.DataFrame, st
         valid_dates = sorted([d for d in out["date"].unique() if isinstance(d, str) and len(d) == 10])
         if valid_dates:
             end_d = dt.date.fromisoformat(valid_dates[-1])
-            cutoff = (end_d - dt.timedelta(days=30)).isoformat()
+            cutoff = (end_d - dt.timedelta(days=90)).isoformat()
             out = out[out["date"] >= cutoff].copy()
 
     return out.reset_index(drop=True), ""
@@ -147,7 +155,12 @@ def _summarize_market(df: pd.DataFrame, market_label: str, bench_ticker: str) ->
     if not both.empty:
         mae = round(float((both["actual_1d_pct"] - both["pred_1d_pct"]).abs().mean()), 2)
 
+    rt_cost = ROUND_TRIP_COST_PCT.get(market_label, 0.15)
+    df = df.copy()
+    df["net_1d_pct"] = df["actual_1d_pct"] - rt_cost
     buys = df[df["verdict"] == "BUY"].copy()
+    buy_net_win = round(float((buys["net_1d_pct"] > 0).mean() * 100.0), 1) if not buys.empty else None
+    buy_net_avg = round(float(buys["net_1d_pct"].mean()), 2) if not buys.empty else None
     best_pick = None
     worst_pick = None
     if not buys.empty:
@@ -218,6 +231,9 @@ def _summarize_market(df: pd.DataFrame, market_label: str, bench_ticker: str) ->
         "mae_pct": mae,
         "baseline_avg_1d_pct": baseline_avg_1d,
         "benchmark_avg_1d_pct": bench_avg_1d,
+        "round_trip_cost_pct": rt_cost,
+        "buy_net_win_rate_pct": buy_net_win,
+        "buy_net_avg_1d_pct": buy_net_avg,
         "buy_cum_return_pct": round(cum_buy - 100.0, 2),
         "bench_cum_return_pct": round(cum_bench - 100.0, 2),
         "verdicts": stats,

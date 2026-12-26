@@ -1,6 +1,10 @@
-name: Daily Stock Dashboard
+name: Daily Stock Dashboard (India + US)
 
 on:
+  schedule:
+    - cron: "0 3 * * 1-5"     # 08:30 IST (India pre-market)
+    - cron: "45 13 * * 1-5"   # 19:15 IST (US pre-market)
+  workflow_dispatch:
   push:
     branches: [main]
     paths-ignore:
@@ -8,26 +12,18 @@ on:
       - "data_us/**"
       - "docs/**"
       - "README*.md"
-  schedule:
-    # 03:00 UTC = 08:30 IST (Mon-Fri, before NSE market open)
-    - cron: "0 3 * * 1-5"
-    # 13:45 UTC = 08:45 EST / 09:45 EDT (Mon-Fri, before/at US market open)
-    - cron: "45 13 * * 1-5"
-  workflow_dispatch:
 
 permissions:
   contents: write
 
-concurrency:
-  group: "daily-dashboard"
-  cancel-in-progress: false
-
 jobs:
-  build-dashboard:
+  update-dashboard:
     if: github.actor != 'github-actions[bot]'
     runs-on: ubuntu-latest
+    timeout-minutes: 30
+
     steps:
-      - name: Checkout repository
+      - name: Checkout repo
         uses: actions/checkout@v4
 
       - name: Set up Python 3.12
@@ -36,50 +32,75 @@ jobs:
           python-version: "3.12"
 
       - name: Install dependencies
-        run: pip install -r requirements.txt && pip install lxml html5lib
+        run: pip install --upgrade pip && pip install yfinance pandas numpy requests
 
-      - name: Fetch daily Top 100 India (NSE) and US watchlists
+      - name: Fetch live Top 100 India & US watchlists
         run: python fetch_top100_watchlists.py
 
-      - name: Ensure NSE learned rules exist
-        run: |
-          if [ ! -f data/learned_rules.json ]; then
-            python phase1_learn_rules.py --universe watchlist_sample.csv --days 365 --sleep 0.2 --min-samples 3
-          fi
+      - name: Run Phase 2 scoring (India)
+        run: python phase2_premarket_score.py
 
-      - name: Ensure US learned rules exist
-        run: |
-          if [ ! -f data_us/learned_rules.json ]; then
-            python us_phase1_learn_rules.py --universe us_watchlist_sample.csv --days 365 --sleep 0.2 --min-samples 3
-          fi
+      - name: Run Phase 2 scoring (US)
+        run: python us_phase2_premarket_score.py
 
-      - name: Run NSE Phase 2 Pre-Market Analysis (Top 100 + Risk Filters)
-        run: python phase2_premarket_score.py --watchlist data/watchlist_top100.csv --rules data/learned_rules.json --hours 24 --sleep 0.05 --workers 6
-
-      - name: Run US Phase 2 Pre-Market Analysis (Top 100 + Risk Filters)
-        run: python us_phase2_premarket_score.py --watchlist data_us/watchlist_top100.csv --rules data_us/learned_rules.json --hours 24 --sleep 0.05 --workers 6
-
-      - name: Update Daily Performance Tracker
+      - name: Grade past picks (60-90+ day forward ledger)
         run: python track_performance.py
 
-      - name: Enrich Fundamentals, Sector Heatmaps & Watchlist Alerts
-        run: python enrich_fundamentals_and_sectors.py --top 30 --workers 6
+      - name: Enrich top candidates, sector heatmap & holdings alerts
+        run: python enrich_fundamentals_and_sectors.py
 
-      - name: Run LLM Top 10 Daily News Analysis (Gemini)
+      - name: Normalize canonical docs/enriched_candidates.json
+        run: |
+          python - << 'EOF'
+          import json
+          from pathlib import Path
+          docs = Path("docs")
+          ec, se = docs / "enriched_candidates.json", docs / "stock_enrichment.json"
+          if se.exists() and not ec.exists():
+              raw = json.loads(se.read_text(encoding="utf-8"))
+              src = raw.get("stocks", raw.get("items", raw)) if isinstance(raw, dict) else raw
+              if isinstance(src, dict) and ("india" in src or "us" in src):
+                  out = src
+              else:
+                  vals = list(src.values()) if isinstance(src, dict) else (src if isinstance(src, list) else [])
+                  out = {"india": [], "us": []}
+                  for x in vals:
+                      if not isinstance(x, dict):
+                          continue
+                      sym = str(x.get("symbol", x.get("ticker", "")))
+                      mkt = str(x.get("market", "")).lower()
+                      bucket = "india" if ("india" in mkt or sym.upper().endswith((".NS", ".BO"))) else "us"
+                      out[bucket].append({**x, "symbol": sym})
+              ec.write_text(json.dumps(out, indent=2), encoding="utf-8")
+              print("Canonicalized enriched_candidates.json")
+          EOF
+
+      - name: Verify official earnings filings (SEC EDGAR + NSE)
+        continue-on-error: true
+        run: python official_earnings_check.py
+
+      - name: Generate LLM Top 10 Daily News Picks
+        continue-on-error: true
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python llm_top10_news.py
 
-      - name: Build Dashboard HTML (Top 10 per market)
-        run: python build_dashboard.py
+      - name: Update rolling 90-day net-of-cost backtest
+        continue-on-error: true
+        run: python test_30d_and_export.py
 
-      - name: Commit updated reports and dashboard
+      - name: Build tabbed dashboard (docs/index.html)
+        run: python tabbed_dashboard_builder.py
+
+      - name: Commit & push updated data and dashboard
         run: |
           git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/ data_us/ docs/
-          if ! git diff --cached --quiet; then
-            git commit -m "chore: update daily top 100 -> top 10 stock dashboard"
-            git pull --rebase --autostash -X theirs origin main
-            git push origin main
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
           fi
+          git commit -m "chore: daily India + US dashboard refresh"
+          git pull --rebase --autostash -X theirs origin main
+          git push origin main
