@@ -1,0 +1,4 @@
+.python312/
+.venv/
+__pycache__/
+*.pyc

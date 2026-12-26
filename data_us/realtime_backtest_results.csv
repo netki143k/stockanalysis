@@ -1,0 +1,709 @@
+date,symbol,category,sentiment_bucket,signal,prev_day_close,day0_close,pred_1d_pct,actual_1d_pct,actual_gap_pct,error_abs,title
+2026-10-14,META,General,Neutral,HOLD,761.92,736.98,-0.01,-3.27,-0.23,3.26147972972973,Meta Reports on Oct. 21. I'd Consider Buying the Stock Before It Does. - Ya
+2026-10-14,LLY,General,Neutral,HOLD,1165.1,1207.27,-0.01,3.62,0.97,3.6315202702702702,Eli Lilly (LLY) Stock Looks Undervalued As Its 404% Run Continues - Yahoo F
+2026-10-14,MSFT,General,Neutral,HOLD,542.4,532.66,-0.01,-1.8,0.34,1.78447972972973,Microsoft’s wild ride: Stock hits new record after a year of ups and downs 
+2026-10-14,AAPL,General,Neutral,HOLD,341.01,342.7,-0.01,0.49,0.98,0.5065202702702702,Apple Stock May Be Peaking After Hitting New All-Time Highs - Yahoo Finance
+2026-10-14,AAPL,Earnings,Neutral,HOLD,341.01,342.7,-0.45,0.49,0.98,0.9436146788990825,Is Apple Stock a Buy During the Holiday Quarter? - The Motley Fool
+2026-10-14,AAPL,General,Mild Positive,BUY,341.01,342.7,0.4,0.49,0.98,0.0992570694087404,Apple’s AI Opportunity Could Be Bigger Than Investors Think - Yahoo Finance
+2026-10-14,JPM,Earnings,Strong Negative,AVOID,331.43,335.28,-2.85,1.16,-1.28,4.0080909090909085,JPMorgan Chase (JPM) Stock Faces Rising Costs Despite Profit Strength - Web
+2026-10-14,AAPL,General,Mild Positive,BUY,341.01,342.7,0.4,0.49,0.98,0.0992570694087404,"Here's What a $10,000 Investment in Apple Stock Could Be Worth in 5 Years -"
+2026-10-14,GOOGL,General,Mild Negative,HOLD,353.51,347.37,-0.11,-1.74,0.51,1.6305906862745099,Should You Buy Alphabet Before Oct. 28? - The Motley Fool
+2026-10-15,AVGO,General,Neutral,HOLD,345.61,343.7,-0.01,-0.56,-2.28,0.5434797297297298,Why Broadcom Is My Largest Stock Holding Today (NASDAQ:AVGO) - Seeking Alph
+2026-10-15,JPM,Earnings,Mild Negative,AVOID,335.28,335.53,-2.45,0.07,0.59,2.5284186046511627,"JPMorgan Chase (JPM) Misses Third Quarter Earnings, Is The Upside Already P"
+2026-10-15,MSFT,Earnings,Mild Positive,HOLD,532.66,538.4,-0.13,1.08,-0.07,1.2092967032967032,How Earnings Beat Will Impact Microsoft (MSFT) Stock - Yahoo Finance
+2026-10-15,LLY,Dividend / Buyback,Mild Negative,AVOID,1207.27,1250.09,-1.0,3.55,2.18,4.544333333333333,Stock Split Watch: Is Eli Lilly Next? - The Motley Fool
+2026-10-15,AAPL,General,Neutral,HOLD,342.7,341.74,-0.01,-0.28,1.16,0.2684797297297298,Is Apple the Ultimate Stock to Buy Right Now? - Yahoo Finance
+2026-10-15,MSFT,Earnings,Mild Positive,HOLD,532.66,538.4,-0.13,1.08,-0.07,1.2092967032967032,Microsoft Had Its Best Quarter in 28 Years. Is it Too Late to Buy the Stock
+2026-10-16,LLY,General,Neutral,HOLD,1250.09,1255.51,-0.01,0.43,0.35,0.44452027027027025,Eli Lilly's Biggest Shareholder Is Selling $347 Million of Stock. Should Yo
+2026-10-16,TSLA,General,Neutral,HOLD,362.44,354.72,-0.01,-2.13,1.85,2.1184797297297298,"Tesla Stock Could Reach $500, but Not Just with Electric Cars - Yahoo Finan"
+2026-10-16,META,Earnings,Neutral,HOLD,736.16,708.79,-0.45,-3.72,-0.0,3.2693853211009176,Here’s How Much Meta Stock Is Expected to Move After Earnings - Yahoo Finan
+2026-10-16,MSFT,General,Strong Positive,BUY,538.4,528.03,0.26,-1.93,0.35,2.1888810810810813,"If AI Crumbles, Microsoft Wins (NASDAQ:MSFT) - Seeking Alpha"
+2026-10-16,MSFT,General,Strong Negative,AVOID,538.4,528.03,-1.62,-1.93,0.35,0.304228915662651,What Is The Biggest Threat To Microsoft Stock? - Yahoo Finance
+2026-10-16,AAPL,General,Mild Positive,BUY,341.74,343.2,0.4,0.43,1.2,0.0312570694087404,Apple Called Top Defensive Play With AI Stocks Under Pressure - Investor's 
+2026-10-16,NVDA,General,Neutral,HOLD,216.88,213.79,-0.01,-1.43,-0.31,1.41547972972973,Better AI Stock: SpaceX vs. Nvidia - The Motley Fool
+2026-10-16,AVGO,General,Mild Negative,HOLD,343.7,328.14,-0.11,-4.53,-1.7,4.4195906862745105,"Broadcom Stock Is Down 28%, And The Bar To Hit Its Target Is Lower Than You"
+2026-10-19,AMZN,General,Strong Positive,BUY,250.0,262.45,0.26,4.98,2.1,4.717118918918919,Why Amazon Stock Is A 'Top Pick' Despite Investor Fears About Meta's Muse -
+2026-10-19,META,Earnings,Neutral,HOLD,708.79,704.9,-0.45,-0.55,-0.31,0.09938532110091752,"Should You Buy, Sell, or Hold META Stock Before Q3 Earnings Release? - Yaho"
+2026-10-19,AAPL,General,Strong Positive,BUY,343.2,342.68,0.26,-0.15,-0.78,0.4138810810810811,Apple Stock Holds Strong Amid Healthy iPhone Duo Preorders - Investor's Bus
+2026-10-19,AMZN,Analyst Rating,Mild Positive,HOLD,250.0,262.45,-0.51,4.98,2.1,5.4898125,"Amazon stock pops after Morgan Stanley details 5 catalysts, lifts price tar"
+2026-10-19,JPM,General,Mild Negative,HOLD,339.72,333.53,-0.11,-1.82,-0.15,1.71659068627451,Is JPMorgan Chase Stock a Buy 8% Below Its Record High? - The Motley Fool
+2026-10-19,JPM,General,Neutral,HOLD,339.72,333.53,-0.01,-1.82,-0.15,1.81047972972973,The Investment Case for JPMorgan Chase & Co. (JPM) - Yahoo Finance
+2026-10-19,MSFT,Earnings,Strong Positive,BUY,528.03,532.49,1.78,0.84,-0.07,0.9334461538461538,Microsoft (MSFT) Stock Gets Fair Value Bump As AI Revenue Views Lift - Yaho
+2026-10-19,AAPL,General,Mild Negative,HOLD,343.2,342.68,-0.11,-0.15,-0.78,0.04559068627450981,Apple stock is at a record high — but is it warranted given slowing iPhone 
+2026-10-19,MSFT,General,Mild Negative,HOLD,528.03,532.49,-0.11,0.84,-0.07,0.9504093137254902,Prediction: Microsoft Stock Is Going to Soar After Oct. 28 - The Motley Foo
+2026-10-19,MSFT,General,Mild Negative,HOLD,528.03,532.49,-0.11,0.84,-0.07,0.9504093137254902,Where Will Microsoft Stock Be in 2030? - The Motley Fool
+2026-10-19,LLY,General,Mild Negative,HOLD,1255.51,1238.84,-0.11,-1.33,-1.08,1.22259068627451,Is Eli Lilly Stock a Buy Right Now? - The Motley Fool
+2026-10-19,LLY,General,Neutral,HOLD,1255.51,1238.84,-0.01,-1.33,-1.08,1.31647972972973,"Eli Lilly, IBD Stock Of The Day, Rides Foundayo, Medicare Bridge To Buy Poi"
+2026-10-19,NVDA,General,Mild Positive,BUY,213.79,216.74,0.4,1.38,1.85,0.9862570694087403,What Nvidia’s $235 billion stock buybacks program says about inequality in 
+2026-10-19,AMZN,General,Neutral,HOLD,250.0,262.45,-0.01,4.98,2.1,4.991520270270271,Amazon (AMZN) Stock Costs $250 a Share. Here's Why I'd Still Buy It. - The 
+2026-10-19,LLY,General,Mild Positive,BUY,1255.51,1238.84,0.4,-1.33,-1.08,1.7237429305912597,Eli Lilly (LLY) Stock Dips While Market Gains: Key Facts - Yahoo Finance
+2026-10-19,NVDA,Earnings,Strong Positive,BUY,213.79,216.74,1.78,1.38,1.85,0.3964461538461539,Nvidia (NVDA) Stock Price Lags Massive Earnings Growth—A Compelling Value O
+2026-10-19,AVGO,General,Mild Positive,BUY,328.14,333.97,0.4,1.78,3.04,1.3802570694087404,Broadcom (AVGO) Went Nowhere for a Year. Analysts Think It Is Worth 50% Mor
+2026-10-19,AAPL,General,Mild Negative,HOLD,343.2,342.68,-0.11,-0.15,-0.78,0.04559068627450981,"Apple, Salesforce Lead Five Stocks Near Buy Points As Market Struggles - In"
+2026-10-19,AVGO,General,Mild Positive,BUY,328.14,333.97,0.4,1.78,3.04,1.3802570694087404,"Broadcom: Market Misunderstanding Is Baffling, But Don't Be Fooled (NASDAQ:"
+2026-10-19,GOOGL,General,Mild Negative,HOLD,340.33,343.91,-0.11,1.05,0.9,1.1594093137254902,1 Analyst Thinks Alphabet Stock Could Jump 20% on AI Chip Demand. Is He Rig
+2026-10-19,META,Earnings,Neutral,HOLD,708.79,704.9,-0.45,-0.55,-0.31,0.09938532110091752,Meta Stock Extends Slide As Big Earnings Test Approaches - Investor's Busin
+2026-10-19,GOOGL,General,Mild Negative,HOLD,340.33,343.91,-0.11,1.05,0.9,1.1594093137254902,Can Alphabet Stock Double By 2030? - The Motley Fool
+2026-10-19,GOOGL,Earnings,Mild Negative,AVOID,340.33,343.91,-2.45,1.05,0.9,3.5074186046511624,Alphabet Stock Slipped After Q2 Earnings. Here's What Investors Need to See
+2026-10-19,AVGO,General,Mild Positive,BUY,328.14,333.97,0.4,1.78,3.04,1.3802570694087404,Why Broadcom Stock Is a Good Buy Now - Yahoo Finance
+2026-10-19,GOOGL,General,Neutral,HOLD,340.33,343.91,-0.01,1.05,0.9,1.0655202702702702,Prediction: One Major Catalyst Could Send Alphabet Stock to New Highs - 24/
+2026-10-19,AMZN,General,Strong Positive,BUY,250.0,262.45,0.26,4.98,2.1,4.717118918918919,Should you Buy Amazon Stock Before October 29? History Has a Clear Answer. 
+2026-10-19,TSLA,M&A / Partnership,Mild Positive,BUY,354.72,368.06,0.45,3.76,0.78,3.3150000000000004,"Tesla Stock At $4,400? Cathie Wood's ARK Pins Hopes On Robotaxis, Sees Spac"
+2026-10-19,AMZN,General,Strong Positive,BUY,250.0,262.45,0.26,4.98,2.1,4.717118918918919,AMZN Stock Set For Best Day In Three Months: Morgan Stanley Expects Amazon'
+2026-10-19,TSLA,General,Neutral,HOLD,354.72,368.06,-0.01,3.76,0.78,3.7725202702702703,BYD or Tesla: Which Is a Better Stock? - The Motley Fool
+2026-10-19,AVGO,General,Neutral,HOLD,328.14,333.97,-0.01,1.78,3.04,1.7875202702702702,Jim Cramer Sees a Telling Change in Broadcom’s (AVGO) Stock - Yahoo Finance
+2026-10-19,AMZN,General,Neutral,HOLD,250.0,262.45,-0.01,4.98,2.1,4.991520270270271,Prediction: Amazon Stock Will Soar After Oct. 29 - The Motley Fool
+2026-10-19,META,Earnings,Neutral,HOLD,708.79,704.9,-0.45,-0.55,-0.31,0.09938532110091752,Meta Stock Is Up 9% This Year. Is It Still a Buy Ahead of Earnings? - Morni
+2026-10-19,TSLA,Earnings,Neutral,HOLD,354.72,368.06,-0.45,3.76,0.78,4.209614678899083,"Buy, Hold or Sell TSLA Stock? Key Tips Ahead of Q3 Earnings - Yahoo Finance"
+2026-10-19,NVDA,Earnings,Mild Negative,AVOID,213.79,216.74,-2.45,1.38,1.85,3.8354186046511627,Is Nvidia Stock Really Trading for Just 8 Times 2030 Earnings? - The Motley
+2026-10-19,NVDA,General,Strong Negative,AVOID,213.79,216.74,-1.62,1.38,1.85,3.003771084337349,Thinking Nvidia Stock Could Hit $10 Trillion? Here's 1 Reason I'd Be Cautio
+2026-10-19,NVDA,General,Mild Negative,HOLD,213.79,216.74,-0.11,1.38,1.85,1.48740931372549,"Here’s What a $10,000 Investment in Nvidia Stock Will Be Worth by 2030 - Th"
+2026-10-19,TSLA,General,Neutral,HOLD,354.72,368.06,-0.01,3.76,0.78,3.7725202702702703,Tesla Stock Trends Higher: What's Going On? - Benzinga
+2026-10-19,TSLA,Earnings,Neutral,HOLD,354.72,368.06,-0.45,3.76,0.78,4.209614678899083,Wall Street Projects A Down Quarter For Tesla Earnings; Stock Rebounds - In
+2026-10-19,TSLA,General,Mild Positive,BUY,354.72,368.06,0.4,3.76,0.78,3.3652570694087407,ARK’s Expected Share Price For Tesla In 2031 - Ark Invest
+2026-10-19,AMZN,General,Mild Positive,BUY,250.0,262.45,0.4,4.98,2.1,4.584257069408741,Why Amazon (AMZN) Stock Is Up Today - Yahoo Finance
+2026-10-19,TSLA,Earnings,Strong Negative,AVOID,354.72,368.06,-2.85,3.76,0.78,6.607090909090909,History Says Tesla Stock Swings Hard on Earnings. It Has Moved 8% or More A
+2026-10-19,TSLA,General,Mild Positive,BUY,354.72,368.06,0.4,3.76,0.78,3.3652570694087407,Tesla Stock vs. the S&P 500: Which Investment Wins Through 2030? - The Motl
+2026-10-19,AMZN,General,Mild Positive,BUY,250.0,262.45,0.4,4.98,2.1,4.584257069408741,Amazon Leads Dow Gainers as Morgan Stanley Names Stock ‘Top Pick’ - Investo
+2026-10-19,NVDA,General,Neutral,HOLD,213.79,216.74,-0.01,1.38,1.85,1.39352027027027,History Says Nvidia Stock Does This in November. Here's the 1 Thing That Co
+2026-10-20,GOOGL,General,Strong Positive,BUY,343.91,340.02,0.26,-1.13,-0.15,1.395881081081081,"Is Alphabet (GOOG) a Solid Growth Stock? 3 Reasons to Think ""Yes"" - Yahoo F"
+2026-10-20,MSFT,General,Mild Positive,BUY,532.49,530.84,0.4,-0.31,0.07,0.7047429305912596,Microsoft Stock Strength Sets Up Strategy For A Fast Double-Digit Return - 
+2026-10-20,LLY,Earnings,Neutral,HOLD,1238.84,1282.1,-0.45,3.49,1.87,3.9416146788990822,"LLY Stock Hits New Record, Eli Lilly Valuation Pushes Past Berkshire Hathaw"
+2026-10-20,AMZN,General,Strong Positive,BUY,262.45,262.63,0.26,0.07,0.62,0.19388108108108115,Amazon Boosts Holiday Hiring Plans As Its Stock Adds To A Rebound - Investo
+2026-10-20,LLY,General,Neutral,HOLD,1238.84,1282.1,-0.01,3.49,1.87,3.50452027027027,"If Eli Lilly Grows At 10% a Year, Here’s What $1,000 Becomes By 2030 - Yaho"
+2026-10-20,NVDA,General,Neutral,HOLD,216.74,216.12,-0.01,-0.29,-0.51,0.2744797297297297,Is Nvidia (NVDA) Stock Priced Right? - Yahoo Finance
+2026-10-20,META,Earnings,Neutral,HOLD,704.9,693.72,-0.45,-1.59,-1.48,1.1373853211009175,Here’s How Much Meta Stock Is Expected to Move After Earnings - Investopedi
+2026-10-20,AAPL,Analyst Rating,Mild Negative,AVOID,342.68,339.24,-0.45,-1.0,-0.9,0.5524285714285713,Apple Stock Downgraded As Analysts Turn Cautious On iPhone Maker - Investor
+2026-10-20,AAPL,Analyst Rating,Mild Positive,HOLD,342.68,339.24,-0.51,-1.0,-0.9,0.4931875,AAPL Stock Downgraded As iPhone Shipment Concerns Mount — Analysts Flag Sal
+2026-10-20,META,General,Mild Negative,HOLD,704.9,693.72,-0.11,-1.59,-1.48,1.48059068627451,Meta Stock Climbed 25% in September. Here’s Why There’s More Upside Ahead -
+2026-10-20,AAPL,General,Mild Negative,HOLD,342.68,339.24,-0.11,-1.0,-0.9,0.8975906862745097,Prediction: Apple’s Stock Is Due for a Reality Check on Nov. 2 - The Motley
+2026-10-20,TSLA,General,Mild Negative,HOLD,368.06,373.71,-0.11,1.53,0.6,1.64040931372549,"Prediction: Here's What $1,000 Invested in Tesla Stock Will Be Worth in 3 Y"
+2026-10-20,TSLA,General,Neutral,HOLD,368.06,373.71,-0.01,1.53,0.6,1.54652027027027,"Why Tesla bull Cathie Wood thinks the stock is headed to $5,000 - Yahoo Fin"
+2026-10-20,AAPL,General,Mild Positive,BUY,342.68,339.24,0.4,-1.0,-0.9,1.3987429305912595,Apple (AAPL) Stock Sinks As Market Gains: What You Should Know - Yahoo Fina
+2026-10-20,AVGO,General,Mild Positive,BUY,333.97,333.75,0.4,-0.07,-0.18,0.4617429305912596,Broadcom: Once-In-A-Decade Opportunity (NASDAQ:AVGO) - Seeking Alpha
+2026-10-20,AMZN,General,Mild Negative,HOLD,262.45,262.63,-0.11,0.07,0.62,0.17440931372549018,Amazon Stock Costs More Than the Market. I'd Still Buy It for the Next 5 Ye
+2026-10-20,GOOGL,General,Strong Positive,BUY,343.91,340.02,0.26,-1.13,-0.15,1.395881081081081,"Amazon vs Alphabet: Which ""Magnificent Seven"" Stock Is the Better Buy Right"
+2026-10-20,GOOGL,General,Mild Positive,BUY,343.91,340.02,0.4,-1.13,-0.15,1.5287429305912597,Alphabet (GOOGL) Stock Declines While Market Improves: Some Information for
+2026-10-20,GOOGL,General,Mild Negative,HOLD,343.91,340.02,-0.11,-1.13,-0.15,1.02759068627451,Alphabet Inc. (GOOG) Stock Drops Despite Market Gains: Important Facts to N
+2026-10-20,AAPL,General,Mild Negative,HOLD,342.68,339.24,-0.11,-1.0,-0.9,0.8975906862745097,Should You Buy Apple Stock Now or Wait for a Dip? - The Motley Fool
+2026-10-20,MSFT,General,Mild Positive,BUY,532.49,530.84,0.4,-0.31,0.07,0.7047429305912596,"Dear Microsoft Stock Fans, Mark Your Calendar for October 28 - Yahoo Financ"
+2026-10-20,TSLA,General,Neutral,HOLD,368.06,373.71,-0.01,1.53,0.6,1.54652027027027,"ARK Invest Bets One Business Can Lift Tesla Stock to $4,400 - BeInCrypto"
+2026-10-21,LLY,General,Neutral,HOLD,1282.1,1269.21,-0.01,-1.01,-1.3,0.9944797297297298,Investors Heavily Search Eli Lilly and Company (LLY): Here is What You Need
+2026-10-21,AMZN,Earnings,Mild Positive,HOLD,262.63,262.37,-0.13,-0.1,0.03,0.033296703296703395,"With Amazon Earnings On Tap, Here's How To Ride Out The Volatility - Invest"
+2026-10-21,AMZN,General,Strong Positive,BUY,262.63,262.37,0.26,-0.1,0.03,0.3618810810810812,Amazon Stock Could Climb Higher as AWS Becomes an Even Bigger Growth Engine
+2026-10-21,META,Order Win / Capex,Mild Positive,BUY,693.72,696.99,1.08,0.47,0.48,0.6074166666666668,Jim Cramer and a Billionaire Like Meta (META) Stock Despite AI CapEx Concer
+2026-10-21,TSLA,Earnings,Neutral,HOLD,373.71,386.47,-0.45,3.41,2.07,3.8626146788990825,Here’s How Much Tesla Stock Is Expected to Move After Earnings - Investoped
+2026-10-21,MSFT,General,Mild Positive,BUY,530.84,531.92,0.4,0.2,-0.46,0.19274293059125958,"What Will $5,000 Invested in Microsoft Stock Be Worth in 5 Years? - Yahoo F"
+2026-10-21,NVDA,General,Mild Positive,BUY,216.12,221.62,0.4,2.54,2.07,2.1452570694087405,Dan Ives Calls the Selloff in NVDA Stock a Buying Opportunity as Analysts S
+2026-10-21,AVGO,General,Neutral,HOLD,333.75,337.18,-0.01,1.03,1.09,1.0375202702702702,Has Buying Broadcom Stock's Dips Paid Off? - Yahoo Finance
+2026-10-21,TSLA,General,Mild Negative,HOLD,373.71,386.47,-0.11,3.41,2.07,3.5194093137254905,Will Tesla’s New Flying Roadster Send the Stock Flying? - The Motley Fool
+2026-10-21,AVGO,General,Mild Negative,HOLD,333.75,337.18,-0.11,1.03,1.09,1.1314093137254901,"Broadcom: Upgrading To Buy, Even After I Cut Management's Numbers (NASDAQ:A"
+2026-10-21,MSFT,General,Neutral,HOLD,530.84,531.92,-0.01,0.2,-0.46,0.21452027027027026,Microsoft (MSFT) Stock May Be 22% Undervalued After Maia 300 Unveiling - Ya
+2026-10-21,MSFT,General,Neutral,HOLD,530.84,531.92,-0.01,0.2,-0.46,0.21452027027027026,Microsoft Must Say This on Oct. 28 or the Stock Will Go Into Free Fall - Th
+2026-10-21,GOOGL,General,Strong Positive,BUY,340.02,334.5,0.26,-1.62,-0.97,1.8848810810810812,Alphabet (GOOGL) Stock Looks Below Fair Value After AI Spending Plans - Yah
+2026-10-21,TSLA,M&A / Partnership,Neutral,HOLD,373.71,386.47,0.61,3.41,2.07,2.8018333333333336,Tesla Bulls Eying Merger Bump Find Stock Needs More Than Rockets - Bloomber
+2026-10-21,GOOGL,General,Mild Negative,HOLD,340.02,334.5,-0.11,-1.62,-0.97,1.51659068627451,"If Alphabet Does This on Oct. 28, the Stock Could Skyrocket - The Motley Fo"
+2026-10-22,MSFT,Earnings,Neutral,HOLD,531.92,520.08,-0.45,-2.23,0.04,1.7783853211009173,Microsoft Stock Is Up 10% This Year. Is It Still a Buy Ahead of Earnings? -
+2026-10-22,MSFT,General,Neutral,HOLD,531.92,520.08,-0.01,-2.23,0.04,2.2154797297297297,Microsoft Stock Could Be Closer to Its Next Big Breakout Than Investors Thi
+2026-10-22,AMZN,General,Neutral,HOLD,262.37,250.38,-0.01,-4.57,-1.6,4.55847972972973,1 Analyst Says Amazon Stock Has 30% Upside. What's the Bull Case for Buying
+2026-10-22,TSLA,Earnings,Neutral,HOLD,386.47,374.58,-0.45,-3.08,-3.15,2.6283853211009176,"Buy, Hold, or Sell Tesla Stock After Q3 Earnings & SpaceX Merger Talks? - Z"
+2026-10-22,TSLA,General,Mild Negative,HOLD,386.47,374.58,-0.11,-3.08,-3.15,2.9715906862745096,I've Covered Tesla for Over a Decade. Here's Whether It's a Stock to Buy Mo
+2026-10-22,GOOGL,Earnings,Neutral,HOLD,334.5,323.97,-0.45,-3.15,-1.28,2.7003853211009177,Alphabet Stock Is Up 6% This Year. Is It a Buy Ahead of Earnings? - Morning
+2026-10-22,TSLA,Earnings,Mild Positive,HOLD,386.47,374.58,-0.13,-3.08,-3.15,2.9447032967032967,"Tesla stock slips despite Q3 earnings beat, better-than-expected capex spen"
+2026-10-22,GOOGL,General,Neutral,HOLD,334.5,323.97,-0.01,-3.15,-1.28,3.13747972972973,Better Buffett Stock: Alphabet vs. Apple - The Motley Fool
+2026-10-22,AVGO,General,Strong Negative,AVOID,337.18,322.64,-1.62,-4.31,-3.34,2.6882289156626507,Broadcom Inc. (AVGO) Suffers a Larger Drop Than the General Market: Key Ins
+2026-10-22,AVGO,General,Mild Positive,BUY,337.18,322.64,0.4,-4.31,-3.34,4.705742930591259,Broadcom (AVGO) Stock Could Be A Bargain Following Its 5.7x Run - Yahoo Fin
+2026-10-22,AVGO,General,Mild Negative,HOLD,337.18,322.64,-0.11,-4.31,-3.34,4.20459068627451,Prediction: Broadcom Stock Could Crush the S&P 500 Through 2030 - Yahoo Fin
+2026-10-22,GOOGL,General,Mild Negative,HOLD,334.5,323.97,-0.11,-3.15,-1.28,3.0435906862745097,Should You Buy Alphabet Stock Before the Huge Investor Update? - The Motley
+2026-10-22,GOOGL,General,Neutral,HOLD,334.5,323.97,-0.01,-3.15,-1.28,3.13747972972973,Will Alphabet Stock Soar After Oct. 28? History Offers an Answer That’s Str
+2026-10-22,LLY,Earnings,Neutral,HOLD,1269.21,1305.11,-0.45,2.83,0.87,3.276614678899082,Eli Lilly Stock Is Up 18% This Year. Is It Still a Buy Ahead of Earnings? -
+2026-10-22,TSLA,Earnings,Mild Positive,HOLD,386.47,374.58,-0.13,-3.08,-3.15,2.9447032967032967,Tesla Earnings: Shares Fall on Slower Deliveries Growth Outlook; Raising Va
+2026-10-22,TSLA,General,Strong Negative,AVOID,386.47,374.58,-1.62,-3.08,-3.15,1.455228915662651,TSLA Stock Heads For Worst Day In Nearly 7 Weeks – Goldman Sachs Flags Two 
+2026-10-22,AAPL,General,Neutral,HOLD,343.73,347.96,-0.01,1.23,0.28,1.2415202702702701,Apple (AAPL) Stock Could Be 25% Overvalued Despite New Device Launch Plans 
+2026-10-22,LLY,General,Mild Positive,BUY,1269.21,1305.11,0.4,2.83,0.87,2.4322570694087404,Amgen vs. Eli Lilly: Does the GLP-1 Mania Make LLY Stock a Better Buy in 20
+2026-10-22,TSLA,Earnings,Mild Negative,AVOID,386.47,374.58,-2.45,-3.08,-3.15,0.6235813953488374,Why Tesla Stock Dropped After Earnings - The Motley Fool
+2026-10-22,META,Earnings,Mild Negative,AVOID,696.99,648.35,-2.45,-6.98,-3.04,4.524581395348838,Meta (META) Stock Price Sinks As Q3 Results Expose AI Cash Strain - Yahoo F
+2026-10-22,JPM,General,Neutral,HOLD,335.19,336.54,-0.01,0.4,-0.87,0.4145202702702703,Bank of America vs. JPMorgan Chase: Which Financial Stock Is a Better Buy i
+2026-10-22,AAPL,General,Mild Positive,BUY,343.73,347.96,0.4,1.23,0.28,0.8342570694087403,Apple Stock Could Have Another Major Growth Chapter Ahead - Yahoo Finance
+2026-10-22,JPM,General,Neutral,HOLD,335.19,336.54,-0.01,0.4,-0.87,0.4145202702702703,Goldman Sachs Group vs. JPMorgan Chase: Which Financial Stock Is a Better B
+2026-10-22,META,General,Mild Negative,HOLD,696.99,648.35,-0.11,-6.98,-3.04,6.87259068627451,Why Meta (META) shares are getting obliterated today - Yahoo Finance
+2026-10-22,META,General,Neutral,HOLD,696.99,648.35,-0.01,-6.98,-3.04,6.96647972972973,"Meta is splitting its stock: Here’s why, when, and what it means for invest"
+2026-10-22,META,Earnings,Neutral,HOLD,696.99,648.35,-0.45,-6.98,-3.04,6.529385321100917,"Buy, Hold, or Sell Meta Stock After Q3 Earnings & Stock Split Announcement?"
+2026-10-22,META,General,Mild Negative,HOLD,696.99,648.35,-0.11,-6.98,-3.04,6.87259068627451,Why Meta Platforms Stock Took a Hit Today - The Motley Fool
+2026-10-22,META,General,Neutral,HOLD,696.99,648.35,-0.01,-6.98,-3.04,6.96647972972973,Meta stock sinks nearly 7% as AI spend pushes free cash flow negative - CNB
+2026-10-22,TSLA,M&A / Partnership,Neutral,HOLD,386.47,374.58,0.61,-3.08,-3.15,3.6891666666666665,Tesla: Valuation Is Key Consideration in Merger Talks With SpaceX - Morning
+2026-10-22,META,Dividend / Buyback,Mild Positive,HOLD,696.99,648.35,-0.19,-6.98,-3.04,6.790230769230769,META Stock Alert: What to Know as Meta Platforms Announces Stock Split - Ya
+2026-10-23,META,Earnings,Mild Positive,HOLD,648.35,642.13,-0.13,-0.96,-1.64,0.8277032967032966,Is Meta Platforms Stock a Buy as Revenue Continues to Soar? - Yahoo Finance
+2026-10-23,META,General,Mild Negative,HOLD,648.35,642.13,-0.11,-0.96,-1.64,0.8545906862745097,Meta stock closes out Friday down as AI spending fears continue to rattle m
+2026-10-26,META,General,Neutral,HOLD,642.13,630.08,-0.01,-1.88,-0.66,1.8654797297297299,1 Reason to Buy Meta Stock Now and Hold for the Long Term - Yahoo Finance
+2026-10-26,AMZN,General,Mild Positive,BUY,248.0,249.09,0.4,0.44,0.59,0.04425706940874041,Should You Buy Amazon Stock Now or Wait for a Dip? - Yahoo Finance
+2026-10-26,META,General,Neutral,HOLD,642.13,630.08,-0.01,-1.88,-0.66,1.8654797297297299,"Meta Launches $35B Stock Offering, Plans Another $60B Program In 2027: Nvid"
+2026-10-26,META,Order Win / Capex,Neutral,HOLD,642.13,630.08,0.08,-1.88,-0.66,1.9601666666666666,Meta announces $95 billion stock offering to fund AI expansion - CNBC
+2026-10-26,AAPL,General,Mild Positive,BUY,347.47,343.65,0.4,-1.1,-1.1,1.4947429305912596,Here's How Many Shares of Apple Stock You'd Need for $100 in Yearly Dividen
+2026-10-26,TSLA,General,Neutral,HOLD,372.22,391.62,-0.01,5.21,3.12,5.22352027027027,Tesla stock jumps as Barclays bets a SpaceX takeout bump is coming - Yahoo 
+2026-10-26,TSLA,General,Strong Positive,BUY,372.22,391.62,0.26,5.21,3.12,4.949118918918918,Tesla (TSLA) Stock Gets Fair Value Bump As Analysts Split On AI And SpaceX 
+2026-10-26,AAPL,General,Neutral,HOLD,347.47,343.65,-0.01,-1.1,-1.1,1.0874797297297298,Apple (AAPL) Stock Falls Amid Market Uptick: What Investors Need to Know - 
+2026-10-26,TSLA,General,Neutral,HOLD,372.22,391.62,-0.01,5.21,3.12,5.22352027027027,Why Tesla (TSLA) stock is trading up today - Yahoo Finance
+2026-10-26,JPM,Order Win / Capex,Neutral,HOLD,331.58,334.04,0.08,0.74,0.73,0.6588333333333334,JPMorgan (JPM) Stock Could Be 33% Undervalued Following JPM Coin Expansion 
+2026-10-27,AMZN,General,Mild Negative,HOLD,249.09,253.1,-0.11,1.61,0.54,1.7154093137254902,Should You Buy Amazon Stock Before Oct. 29? - The Motley Fool
+2026-10-27,TSLA,General,Neutral,HOLD,391.62,407.46,-0.01,4.04,1.57,4.05652027027027,"Tesla Stock Has Room to Run, If History Is Any Indicator - Schaeffer's Inve"
+2026-10-27,TSLA,General,Neutral,HOLD,391.62,407.46,-0.01,4.04,1.57,4.05652027027027,TSLA Stock Rises As Cybercabs Overtake Model Ys In Authorized Texas Robotax
+2026-10-27,META,General,Neutral,HOLD,630.08,619.72,-0.01,-1.65,-0.55,1.6334797297297299,3 Reasons to Buy Meta Platforms Stock Before 2027 - Yahoo Finance
+2026-10-27,JPM,Analyst Rating,Mild Negative,AVOID,334.04,335.79,-0.45,0.52,0.9,0.9745714285714286,"JPMorgan Chase Says That Bitcoin Will Outperform Stocks, Bonds, and Gold Ov"
+2026-10-27,TSLA,General,Neutral,HOLD,391.62,407.46,-0.01,4.04,1.57,4.05652027027027,Why Did Tesla Stock Jump? - Yahoo Finance
+2026-10-28,MSFT,Earnings,Strong Positive,BUY,530.31,529.99,1.78,-0.06,0.09,1.8384461538461538,Microsoft stock jumps 4% as cloud growth drives earnings and revenue beat -
+2026-10-28,MSFT,General,Strong Positive,BUY,530.31,529.99,0.26,-0.06,0.09,0.32288108108108116,Microsoft Stock Climbs 5% as AI Spending Undershoots: Is Wall Street Reward
+2026-10-28,TSLA,General,Neutral,HOLD,407.46,404.22,-0.01,-0.8,0.66,0.7834797297297298,Tesla Stock Rises Again. SpaceX and 1 Other Thing Driving It Higher. - Barr
+2026-10-28,GOOGL,Earnings,Strong Negative,AVOID,320.33,324.64,-2.85,1.34,0.99,4.190090909090909,Alphabet’s stock sinks after shocking investors with top- and bottom-line m
+2026-10-28,LLY,General,Neutral,HOLD,1280.36,1286.74,-0.01,0.5,-1.04,0.5095202702702702,Eli Lilly (LLY) Stock May Be 25% Undervalued Despite Retatrutide Trial News
+2026-10-28,AMZN,Earnings,Mild Positive,HOLD,253.1,254.6,-0.13,0.59,-0.04,0.7252967032967034,Here’s How Much Traders Expect Amazon Stock to Move After Earnings - Invest
+2026-10-28,MSFT,Earnings,Mild Positive,HOLD,530.31,529.99,-0.13,-0.06,0.09,0.0722967032967034,"Microsoft’s stock rises on solid earnings and revenue beat, with Azure grow"
+2026-10-28,LLY,General,Neutral,HOLD,1280.36,1286.74,-0.01,0.5,-1.04,0.5095202702702702,"If Eli Lilly Stock Looks Expensive, You Need To Read This - Yahoo Finance"
+2026-10-28,LLY,Earnings,Neutral,HOLD,1280.36,1286.74,-0.45,0.5,-1.04,0.9466146788990826,Here’s How Much Eli Lilly Stock Is Expected to Move After Earnings - Invest
+2026-10-28,MSFT,Earnings,Strong Positive,BUY,530.31,529.99,1.78,-0.06,0.09,1.8384461538461538,Microsoft Tops Quarterly Estimates As Azure Growth Accelerates - Investor's
+2026-10-29,MSFT,General,Mild Positive,BUY,529.99,529.12,0.4,-0.16,1.73,0.5597429305912596,"Microsoft, IBD Stock Of The Day, Showing Quickening Cloud Growth - Investor"
+2026-10-29,LLY,General,Mild Positive,BUY,1286.74,1372.03,0.4,6.63,3.45,6.23325706940874,"Eli Lilly (LLY) shares skyrocket, what you need to know - Yahoo Finance"
+2026-10-29,TSLA,General,Mild Negative,HOLD,404.22,403.3,-0.11,-0.23,0.35,0.12259068627450982,Should You Buy Tesla Stock Right Now? The Answer Might Surprise You. - The 
+2026-10-29,AVGO,General,Mild Negative,HOLD,351.16,344.36,-0.11,-1.94,-2.79,1.8305906862745098,Prediction: This Will Be Broadcom's Stock Price by the End of 2027 - The Mo
+2026-10-29,LLY,Earnings,Mild Positive,HOLD,1286.74,1372.03,-0.13,6.63,3.45,6.761296703296703,"LLY Stock Jumps as Q3 Earnings Beat Estimates, 2026 Sales View Raised - Yah"
+2026-10-29,TSLA,Earnings,Strong Positive,BUY,404.22,403.3,1.78,-0.23,0.35,2.006446153846154,"After Earnings, We Raise Our Tesla Stock Fair Value Estimate. Are Shares a "
+2026-10-29,LLY,General,Neutral,HOLD,1286.74,1372.03,-0.01,6.63,3.45,6.64052027027027,Eli Lilly stock jumps as drugmaker raises outlook on booming sales of diabe
+2026-10-29,AMZN,Earnings,Strong Negative,AVOID,254.6,243.79,-2.85,-4.25,-3.0,1.3999090909090919,"Despite cloud boom, Amazon’s stock falls on disappointing earnings and reve"
+2026-10-29,GOOGL,Earnings,Strong Negative,AVOID,324.64,283.6,-2.85,-12.64,-11.7,9.79490909090909,"Alphabet stock sinks as search woes cause revenue miss, cash burn worsens -"
+2026-10-29,TSLA,General,Strong Negative,AVOID,404.22,403.3,-1.62,-0.23,0.35,1.393771084337349,Tesla Stock Gets Dragged Down by Alphabet’s Misery - Barron's
+2026-10-29,AAPL,Earnings,Mild Negative,AVOID,343.57,348.65,-2.45,1.48,1.21,3.9304186046511624,Apple's Q4 Earnings Loom: Buy or Sell AAPL Stock Ahead of Results? - Yahoo 
+2026-10-29,GOOGL,General,Mild Positive,BUY,324.64,283.6,0.4,-12.64,-11.7,13.03674293059126,Why Alphabet (GOOGL) shares are sliding today - Yahoo Finance
+2026-10-29,GOOGL,Earnings,Strong Negative,AVOID,324.64,283.6,-2.85,-12.64,-11.7,9.79490909090909,Is Alphabet Stock a Buy After Its Post-Earnings Drop? - The Motley Fool
+2026-10-29,GOOGL,General,Neutral,HOLD,324.64,283.6,-0.01,-12.64,-11.7,12.629479729729729,Here's why Alphabet stock plummeted today - Marketplace.org
+2026-10-29,GOOGL,General,Neutral,HOLD,324.64,283.6,-0.01,-12.64,-11.7,12.629479729729729,SA Asks: Is Alphabet's stock a buy after the sell-off? (Update) (GOOG:NASDA
+2026-10-29,GOOGL,General,Mild Negative,HOLD,324.64,283.6,-0.11,-12.64,-11.7,12.53559068627451,Alphabet Sheds Half a Trillion in Market Value in Stock’s Worst Day Ever - 
+2026-10-29,MSFT,Earnings,Mild Negative,AVOID,529.99,529.12,-2.45,-0.16,1.73,2.2894186046511624,Microsoft (MSFT) Stock Shrugs Off Q1 Earnings As AI Spending Looms - Yahoo 
+2026-10-29,MSFT,Earnings,Neutral,HOLD,529.99,529.12,-0.45,-0.16,1.73,0.28461467889908254,Why Microsoft stock isn't getting crushed like Google stock after its earni
+2026-10-30,GOOGL,General,Strong Negative,AVOID,283.6,279.62,-1.62,-1.4,-0.95,0.21977108433734904,Alphabet stock crash leaves this trading metric at a level not seen in more
+2026-10-30,LLY,General,Mild Positive,BUY,1372.03,1415.82,0.4,3.19,4.01,2.7952570694087404,"LLY, ABBV Stocks Hit All-Time High – Here’s What’s Driving Investor Enthusi"
+2026-10-30,AMZN,Earnings,Mild Negative,AVOID,243.79,240.35,-2.45,-1.41,-4.62,1.0424186046511625,"Amazon Stock Drops on Wall Street Miss, Despite Biggest Cloud Growth in Yea"
+2026-10-30,JPM,General,Neutral,HOLD,343.58,337.04,-0.01,-1.9,0.5,1.8914797297297299,JPMorgan Raises NII Outlook: Is JPM Stock Too Expensive? - Yahoo Finance
+2026-10-30,JPM,General,Neutral,HOLD,343.58,337.04,-0.01,-1.9,0.5,1.8914797297297299,JPMorgan Chase & Co. (JPM) Is a Trending Stock: Facts to Know Before Bettin
+2026-10-30,AMZN,Earnings,Mild Positive,HOLD,243.79,240.35,-0.13,-1.41,-4.62,1.2787032967032967,Tech Stocks Sell Off as Amazon and Intel Earnings Spook Investors - Morning
+2026-10-30,AMZN,Earnings,Mild Positive,HOLD,243.79,240.35,-0.13,-1.41,-4.62,1.2787032967032967,"Amazon (AMZN) Stock After Q3 Earnings: Buy the Dip, Sell, or Hold? - Zacks "
+2026-10-30,META,General,Strong Positive,BUY,624.04,614.52,0.26,-1.53,-1.6,1.7888810810810811,Meta (META) Stock Sees Modest Fair Value Lift As Muse And Financing Drive D
+2026-10-30,GOOGL,Earnings,Neutral,HOLD,283.6,279.62,-0.45,-1.4,-0.95,0.9533853211009173,"GOOGL Drops 13% Post Q3 Earnings: Buy, Sell or Hold the Stock? - Yahoo Fina"
+2026-10-30,AAPL,Earnings,Mild Positive,HOLD,348.65,344.37,-0.13,-1.23,-0.63,1.0947032967032966,Apple Shares Are Up 27% This Year. Is the Stock Still a Buy Ahead of Earnin
+2026-10-30,AVGO,General,Strong Positive,BUY,344.36,325.48,0.26,-5.48,-4.14,5.7468810810810815,History Says Now Is the Perfect Time to Buy Broadcom Stock - Yahoo Finance
+2026-11-02,JPM,General,Strong Positive,BUY,337.04,340.58,0.26,1.05,1.16,0.7871189189189189,JPMorgan Chase & Co. stock outperforms market on strong trading day - Marke
+2026-11-02,LLY,General,Strong Positive,BUY,1415.82,1409.28,0.26,-0.46,-1.72,0.7248810810810812,Eli Lilly (LLY) Stock Sees Modest Fair Value Lift As Analysts Rework GLP 1 
+2026-11-02,LLY,General,Mild Negative,HOLD,1415.82,1409.28,-0.11,-0.46,-1.72,0.35659068627450985,"Eli Lilly Stock: Is It Still a Buy at $1,400? - The Motley Fool"
+2026-11-02,JPM,Earnings,Mild Negative,AVOID,337.04,340.58,-2.45,1.05,1.16,3.503418604651163,Learn Why The Bull Case For JPMorgan Chase Stock Could Change Following Ear
+2026-11-02,AAPL,Earnings,Strong Positive,BUY,344.37,338.06,1.78,-1.83,-0.57,3.6094461538461537,AAPL Stock Ekes Out Minor Gains After-Hours After Tapering Q4 China Sales G
+2026-11-02,AMZN,General,Mild Negative,HOLD,240.35,245.63,-0.11,2.2,1.11,2.3024093137254904,Why Amazon Stock Rallied Monday Morning - The Motley Fool
+2026-11-02,META,General,Mild Negative,HOLD,614.52,606.27,-0.11,-1.34,-0.09,1.2375906862745099,Here's Where I Think Meta Stock Will Be in 2030 - The Motley Fool
+2026-11-02,AMZN,General,Strong Negative,AVOID,240.35,245.63,-1.62,2.2,1.11,3.818771084337349,"Amazon (AMZN) Stock for the Next 10 Years: Buy, Hold, or Avoid? - The Motle"
+2026-11-02,AMZN,Earnings,Neutral,HOLD,240.35,245.63,-0.45,2.2,1.11,2.6456146788990824,Is Amazon Stock a Buy as Cloud Revenue Continues to Surge? - The Motley Foo
+2026-11-02,META,Earnings,Mild Positive,HOLD,614.52,606.27,-0.13,-1.34,-0.09,1.2107032967032967,Meta Shares Are Down Since Earnings. Is the Stock a Buy? - Morningstar
+2026-11-02,AMZN,Earnings,Mild Positive,HOLD,240.35,245.63,-0.13,2.2,1.11,2.3292967032967034,Amazon Stock Fell After Earnings. Jim Cramer Says Buy Right Here - Yahoo Fi
+2026-11-02,AMZN,Earnings,Strong Positive,BUY,240.35,245.63,1.78,2.2,1.11,0.4185538461538463,Amazon (AMZN) Stock Slips As Q3 Earnings Reflect Profit Reset - Yahoo Finan
+2026-11-02,MSFT,General,Mild Negative,HOLD,520.9,506.14,-0.11,-2.83,0.4,2.7285906862745097,1 Reason to Buy Microsoft Stock for 10 Years - The Motley Fool
+2026-11-02,AAPL,Earnings,Neutral,HOLD,344.37,338.06,-0.45,-1.83,-0.57,1.3823853211009174,Here’s How Much Traders Expect Apple Stock to Move After Earnings - Investo
+2026-11-02,GOOGL,General,Mild Negative,HOLD,279.62,278.77,-0.11,-0.3,0.94,0.19859068627450982,1 Reason Alphabet Stock Is Worth Buying on This Pullback - The Motley Fool
+2026-11-02,GOOGL,General,Mild Positive,BUY,279.62,278.77,0.4,-0.3,0.94,0.6997429305912596,Why Did Alphabet (GOOGL) Shares Fall After Its $500 Billion Value Wipeout? 
+2026-11-02,AAPL,General,Mild Negative,HOLD,344.37,338.06,-0.11,-1.83,-0.57,1.7255906862745098,Should Apple (AAPL) Stock Worry About Ternus’ First Call And Rising Chip Co
+2026-11-02,GOOGL,General,Strong Negative,AVOID,279.62,278.77,-1.62,-0.3,0.94,1.317771084337349,"Markets Brief: Alphabet Stock’s Worst Day in History, Signs of Strain Acros"
+2026-11-02,TSLA,General,Strong Positive,BUY,399.81,403.82,0.26,1.0,1.21,0.7401189189189188,We Raised Our Fair Value Estimates for Tesla and SpaceX. Are They Buys? - M
+2026-11-03,AVGO,General,Strong Positive,BUY,321.64,331.52,0.26,3.07,2.09,2.809118918918919,Why Broadcom (AVGO) Anchors Our 10 Best Tech Stocks for the Next 5 Years - 
+2026-11-03,GOOGL,General,Strong Negative,AVOID,278.77,279.81,-1.62,0.37,0.44,1.994771084337349,Alphabet's Free Cash Flow Just Turned Negative. Should Investors Sell the S
+2026-11-03,META,General,Strong Negative,AVOID,606.27,620.56,-1.62,2.36,0.66,3.978771084337349,"As Meta Stock Suffers Its Worst Month in Years, S&P Delivers a Brutal $39 B"
+2026-11-03,AVGO,General,Mild Positive,BUY,321.64,331.52,0.4,3.07,2.09,2.6762570694087406,"Broadcom: Great Company, Not A Great Price - Seeking Alpha"
+2026-11-03,JPM,General,Neutral,HOLD,340.58,337.98,-0.01,-0.76,-0.17,0.7514797297297298,Is Wall Street Bullish or Bearish on JPMorgan Chase Stock? - Yahoo Finance
+2026-11-03,AMZN,General,Mild Negative,HOLD,245.63,250.69,-0.11,2.06,1.21,2.1654093137254904,Why Amazon Stock Can Keep Rising Through 2035 - The Motley Fool
+2026-11-03,AAPL,Earnings,Neutral,HOLD,338.06,331.65,-0.45,-1.9,-3.77,1.4493853211009173,Apple (AAPL) Stock Faces Q4 Earnings Margin Squeeze - Yahoo Finance
+2026-11-03,AAPL,General,Mild Positive,BUY,338.06,331.65,0.4,-1.9,-3.77,2.2937429305912596,Apple Stock Undercuts Key Support Level After Mixed Report - Investor's Bus
+2026-11-03,AAPL,General,Mild Positive,BUY,338.06,331.65,0.4,-1.9,-3.77,2.2937429305912596,Apple just had its best year ever. So why is its stock falling? - Fast Comp
+2026-11-03,LLY,Earnings,Mild Positive,HOLD,1409.28,1407.67,-0.13,-0.11,-0.81,0.018296703296703395,"LLY Stock Up Almost 10% After a Robust Q3: Time to Buy, Sell or Hold? - Yah"
+2026-11-03,AAPL,Earnings,Mild Positive,HOLD,338.06,331.65,-0.13,-1.9,-3.77,1.7657032967032964,Apple Stock Slides After CEO John Ternus Issues Stark Holiday Quarter Outlo
+2026-11-03,LLY,General,Neutral,HOLD,1409.28,1407.67,-0.01,-0.11,-0.81,0.10247972972972975,Eli Lilly and Company (LLY) Is a Trending Stock: Facts to Know Before Betti
+2026-11-03,LLY,Earnings,Neutral,HOLD,1409.28,1407.67,-0.45,-0.11,-0.81,0.33461467889908253,Raised Guidance Altering The Investment Case For Eli Lilly Stock? - Yahoo F
+2026-11-03,AAPL,Earnings,Strong Negative,AVOID,338.06,331.65,-2.85,-1.9,-3.77,0.9480909090909087,Apple Stock Fell After a Record iPhone Quarter. Here’s the Margin Problem I
+2026-11-04,AMZN,General,Strong Positive,BUY,250.69,266.03,0.26,6.12,5.64,5.856118918918918,"AWS Is on Fire, But Here’s Why Amazon Stock Isn’t Ready to Fly - Yahoo Fina"
+2026-11-04,GOOGL,General,Mild Negative,HOLD,279.81,288.71,-0.11,3.18,1.24,3.2834093137254903,Why Alphabet Stock Popped on Wednesday - The Motley Fool
+2026-11-04,AMZN,General,Mild Positive,BUY,250.69,266.03,0.4,6.12,5.64,5.72325706940874,Amazon Leads Cloud Hyperscaler Stocks Higher. What 'Blue Tsunami' Means For
+2026-11-04,MSFT,Earnings,Mild Positive,HOLD,519.99,554.73,-0.13,6.68,4.36,6.814296703296704,Microsoft Shares Are Down 2% Since Earnings. Is the Stock a Buy? - Mornings
+2026-11-04,MSFT,General,Neutral,HOLD,519.99,554.73,-0.01,6.68,4.36,6.6935202702702705,Microsoft (MSFT) Stock Could Be Undervalued After Its 74% Five Year Run - Y
+2026-11-04,AAPL,General,Mild Negative,HOLD,331.65,349.24,-0.11,5.31,2.91,5.41140931372549,Is Apple Stock a Buy Right Now? - The Motley Fool
+2026-11-04,AVGO,General,Neutral,HOLD,331.52,324.88,-0.01,-2.0,-1.59,1.9904797297297296,Is Broadcom Stock a Buy Now? - Yahoo Finance
+2026-11-04,JPM,General,Mild Positive,BUY,337.98,352.11,0.4,4.18,2.37,3.7852570694087406,"JPMorgan Chase & Co. stock rises Wednesday, outperforms market - MarketWatc"
+2026-11-05,AVGO,General,Mild Negative,HOLD,324.88,290.99,-0.11,-10.43,-4.17,10.32559068627451,Broadcom (AVGO) Stock Could Be 37% Undervalued Despite Fresh AI Demand News
+2026-11-05,AAPL,General,Strong Negative,AVOID,349.24,343.91,-1.62,-1.53,1.25,0.09377108433734893,"Apple Stock Is Up 22%, but 1 Slowing Business Could Test That Valuation - T"
+2026-11-05,JPM,General,Neutral,HOLD,352.11,337.34,-0.01,-4.2,1.85,4.18347972972973,JPMorgan Stock Loses Over 100% of Its Post-Election Rally. But Why? - Yahoo
+2026-11-05,AMZN,Earnings,Strong Positive,BUY,266.03,260.21,1.78,-2.19,2.03,3.966446153846154,Amazon Earnings Review: Capex Poised to Rise as Cloud Growth Accelerates - 
+2026-11-05,MSFT,General,Mild Negative,HOLD,554.73,534.9,-0.11,-3.58,-0.15,3.46959068627451,Why Is Everyone Talking About Microsoft Stock Stock? - The Motley Fool
+2026-11-05,JPM,General,Neutral,HOLD,352.11,337.34,-0.01,-4.2,1.85,4.18347972972973,JPMorgan Chase: Buy Despite Expensive Valuation - Seeking Alpha
+2026-11-05,AAPL,General,Neutral,HOLD,349.24,343.91,-0.01,-1.53,1.25,1.5164797297297299,Apple (AAPL) Stock Could Be 30% Overvalued Despite Record iPhone Sales - Ya
+2026-11-05,MSFT,General,Neutral,HOLD,554.73,534.9,-0.01,-3.58,-0.15,3.56347972972973,Microsoft Stock Has Gained More Than 50% in About 4 Months. Here's What It 
+2026-11-05,TSLA,General,Neutral,HOLD,385.19,343.69,-0.01,-10.77,-2.87,10.762479729729728,Why Tesla stock fell as the S&P 500 climbed after the US midterms - Yahoo F
+2026-11-06,META,General,Mild Positive,BUY,604.62,609.68,0.4,0.84,0.37,0.4422570694087404,Meta (META) Stock May Be A Bargain After Huge AI Fundraising - Yahoo Financ
+2026-11-06,AMZN,General,Mild Negative,HOLD,260.21,259.3,-0.11,-0.35,-0.15,0.2445906862745098,What's Going on With Amazon Stock? - The Motley Fool
+2026-11-06,MSFT,General,Neutral,HOLD,534.9,529.59,-0.01,-0.99,-1.91,0.9814797297297297,Microsoft: The Selloff Proved Why It's Different - Seeking Alpha
+2026-11-06,AVGO,General,Strong Negative,AVOID,290.99,293.15,-1.62,0.74,6.72,2.362771084337349,Broadcom Stock Has Had Only 2 Losing Years Since 2009. 2026 Is on Pace to B
+2026-11-06,TSLA,General,Strong Negative,AVOID,343.69,358.22,-1.62,4.23,1.52,5.849771084337348,Tesla Stock Has Fallen 29% From Its Record. I Think the Stock Is Overvalued
+2026-11-06,TSLA,General,Neutral,HOLD,343.69,358.22,-0.01,4.23,1.52,4.23952027027027,Tesla (TSLA) Stock Trades At An Expensive Price For Sales - Yahoo Finance
+2026-11-09,TSLA,General,Neutral,HOLD,358.22,378.05,-0.01,5.54,0.57,5.54752027027027,Why is Tesla stock surging today - Yahoo Finance
+2026-11-09,JPM,General,Mild Negative,HOLD,334.49,342.08,-0.11,2.27,1.35,2.3744093137254905,JPMorgan (JPM) Stock May Be 31% Undervalued On Senate Probe News - Yahoo Fi
+2026-11-09,GOOGL,General,Mild Negative,HOLD,284.56,287.93,-0.11,1.18,2.55,1.2884093137254902,Why Alphabet Stock Was Moving Higher Today - The Motley Fool
+2026-11-09,META,Order Win / Capex,Mild Negative,HOLD,609.68,640.88,-0.13,5.12,3.42,5.243375,Meta Platforms Stock: Is it a Steal of a Deal at $650? - Yahoo Finance
+2026-11-09,JPM,General,Neutral,HOLD,334.49,342.08,-0.01,2.27,1.35,2.2805202702702703,"JPMorgan Chase & Co. stock rises Monday, still underperforms market - Marke"
+2026-11-09,AAPL,General,Neutral,HOLD,342.11,350.42,-0.01,2.43,0.77,2.4415202702702703,Nvidia Lost Its Top Spot to Apple. What Does History Tell Us About No. 1 St
+2026-11-09,AAPL,General,Neutral,HOLD,342.11,350.42,-0.01,2.43,0.77,2.4415202702702703,Where Will Apple Stock Be in 5 Years? - Yahoo Finance
+2026-11-09,TSLA,General,Mild Negative,HOLD,358.22,378.05,-0.11,5.54,0.57,5.6414093137254895,"Here's What a $1,000 Investment in Tesla Stock Could Be Worth in 5 Years - "
+2026-11-09,META,Dividend / Buyback,Neutral,HOLD,609.68,640.88,-0.19,5.12,3.42,5.309375,Should You Buy Meta Platforms Before Its Stock Split? - Yahoo Finance
+2026-11-09,META,General,Neutral,HOLD,609.68,640.88,-0.01,5.12,3.42,5.12852027027027,Why Meta Platforms Stock Rallied on Monday - Yahoo Finance
+2026-11-09,AMZN,General,Mild Positive,BUY,259.3,266.93,0.4,2.94,3.86,2.5472570694087406,Andy Jassy Just Announced Fantastic News for Amazon Stock Investors - The M
+2026-11-10,AMZN,General,Mild Positive,BUY,266.93,270.87,0.4,1.48,-0.27,1.0802570694087403,Andy Jassy Just Delivered Great News for Amazon Stock Investors - The Motle
+2026-11-10,NVDA,General,Neutral,HOLD,178.38,168.62,-0.01,-5.47,-2.63,5.46247972972973,Nvidia sells off for second day in fallout from Jensen Huang’s affair with 
+2026-11-10,MSFT,General,Neutral,HOLD,544.13,532.13,-0.01,-2.21,-0.4,2.19347972972973,Microsoft Stock Falls On Anthropic’s Challenge To Office Software - Investo
+2026-11-10,LLY,General,Neutral,HOLD,1410.24,1430.55,-0.01,1.44,-0.24,1.4525202702702702,Eli Lilly vs Novo Nordisk: What's the Better GLP-1 Stock to Buy? - The Motl
+2026-11-10,GOOGL,General,Neutral,HOLD,287.93,287.16,-0.01,-0.27,0.29,0.25547972972972977,Can Alphabet Stock Rise 30% From Here? - Yahoo Finance
+2026-11-10,NVDA,General,Neutral,HOLD,178.38,168.62,-0.01,-5.47,-2.63,5.46247972972973,Nvidia’s Sell-Off Is Accelerating. What’s Next for the Stock? - Investopedi
+2026-11-11,AAPL,Earnings,Mild Negative,AVOID,348.25,355.36,-2.45,2.04,0.3,4.496418604651163,Why Apple Stock Fell Despite a Record Quarter - The Motley Fool
+2026-11-11,NVDA,General,Mild Positive,BUY,168.62,173.45,0.4,2.87,2.31,2.4702570694087407,Prediction: Nvidia Stock Will Be Worth This Much by Year-End 2027 - Yahoo F
+2026-11-11,LLY,General,Neutral,HOLD,1430.55,1435.55,-0.01,0.35,-0.99,0.3605202702702702,Johnson & Johnson vs. Eli Lilly: Which Healthcare Giant's Stock Is a Better
+2026-11-11,NVDA,General,Neutral,HOLD,168.62,173.45,-0.01,2.87,2.31,2.8775202702702702,Prediction: This Will Be Nvidia’s Stock Price By the End of 2027 - Yahoo Fi
+2026-11-11,AVGO,General,Mild Negative,HOLD,331.37,344.58,-0.11,3.99,5.43,4.09340931372549,Am I Buying the Dip in Broadcom Stock? - The Motley Fool
+2026-11-11,AVGO,M&A / Partnership,Neutral,HOLD,331.37,344.58,0.61,3.99,5.43,3.3758333333333335,Broadcom Stocks Climb 5.18% as Goldman Calls Chips Oversold and Anthropic S
+2026-11-11,AMZN,General,Mild Positive,BUY,270.87,266.17,0.4,-1.74,0.98,2.1307429305912597,A Major Catalyst Could Send Amazon Stock to New Highs - Yahoo Finance
+2026-11-11,MSFT,General,Neutral,HOLD,532.13,520.13,-0.01,-2.26,0.2,2.2444797297297296,Microsoft Stock Falls as Anthropic Takes Aim at Office Work With New Claude
+2026-11-11,MSFT,General,Neutral,HOLD,532.13,520.13,-0.01,-2.26,0.2,2.2444797297297296,Microsoft stock sinks as new AI rival targets $27 billion business - Yahoo 
+2026-11-12,NVDA,Management Change,Mild Negative,HOLD,173.45,165.92,0.67,-4.34,-13.08,5.013999999999999,Nvidia stock falls following CEO resignation - KCRA
+2026-11-12,GOOGL,General,Mild Negative,HOLD,293.22,298.47,-0.11,1.79,0.11,1.89440931372549,Why Alphabet Stock Was Moving Higher Today - The Motley Fool
+2026-11-12,AVGO,Management Change,Mild Positive,HOLD,344.58,363.69,-1.05,5.54,3.35,6.592499999999999,Broadcom (AVGO) Stock Gets A Fresh AI Opening After Rival CEO Exit - Yahoo 
+2026-11-12,AAPL,General,Neutral,HOLD,355.36,354.88,-0.01,-0.14,0.69,0.12347972972972976,"Apple Stock Called ‘Safe Haven,’ Hits Record High - Investor's Business Dai"
+2026-11-12,JPM,Earnings,Neutral,HOLD,343.39,342.82,-0.45,-0.17,0.77,0.28261467889908254,JPMorgan Chase & Co. (JPM) Up 2.4% Since Last Earnings Report: Can It Conti
+2026-11-12,MSFT,General,Neutral,HOLD,520.13,521.99,-0.01,0.36,-0.01,0.37052027027027024,Microsoft Is Off Its Record High. Next Week Could See the Stock Reignited. 
+2026-11-12,NVDA,Management Change,Mild Negative,HOLD,173.45,165.92,0.67,-4.34,-13.08,5.013999999999999,Nvidia stock closes down over 4% after CEO Jensen Huang announces resignati
+2026-11-12,AMZN,Earnings,Strong Positive,BUY,266.17,267.44,1.78,0.48,0.66,1.301446153846154,Amazon Stock At $266: How Much Of Its Profit Is Anthropic? - Yahoo Finance
+2026-11-12,NVDA,Earnings,Neutral,HOLD,173.45,165.92,-0.45,-4.34,-13.08,3.8913853211009175,"What to Watch in Nvidia Earnings: Leadership, China, Data Center Concerns T"
+2026-11-12,LLY,General,Neutral,HOLD,1435.55,1425.55,-0.01,-0.7,0.64,0.6844797297297297,More Good News for Eli Lilly Sends the Stock Even Higher - The Motley Fool
+2026-11-12,NVDA,Order Win / Capex,Mild Negative,HOLD,173.45,165.92,-0.13,-4.34,-13.08,4.2136249999999995,"Why Nvidia stock drop isn't a big deal for many ETF, mutual fund investors "
+2026-11-12,AVGO,General,Mild Negative,HOLD,344.58,363.69,-0.11,5.54,3.35,5.6494093137254895,Why Broadcom Stock Rallied Thursday Morning - The Motley Fool
+2026-11-12,GOOGL,General,Strong Negative,AVOID,293.22,298.47,-1.62,1.79,0.11,3.410771084337349,"Alphabet's Cloud Business Doubled, but the Stock Plunged. Here's What a $5,"
+2026-11-13,AVGO,General,Mild Negative,HOLD,363.69,346.37,-0.11,-4.76,-2.15,4.65659068627451,Broadcom Stock Just Jumped More Than 20% in 4 Days. It Has Done That Only 6
+2026-11-13,NVDA,General,Mild Negative,HOLD,165.92,162.59,-0.11,-2.01,2.24,1.9045906862745097,What Nvidia’s stock drop could mean for your 401(k) - KCRA
+2026-11-13,AAPL,General,Neutral,HOLD,354.88,356.27,-0.01,0.39,0.87,0.40352027027027026,Is Apple Stock a Buy Right Now? - Yahoo Finance
+2026-11-13,AVGO,General,Neutral,HOLD,363.69,346.37,-0.01,-4.76,-2.15,4.750479729729729,Why Broadcom Stock Dove Today - Yahoo Finance
+2026-11-13,MSFT,General,Neutral,HOLD,521.99,522.87,-0.01,0.17,-0.62,0.17952027027027026,"Microsoft Stock Drops as Global Outage Cripples Outlook, Teams and Copilot "
+2026-11-13,AVGO,Analyst Rating,Mild Negative,AVOID,363.69,346.37,-0.45,-4.76,-2.15,4.311428571428571,This Analyst Just Downgraded Broadcom Stock. Here's Why. - Yahoo Finance
+2026-11-13,NVDA,Earnings,Neutral,HOLD,165.92,162.59,-0.45,-2.01,2.24,1.5613853211009172,Here’s How Much Traders Expect Nvidia Stock to Move After Earnings Today - 
+2026-11-13,NVDA,General,Mild Negative,HOLD,165.92,162.59,-0.11,-2.01,2.24,1.9045906862745097,A trading strategy to ride out the Nvidia uncertainty and generate income i
+2026-11-13,META,General,Neutral,HOLD,623.13,641.2,-0.01,2.9,0.58,2.91052027027027,Will ETF Buying Change Meta Stock Narrative - Yahoo Finance
+2026-11-13,AMZN,General,Mild Negative,HOLD,267.44,266.66,-0.11,-0.29,0.79,0.1865906862745098,"What's Wrong With Amazon.com (AMZN) Stock, and Is It a Buy in November? - Y"
+2026-11-13,LLY,General,Strong Positive,BUY,1425.55,1443.5,0.26,1.26,0.31,0.9961189189189188,Mapping the Market: Eli Lilly shares ready to rally again - Reuters
+2026-11-13,NVDA,General,Neutral,HOLD,165.92,162.59,-0.01,-2.01,2.24,1.9984797297297296,Nvidia closes below $4T market cap for first time since July 2025 in Huang 
+2026-11-13,LLY,General,Neutral,HOLD,1425.55,1443.5,-0.01,1.26,0.31,1.27052027027027,Eli Lilly Breaks Ground on $3.5 billion Pennsylvania Manufacturing Site - P
+2026-11-13,AVGO,General,Mild Negative,HOLD,363.69,346.37,-0.11,-4.76,-2.15,4.65659068627451,Is Broadcom Stock a Buy After Its $43 Billion Anthropic Backstop? - The Mot
+2026-11-13,NVDA,General,Strong Negative,AVOID,165.92,162.59,-1.62,-2.01,2.24,0.38822891566265083,Nvidia stock suffers longest weekly losing streak since 2012 as market valu
+2026-11-13,JPM,General,Neutral,HOLD,342.82,346.19,-0.01,0.98,1.05,0.9945202702702702,JPMorganChase Declares Preferred Stock Dividends - Yahoo Finance
+2026-11-13,JPM,General,Neutral,HOLD,342.82,346.19,-0.01,0.98,1.05,0.9945202702702702,Why JPMorgan Chase (JPM) Is Back In The Spotlight - Yahoo Finance
+2026-11-13,MSFT,General,Neutral,HOLD,521.99,522.87,-0.01,0.17,-0.62,0.17952027027027026,Microsoft Service Outage Gives Software Giant Black Eye - Investor's Busine
+2026-11-13,MSFT,General,Mild Positive,BUY,521.99,522.87,0.4,0.17,-0.62,0.22774293059125958,"Microsoft vs. Salesforce: One Software Stock Remains a Top Pick, the Other "
+2026-11-16,JPM,General,Neutral,HOLD,346.19,338.21,-0.01,-2.31,-0.18,2.29347972972973,JPMorgan Chase says temporary software bug is affecting consumer banking - 
+2026-11-16,NVDA,Earnings,Strong Negative,AVOID,162.59,155.89,-2.85,-4.12,-2.35,1.2739090909090915,"Investor Focus: Nvidia CEO Crisis, Anthropic IPO Valuation, and Undervalued"
+2026-11-16,META,General,Neutral,HOLD,641.2,625.93,-0.01,-2.38,-0.26,2.3694797297297296,Is Meta Stock Still a Buy After Borrowing About $25 Billion This Month? - Y
+2026-11-16,AVGO,General,Mild Negative,HOLD,346.37,332.79,-0.11,-3.92,-4.18,3.81659068627451,Why Broadcom Stock Got Mashed on Monday - The Motley Fool
+2026-11-16,NVDA,Management Change,Mild Negative,HOLD,162.59,155.89,0.67,-4.12,-2.35,4.7940000000000005,Nvidia stock falls as investors price in fallout from Jensen Huang's resign
+2026-11-16,JPM,General,Neutral,HOLD,346.19,338.21,-0.01,-2.31,-0.18,2.29347972972973,AI Infrastructure Demand Might Change The Case For Investing In JPMorgan Ch
+2026-11-16,NVDA,General,Neutral,HOLD,162.59,155.89,-0.01,-4.12,-2.35,4.10847972972973,Should you buy Nvidia stock right now? - Yahoo Finance
+2026-11-16,LLY,General,Neutral,HOLD,1443.5,1431.67,-0.01,-0.82,0.71,0.8084797297297297,Eli Lilly Stock: What Its 23% Weight-Loss Combo and 27% Dropout Rate Mean -
+2026-11-16,TSLA,General,Mild Positive,BUY,390.22,379.74,0.4,-2.69,-0.82,3.0817429305912594,3 lessons Tesla can teach investors looking for the next massive growth sto
+2026-11-16,AAPL,General,Strong Positive,BUY,356.27,352.78,0.26,-0.98,0.24,1.242881081081081,AAPL Stock Posted Best Week In 4 Months Amid Nvidia Disruption: Apple Repor
+2026-11-16,GOOGL,General,Mild Negative,HOLD,295.54,283.5,-0.11,-4.07,-0.66,3.9685906862745095,Is Alphabet Stock Cheap Right Now? - The Motley Fool
+2026-11-16,NVDA,Earnings,Mild Negative,AVOID,162.59,155.89,-2.45,-4.12,-2.35,1.6665813953488375,Prediction: Nvidia Stock Will Beat the Market Over the Next 10 Years - The 
+2026-11-17,AVGO,General,Neutral,HOLD,332.79,340.97,-0.01,2.46,0.66,2.47152027027027,Prediction: This Will Be Broadcom’s Stock Price by the End of 2028 - Yahoo 
+2026-11-17,GOOGL,General,Neutral,HOLD,283.5,279.98,-0.01,-1.24,-0.11,1.22947972972973,Is Alphabet Stock a Buy After the Dip? - Yahoo Finance
+2026-11-17,MSFT,General,Mild Negative,HOLD,516.99,505.26,-0.11,-2.27,-0.66,2.1625906862745095,Microsoft Stock Hits Seven-Week Low: Is a Bigger Drop Coming? - Yahoo Finan
+2026-11-17,LLY,Earnings,Strong Positive,BUY,1431.67,1415.55,1.78,-1.13,-1.09,2.9044461538461537,Positive Trial Results Could Be A Big Moment For Eli Lilly Stock - Yahoo Fi
+2026-11-17,NVDA,General,Mild Negative,HOLD,155.89,155.21,-0.11,-0.44,0.49,0.3305906862745098,Where Will Nvidia Stock Be in 3 Years? - The Motley Fool
+2026-11-17,NVDA,General,Neutral,HOLD,155.89,155.21,-0.01,-0.44,0.49,0.42447972972972975,"Nvidia stock valuation looks 'draconian,' even without Jensen Huang: Analys"
+2026-11-17,JPM,General,Neutral,HOLD,338.21,329.96,-0.01,-2.44,-1.37,2.42747972972973,Bank of America vs. JPMorgan Chase: Which Financial Stock Is a Better Buy f
+2026-11-17,JPM,General,Neutral,HOLD,338.21,329.96,-0.01,-2.44,-1.37,2.42747972972973,JPMorgan Stock Slides: What's Going On? - Benzinga
+2026-11-18,JPM,General,Mild Positive,BUY,329.96,324.11,0.4,-1.77,-0.74,2.1687429305912596,JPMorgan Chase & Co. (JPM) Sees a More Significant Dip Than Broader Market:
+2026-11-18,GOOGL,General,Mild Negative,HOLD,279.98,282.22,-0.11,0.8,0.91,0.9044093137254903,Alphabet Stock Is Falling. Here’s Why Investors Should Be Buying the Dip. -
+2026-11-18,GOOGL,General,Neutral,HOLD,279.98,282.22,-0.01,0.8,0.91,0.8105202702702703,Why Isn’t Alphabet Stock Taking Off After Reporting Record Cloud Growth? - 
+2026-11-18,MSFT,Earnings,Strong Positive,BUY,505.26,507.31,1.78,0.41,-0.15,1.3734461538461538,Microsoft Stock (MSFT) Forecast – Mizuho Stays Bullish on Strong Revenue Gr
+2026-11-18,GOOGL,General,Neutral,HOLD,279.98,282.22,-0.01,0.8,0.91,0.8105202702702703,Is Alphabet Stock a Buy Right Now? - Yahoo Finance
+2026-11-18,MSFT,General,Mild Negative,HOLD,505.26,507.31,-0.11,0.41,-0.15,0.5104093137254903,Microsoft Stock Loses Key Level Amid Global Outage; Is Microsoft A Buy Now?
+2026-11-18,JPM,Earnings,Neutral,HOLD,329.96,324.11,-0.45,-1.77,-0.74,1.3243853211009173,JPMorgan Chase Earned a Profit in Both 2008 and 2009. History Says That's t
+2026-11-19,NVDA,General,Strong Negative,AVOID,150.72,145.75,-1.62,-3.3,1.3,1.677228915662651,NVDA Stock Down 40% From October Peak Amid China Spying Crisis: California 
+2026-11-19,AVGO,General,Mild Negative,HOLD,353.4,346.01,-0.11,-2.09,2.51,1.9845906862745097,Why Broadcom Stock Took a Wild Ride on Thursday - The Motley Fool
+2026-11-19,META,General,Neutral,HOLD,615.91,595.76,-0.01,-3.27,1.34,3.2594797297297298,Meta Stock Down 21%: Too Much AI Spending? - Yahoo Finance
+2026-11-19,MSFT,General,Neutral,HOLD,507.31,498.3,-0.01,-1.78,2.4,1.7644797297297299,Microsoft (MSFT) Stock May Look Reasonable As AI Commitments Draw Scrutiny 
+2026-11-19,AMZN,General,Strong Positive,BUY,267.74,257.37,0.26,-3.87,1.8,4.135881081081082,Amazon (AMZN) Stock Trades Below Fair Value As Its 82% Run Continues - Yaho
+2026-11-19,JPM,General,Neutral,HOLD,324.11,320.22,-0.01,-1.2,0.7,1.1884797297297298,JPMorgan Chase & Co. stock - MarketWatch
+2026-11-19,AVGO,General,Neutral,HOLD,353.4,346.01,-0.01,-2.09,2.51,2.0784797297297297,Is Broadcom (AVGO) Stock Stretched Or Still Reasonable On Cash Flow? - Yaho
+2026-11-19,AAPL,General,Mild Positive,BUY,352.45,349.21,0.4,-0.92,0.13,1.3147429305912597,Apple (AAPL) Stock Could Be 33% Overvalued On Fresh Service Outage Concerns
+2026-11-20,META,General,Neutral,HOLD,595.76,560.41,-0.01,-5.93,-2.06,5.92247972972973,Meta (META) Stock Looks Discounted As Its 76% Five Year Run Cools - Yahoo F
+2026-11-20,LLY,General,Neutral,HOLD,1351.12,1347.11,-0.01,-0.3,0.83,0.28547972972972974,Eli Lilly (LLY) After ObesityWeek Is The Stock Still Undervalued - Yahoo Fi
+2026-11-20,AMZN,General,Mild Negative,HOLD,257.37,246.82,-0.11,-4.1,-1.51,3.99359068627451,Amazon's re:Invent Conference Starts Nov. 30. Here's What the Stock Did in 
+2026-11-20,MSFT,General,Mild Negative,HOLD,498.3,484.52,-0.11,-2.77,-0.92,2.65959068627451,What Could Stall Microsoft Stock's Run? - Yahoo Finance
+2026-11-20,NVDA,General,Strong Negative,AVOID,145.75,125.33,-1.62,-14.01,-1.69,12.387228915662652,"Nvidia stock plunges 14%, wraps up longest weekly losing streak since 2008 "
+2026-11-20,JPM,General,Neutral,HOLD,320.22,310.53,-0.01,-3.03,-0.1,3.0144797297297297,JPMorgan Chase & Co. stock - MarketWatch
+2026-11-23,AVGO,General,Mild Negative,HOLD,303.85,312.97,-0.11,3.0,5.4,3.1084093137254905,Broadcom Stock Is 27% Below Its June Record. Here's Where I Think It Will B
+2026-11-23,TSLA,General,Mild Negative,HOLD,345.82,385.46,-0.11,11.46,8.36,11.568409313725489,Why Tesla Stock Stepped on the Gas Today - The Motley Fool
+2026-11-23,AMZN,General,Mild Positive,BUY,246.82,255.39,0.4,3.47,5.45,3.0762570694087406,"Jeff Bezos donated $198.9 million in Amazon stock in two days, including sh"
+2026-11-23,META,General,Neutral,HOLD,560.41,597.14,-0.01,6.55,5.51,6.56552027027027,Alphabet vs. Meta Platforms: Which Media Stock Is a Better Buy for 2027? - 
+2026-11-23,AVGO,General,Mild Negative,HOLD,303.85,312.97,-0.11,3.0,5.4,3.1084093137254905,"Here's What a $1,000 Investment in Broadcom Stock Could Be Worth By 2035 - "
+2026-11-23,TSLA,General,Mild Positive,BUY,345.82,385.46,0.4,11.46,8.36,11.06725706940874,Tesla (TSLA) Stock Looks Richly Priced After Its 47% Three Year Run - Yahoo
+2026-11-23,NVDA,Earnings,Mild Negative,AVOID,125.33,164.79,-2.45,31.48,33.07,33.936418604651166,Prediction: This Will Be Nvidia’s Stock Price in 2027 After Its Phenomenal 
+2026-11-23,GOOGL,General,Neutral,HOLD,265.09,281.88,-0.01,6.34,7.16,6.34752027027027,Prediction: Here’s Where Alphabet Stock Will Be in 5 Years - Yahoo Finance
+2026-11-23,MSFT,General,Mild Positive,BUY,484.52,492.5,0.4,1.65,4.45,1.2512570694087404,Microsoft Stock Gave Back 8% Within 2 Weeks of Its Record. Here's How Past 
+2026-11-23,GOOGL,General,Neutral,HOLD,265.09,281.88,-0.01,6.34,7.16,6.34752027027027,Alphabet vs. Meta Platforms: Which Media Stock Is a Better Buy for 2027? - 
+2026-11-23,NVDA,General,Mild Positive,BUY,125.33,164.79,0.4,31.48,33.07,31.08725706940874,Nvidia surge: What investors should do with the stock and the AI trade now 
+2026-11-23,LLY,General,Neutral,HOLD,1347.11,1364.6,-0.01,1.3,-0.15,1.3095202702702702,Eli Lilly's Next Big Growth Opportunity Could Be Hiding in Plain Sight - Th
+2026-11-23,NVDA,General,Mild Positive,BUY,125.33,164.79,0.4,31.48,33.07,31.08725706940874,Where Will Nvidia Stock Be in 20 Years? The Answer Might Surprise You. - Ya
+2026-11-23,GOOGL,General,Strong Negative,AVOID,265.09,281.88,-1.62,6.34,7.16,7.957771084337349,Alphabet Stock Just Hit a 1-Year Low. Why Is Google's Parent Borrowing So M
+2026-11-23,AAPL,General,Mild Negative,HOLD,342.56,349.08,-0.11,1.9,1.55,2.0084093137254904,Apple Is Now 25% of Berkshire Hathaway's Stock Portfolio. Here's What Holdi
+2026-11-25,GOOGL,General,Mild Negative,HOLD,278.83,272.89,-0.11,-2.13,-5.0,2.02659068627451,Why Alphabet Stock Is Down Today - The Motley Fool
+2026-11-25,AVGO,General,Strong Negative,AVOID,300.53,300.31,-1.62,-0.07,-4.68,1.548771084337349,Broadcom Stock Hasn't Traded This Low Since July 2025. I Think It's a Buy. 
+2026-11-27,META,General,Mild Negative,HOLD,609.42,628.48,-0.11,3.13,3.03,3.23240931372549,Is Meta Stock a Buy as Amazon Reportedly Weighs Letting Its AI Shopping Age
+2026-11-27,TSLA,General,Mild Negative,HOLD,380.14,400.0,-0.11,5.22,2.95,5.32940931372549,Should You Buy Tesla Stock Before December? - The Motley Fool
+2026-11-27,MSFT,Earnings,Neutral,HOLD,489.93,492.85,-0.45,0.6,2.01,1.0446146788990824,Why Is Microsoft (MSFT) Down 7.6% Since Last Earnings Report? - Yahoo Finan
+2026-11-30,GOOGL,General,Neutral,HOLD,274.75,294.93,-0.01,7.35,1.27,7.358520270270271,Why Alphabet Stock Popped Today (And Why It Could Win Out in an AI-Related 
+2026-11-30,AAPL,General,Mild Positive,BUY,358.54,354.0,0.4,-1.27,0.14,1.6617429305912597,Apple Just Closed at a Record High. The 700 Shares a 66-Year-Old Bought 10 
+2026-11-30,GOOGL,General,Mild Negative,HOLD,274.75,294.93,-0.11,7.35,1.27,7.45240931372549,"Stock Market Today, Nov. 30: Alphabet Jumps 7.35% as Investors Rotate Back "
+2026-11-30,LLY,General,Neutral,HOLD,1392.38,1394.32,-0.01,0.14,1.23,0.15052027027027026,Eli Lilly vs. Pfizer: Which Healthcare Stock Is a Better Buy for 2027? - Th
+2026-11-30,JPM,General,Mild Positive,BUY,322.96,322.31,0.4,-0.2,0.91,0.5967429305912596,Is JP Morgan Chase & Company Stock Underperforming the S&P 500? - Barchart.
+2026-11-30,TSLA,M&A / Partnership,Mild Positive,BUY,400.0,413.73,0.45,3.43,3.75,2.987,"Tesla stock rises, SpaceX shares slip as merger talks advance - Yahoo Finan"
+2026-11-30,GOOGL,General,Mild Negative,HOLD,274.75,294.93,-0.11,7.35,1.27,7.45240931372549,Billionaire Stanley Druckenmiller Sells Alphabet Stock and Buys an AI Stora
+2026-12-01,AMZN,General,Mild Negative,HOLD,258.74,262.48,-0.11,1.45,-1.75,1.5504093137254902,Amazon stock pares losses during AWS keynote as it unveils new AI model and
+2026-12-01,AMZN,General,Neutral,HOLD,258.74,262.48,-0.01,1.45,-1.75,1.4565202702702702,Amazon cuts white-collar jobs across units as company hosts flashy AWS show
+2026-12-01,MSFT,General,Mild Negative,HOLD,487.2,475.46,-0.11,-2.41,-0.59,2.30459068627451,Microsoft Stock Is Now Down for 2026. Here's Where I Stand on It. - The Mot
+2026-12-02,AMZN,General,Mild Positive,BUY,262.48,262.47,0.4,-0.0,0.94,0.3997429305912596,"Amazon Stock Clears Key Level As Analysts Offer Bullish Views On AI Chips, "
+2026-12-02,GOOGL,General,Mild Negative,HOLD,299.75,291.41,-0.11,-2.78,-0.52,2.6785906862745095,Alphabet Has 95% of Its Investment Portfolio in 1 Incredible AI Stock - The
+2026-12-02,GOOGL,General,Strong Negative,AVOID,299.75,291.41,-1.62,-2.78,-0.52,1.1622289156626509,Alphabet: Debt Fears Are Overblown - Seeking Alpha
+2026-12-02,AMZN,General,Mild Negative,HOLD,262.48,262.47,-0.11,-0.0,0.94,0.10140931372549018,The Market Is Missing Something Big About Amazon Stock. Here's What Could H
+2026-12-03,LLY,General,Mild Positive,BUY,1410.55,1390.95,0.4,-1.39,0.17,1.7857429305912595,$100 Invested In Eli Lilly 20 Years Ago Would Be Worth This Much Today - Be
+2026-12-03,AMZN,General,Mild Positive,BUY,262.47,258.78,0.4,-1.41,-1.65,1.8017429305912596,"Why AWS, not Prime packages, could power Amazon stock in 2027 - Yahoo Finan"
+2026-12-03,AVGO,Earnings,Mild Positive,HOLD,339.73,343.45,-0.13,1.09,0.94,1.2252967032967033,Broadcom’s (AVGO) AI Growth Looks Underpriced Ahead of Earnings - Yahoo Fin
+2026-12-03,AAPL,General,Strong Positive,BUY,350.95,346.85,0.26,-1.17,-0.42,1.430881081081081,Apple was one of Warren Buffett's best investments. Here's what made it spe
+2026-12-03,MSFT,General,Mild Positive,BUY,476.54,467.11,0.4,-1.98,-1.31,2.3747429305912595,Microsoft Stock Faces A Quantum Security Test Alongside Cloud And AI Infras
+2026-12-03,AMZN,General,Mild Positive,BUY,262.47,258.78,0.4,-1.41,-1.65,1.8017429305912596,Amazon (AMZN) Stock May Be A Bargain After $13B AI Notes Sale - Yahoo Finan
+2026-12-03,MSFT,Earnings,Mild Positive,HOLD,476.54,467.11,-0.13,-1.98,-1.31,1.8467032967032968,"Snowflake stock soars on solid Q3 revenue, expanded Microsoft deal - Yahoo "
+2026-12-03,JPM,General,Mild Positive,BUY,325.1,320.91,0.4,-1.29,-2.33,1.6847429305912596,JPMorgan Chase & Co. (JPM) Stock Dips While Market Gains: Key Facts - Yahoo
+2026-12-03,AMZN,General,Mild Positive,BUY,262.47,258.78,0.4,-1.41,-1.65,1.8017429305912596,Prediction: Amazon Will Be 1 of the Dow's Best Stocks of 2027. Here's Why I
+2026-12-03,GOOGL,General,Mild Positive,BUY,291.41,291.49,0.4,0.03,-0.59,0.36874293059125957,Alphabet: Stock to Avoid or Once-in-a-Decade Buying Opportunity? - Nasdaq
+2026-12-03,MSFT,General,Neutral,HOLD,476.54,467.11,-0.01,-1.98,-1.31,1.96747972972973,Microsoft vs. Oracle: Which Technology Stock Is a Better Buy for 2027? - Th
+2026-12-03,JPM,General,Mild Positive,BUY,325.1,320.91,0.4,-1.29,-2.33,1.6847429305912596,JPMorgan Chase onboards Castellanos - Securities Finance Times
+2026-12-03,GOOGL,General,Mild Negative,HOLD,291.41,291.49,-0.11,0.03,-0.59,0.1324093137254902,"Nvidia at $145 or Alphabet at $285: Which AI Stock Could Turn $1,000 Into M"
+2026-12-03,JPM,General,Neutral,HOLD,325.1,320.91,-0.01,-1.29,-2.33,1.2774797297297298,JPMorgan (JPM) Has Been Hard to Ignore as Hedge Funds Remained Keen on Dow 
+2026-12-03,AMZN,Dividend / Buyback,Neutral,HOLD,262.47,258.78,-0.19,-1.41,-1.65,1.213625,"Got $4,200? This Dividend Stock Could Pay for Your Amazon Prime Membership "
+2026-12-03,JPM,General,Mild Positive,BUY,325.1,320.91,0.4,-1.29,-2.33,1.6847429305912596,Is It Worth Investing in JPMorgan Chase & Co. (JPM) Based on Wall Street's 
+2026-12-03,AVGO,Earnings,Neutral,HOLD,339.73,343.45,-0.45,1.09,0.94,1.5416146788990825,What to Watch for in Broadcom Earnings as AI Jitters Pressure Shares - Morn
+2026-12-04,GOOGL,General,Neutral,HOLD,291.49,285.17,-0.01,-2.17,-0.75,2.1554797297297297,Alphabet: TPUs Just Found Their Anchor Tenant (NASDAQ:GOOG) - Seeking Alpha
+2026-12-04,GOOGL,General,Mild Negative,HOLD,291.49,285.17,-0.11,-2.17,-0.75,2.0615906862745095,Alphabet: The Market Still Prices A Search Company That No Longer Exists - 
+2026-12-04,JPM,General,Neutral,HOLD,320.91,317.85,-0.01,-0.95,0.21,0.9424797297297297,JPM 261204 327.50C (JPM261204C327500) Stock Options Chain | Quotes & News -
+2026-12-04,AMZN,General,Strong Positive,BUY,258.78,254.52,0.26,-1.65,-1.1,1.908881081081081,Amazon vs. Alphabet: Which Is the Better AI Stock to Own for the Next 10 Ye
+2026-12-04,LLY,General,Mild Positive,BUY,1390.95,1424.07,0.4,2.38,1.81,1.9852570694087401,"If You Invest $10,000 in Eli Lilly Today, Here’s What It Could Be Worth by "
+2026-12-04,LLY,General,Neutral,HOLD,1390.95,1424.07,-0.01,2.38,1.81,2.39252027027027,"Eli Lilly Stock Trades Above 50- and 200-Day SMAs: Buy, Sell or Hold? - Tra"
+2026-12-04,NVDA,General,Neutral,HOLD,150.57,138.81,-0.01,-7.81,-6.99,7.7984797297297295,Why Nvidia Stock Just Dropped Again - Nasdaq
+2026-12-04,AMZN,General,Mild Positive,BUY,258.78,254.52,0.4,-1.65,-1.1,2.0417429305912593,"$1,000 Invested in Amazon at Its IPO Is Worth This Much Today - Nasdaq"
+2026-12-04,AVGO,General,Mild Negative,HOLD,343.45,316.6,-0.11,-7.82,-4.67,7.71259068627451,Is Broadcom Stock a Buy After OpenAI Reportedly Fell Short of Its Sales Tar
+2026-12-07,META,General,Neutral,HOLD,625.22,650.1,-0.01,3.98,1.98,3.99152027027027,Meta Stock Jumps: What's Going On? - Benzinga
+2026-12-07,NVDA,General,Neutral,HOLD,138.81,130.87,-0.01,-5.72,-6.58,5.70847972972973,"Nvidia Stock Is Historically Cheap, but It Has a Problem That Neither AI No"
+2026-12-07,LLY,Dividend / Buyback,Mild Negative,AVOID,1424.07,1428.54,-1.0,0.31,0.91,1.3113333333333332,"Eli Lilly Stock Is Near $1,400 a Share. Is a Stock Split Next? - The Motley"
+2026-12-07,NVDA,Earnings,Mild Negative,AVOID,138.81,130.87,-2.45,-5.72,-6.58,3.266581395348837,Nvidia Just Missed Its 10-Q Deadline. Here's What I'm Doing With the Stock 
+2026-12-07,AAPL,General,Neutral,HOLD,345.87,349.46,-0.01,1.04,0.86,1.0495202702702702,Apple Stock Is Expensive. Don’t Sell It. - Barron's
+2026-12-07,AAPL,General,Mild Positive,BUY,345.87,349.46,0.4,1.04,0.86,0.6422570694087404,Prediction: Apple Stock Will Be Worth This Much by the End of 2027 - Nasdaq
+2026-12-07,GOOGL,General,Mild Positive,BUY,285.17,287.75,0.4,0.91,1.88,0.5092570694087404,Anthropic vs. Alphabet: Which Is the Better AI Stock to Own for the Next 5 
+2026-12-07,META,General,Mild Positive,BUY,625.22,650.1,0.4,3.98,1.98,3.5842570694087406,Why is Meta Platforms stock rallying today? - Investing.com
+2026-12-07,META,General,Mild Positive,BUY,625.22,650.1,0.4,3.98,1.98,3.5842570694087406,Why Meta’s stock is bucking the tech sector’s weakness and charming investo
+2026-12-07,LLY,Earnings,Mild Positive,HOLD,1424.07,1428.54,-0.13,0.31,0.91,0.4462967032967034,Eli Lilly and Company declared a quarterly cash dividend and authorized a n
+2026-12-07,AMZN,General,Neutral,HOLD,254.52,255.26,-0.01,0.29,0.52,0.30252027027027023,Prediction: This Will Be Amazon's Stock Price at the End of 2027 - Yahoo Fi
+2026-12-07,LLY,General,Strong Positive,BUY,1424.07,1428.54,0.26,0.31,0.91,0.05111891891891884,Eli Lilly (NYSE:LLY) Sets Up for Breakout With Top Technical Strength - Cha
+2026-12-07,META,General,Strong Negative,AVOID,625.22,650.1,-1.62,3.98,1.98,5.601771084337349,"Meta Stock May Have Lost Its Muse Pop, but the AI Agent Hasn’t Lost Momentu"
+2026-12-07,AAPL,General,Mild Positive,BUY,345.87,349.46,0.4,1.04,0.86,0.6422570694087404,Is Apple the new Coca-Cola? Wall Street analyst gives tech stock a surprisi
+2026-12-07,LLY,Earnings,Strong Positive,BUY,1424.07,1428.54,1.78,0.31,0.91,1.4644461538461537,LLY Stock Wins Analyst Support With Retatrutide’s ‘Triple Threat’ Potential
+2026-12-07,TSLA,General,Mild Negative,HOLD,410.65,368.12,-0.11,-10.36,-9.7,10.25159068627451,Here's Why Tesla Stock Crashed Today - Nasdaq
+2026-12-07,AVGO,General,Mild Negative,HOLD,316.6,309.65,-0.11,-2.19,-3.33,2.0885906862745096,Broadcom Reports Dec. 9. History Says What the Stock Usually Does the Month
+2026-12-07,TSLA,M&A / Partnership,Neutral,HOLD,410.65,368.12,0.61,-10.36,-9.7,10.969166666666666,Tesla stock sinks after SpaceX merger talks end. What investors can expect 
+2026-12-07,MSFT,General,Strong Negative,AVOID,450.0,458.57,-1.62,1.9,1.62,3.525771084337349,Microsoft stock is getting crushed. OpenAI's slowdown may be to blame - Yah
+2026-12-07,TSLA,General,Mild Negative,HOLD,410.65,368.12,-0.11,-10.36,-9.7,10.25159068627451,Tesla Stock Climbed About 23% From Nov. 20 to Dec. 3. Here's the Price at W
+2026-12-07,TSLA,M&A / Partnership,Neutral,HOLD,410.65,368.12,0.61,-10.36,-9.7,10.969166666666666,"Tesla’s stock slides as SpaceX merger talks are called off, but one analyst"
+2026-12-07,TSLA,M&A / Partnership,Mild Positive,BUY,410.65,368.12,0.45,-10.36,-9.7,10.802999999999999,"Stocks Decline, Tesla Shares Slide After SpaceX Merger Talks End - WSJ"
+2026-12-07,NVDA,General,Neutral,HOLD,138.81,130.87,-0.01,-5.72,-6.58,5.70847972972973,Prediction: This Is How Nvidia Stock Will Do in 2027 - Nasdaq
+2026-12-07,NVDA,General,Neutral,HOLD,138.81,130.87,-0.01,-5.72,-6.58,5.70847972972973,Nvidia Stock Is Down More Than 40%. Is It Time to Load Up? - Nasdaq
+2026-12-07,MSFT,General,Mild Negative,HOLD,450.0,458.57,-0.11,1.9,1.62,2.0094093137254903,Microsoft Stock Isn’t Nvidia But It’s in the Same Slump. Why It’s Still a B
+2026-12-07,MSFT,General,Strong Negative,AVOID,450.0,458.57,-1.62,1.9,1.62,3.525771084337349,Microsoft Stock Just Had Its Worst Week Since 2020 While the Market Barely 
+2026-12-07,AMZN,General,Strong Positive,BUY,254.52,255.26,0.26,0.29,0.52,0.028118918918918823,Bank of America delivers a clear 2027 message on Amazon stock - TheStreet
+2026-12-07,JPM,Dividend / Buyback,Mild Negative,AVOID,317.85,314.78,-1.0,-0.97,-0.25,0.031333333333333324,JPMorgan Chase Raised Its Dividend 10% in September. Should You Buy the Sto
+2026-12-07,MSFT,General,Strong Negative,AVOID,450.0,458.57,-1.62,1.9,1.62,3.525771084337349,"Microsoft Stock Just Lost $320 Billion in a Week, More Than Nvidia. Here's "
+2026-12-07,AVGO,General,Strong Negative,AVOID,316.6,309.65,-1.62,-2.19,-3.33,0.572228915662651,Why Are Broadcom (AVGO) Shares Falling On AI Demand And Regulatory Worries?
+2026-12-07,JPM,General,Mild Positive,BUY,317.85,314.78,0.4,-0.97,-0.25,1.3617429305912596,JPMorgan: Adding Preferred Shares To My Christmas Stocking (NYSE:JPM) - See
+2026-12-07,AVGO,General,Neutral,HOLD,316.6,309.65,-0.01,-2.19,-3.33,2.18247972972973,"Broadcom Inc. (AVGO): Custom AI Chips Are Booming, but the Stock Isn’t - Ya"
+2026-12-08,TSLA,M&A / Partnership,Neutral,HOLD,368.12,364.7,0.61,-0.93,-2.2,1.5411666666666668,Tesla's record $168 billion wipeout erases its entire SpaceX merger run - Y
+2026-12-08,META,General,Neutral,HOLD,650.1,660.12,-0.01,1.54,1.44,1.5515202702702702,"Why Meta stock is beating Apple, Amazon, and Google as investors rethink th"
+2026-12-08,META,General,Neutral,HOLD,650.1,660.12,-0.01,1.54,1.44,1.5515202702702702,Meta Platforms: MTIA Just Got A $20 Billion Price Tag - Seeking Alpha
+2026-12-08,AMZN,General,Mild Positive,BUY,255.26,259.43,0.4,1.63,0.62,1.2382570694087403,Amazon Is Making This Big Move in 2027. Time to Buy? - Nasdaq
+2026-12-08,META,General,Strong Positive,BUY,650.1,660.12,0.26,1.54,1.44,1.277118918918919,Meta and 3 More Internet Stocks Set to Win the Next Wave of AI - Barron's
+2026-12-08,JPM,General,Mild Positive,BUY,314.78,311.53,0.4,-1.03,0.23,1.4277429305912597,"JPMorgan Stock Has Stalled While the Bank Keeps Winning. Buy, Sell or Hold?"
+2026-12-08,JPM,General,Mild Positive,BUY,314.78,311.53,0.4,-1.03,0.23,1.4277429305912597,JPMorgan (JPM) Stock Could Be A Bargain As Settlement Questions Linger - Ya
+2026-12-08,AMZN,General,Mild Positive,BUY,255.26,259.43,0.4,1.63,0.62,1.2382570694087403,Why Amazon Was Named Top Pick For 2027 Amid AI Debate - Investor's Business
+2026-12-08,MSFT,Dividend / Buyback,Mild Negative,AVOID,458.57,476.88,-1.0,3.99,0.72,4.990333333333333,"Microsoft Pays Its Next Dividend on Dec. 10. Here's What $10,000 in the Sto"
+2026-12-08,JPM,General,Mild Negative,HOLD,314.78,311.53,-0.11,-1.03,0.23,0.9265906862745098,JPMorgan Shares Quickly Fall to Session Low Leading Banks Lower - Bloomberg
+2026-12-08,META,General,Neutral,HOLD,650.1,660.12,-0.01,1.54,1.44,1.5515202702702702,Meta Stock Jumped 4% on a Day the Nasdaq Sank. Here’s Why - 24/7 Wall St.
+2026-12-08,LLY,Dividend / Buyback,Mild Positive,HOLD,1428.54,1424.1,-0.19,-0.31,0.1,0.12323076923076925,Eli Lilly Stock Barely Moves on $30 Billion Buyback After 33% Rally - BeInC
+2026-12-08,MSFT,General,Neutral,HOLD,458.57,476.88,-0.01,3.99,0.72,4.0045202702702705,Microsoft Stock Jumps After the US Open: A 5-Point Proposal from Brad Smith
+2026-12-08,LLY,Dividend / Buyback,Neutral,HOLD,1428.54,1424.1,-0.19,-0.31,0.1,0.11862500000000004,"Stock Split Watch: Will Eli Lilly, Trading at More Than $1,400, Make the Mo"
+2026-12-08,LLY,General,Neutral,HOLD,1428.54,1424.1,-0.01,-0.31,0.1,0.29947972972972975,Eli Lilly Stock: The $100 Billion Question Every Investor Should Be Asking 
+2026-12-08,AAPL,General,Neutral,HOLD,349.46,354.05,-0.01,1.31,0.34,1.32452027027027,Do Options Traders Know Something About Apple Stock We Don't? - Nasdaq
+2026-12-08,AAPL,General,Mild Negative,HOLD,349.46,354.05,-0.11,1.31,0.34,1.41840931372549,Prediction: 2 Stocks That Will Be Worth More Than Apple by the End of 2027 
+2026-12-08,LLY,Earnings,Mild Positive,HOLD,1428.54,1424.1,-0.13,-0.31,0.1,0.1787032967032966,"Lilly's Next Weight-Loss Drug Beat Zepbound, and Eli Lilly Is Buying Back $"
+2026-12-09,AAPL,General,Neutral,HOLD,354.05,352.27,-0.01,-0.5,-0.14,0.49147972972972975,Apple Stock Could Be Approaching a Major Turning Point. Here’s My Price Pre
+2026-12-09,MSFT,General,Strong Positive,BUY,476.88,457.89,0.26,-3.98,-2.33,4.244881081081082,Microsoft Jumps On AI Cloud Safety Roadmap; Is Microsoft A Buy Now? - Inves
+2026-12-09,MSFT,General,Mild Positive,BUY,476.88,457.89,0.4,-3.98,-2.33,4.37774293059126,"Microsoft shares fall as Cleveland Research highlights Microsoft 365, Copil"
+2026-12-09,GOOGL,General,Neutral,HOLD,284.55,282.54,-0.01,-0.71,-0.04,0.6944797297297297,Prediction: This Will Be Alphabet's Stock Price by the End of 2027 - Nasdaq
+2026-12-09,MSFT,General,Neutral,HOLD,476.88,457.89,-0.01,-3.98,-2.33,3.97047972972973,Microsoft Stock Falls Wednesday: What's Going On? - Microsoft (NASDAQ:MSFT)
+2026-12-09,LLY,General,Mild Positive,BUY,1424.1,1407.69,0.4,-1.15,-0.64,1.5477429305912596,Eli Lilly Stock Gets a New Billion-Dollar Market Opportunity in China - Bar
+2026-12-09,AMZN,General,Mild Positive,BUY,259.43,257.55,0.4,-0.72,0.09,1.1207429305912595,Why 1 Wall Street Analyst Sees Amazon as a Top Stock Pick With Over 40% Ups
+2026-12-09,MSFT,General,Neutral,HOLD,476.88,457.89,-0.01,-3.98,-2.33,3.97047972972973,Microsoft Shares Slump on Wednesday - Forbes
+2026-12-09,LLY,General,Neutral,HOLD,1424.1,1407.69,-0.01,-1.15,-0.64,1.1404797297297298,Eli Lilly & Co. stock underperforms Wednesday when compared to competitors 
+2026-12-09,AMZN,General,Mild Positive,BUY,259.43,257.55,0.4,-0.72,0.09,1.1207429305912595,Is Amazon Stock a Buy After AWS re:Invent? - Nasdaq
+2026-12-09,LLY,General,Neutral,HOLD,1424.1,1407.69,-0.01,-1.15,-0.64,1.1404797297297298,Eli Lilly Is Near a Record High. Novo Nordisk Is Down 70%. Here's My Honest
+2026-12-09,META,General,Mild Positive,BUY,660.12,650.67,0.4,-1.43,0.2,1.8257429305912596,Meta Platforms (META) Stock Sinks As Market Gains: Here's Why - Nasdaq
+2026-12-09,AMZN,General,Mild Positive,BUY,259.43,257.55,0.4,-0.72,0.09,1.1207429305912595,Bullish Trade Offers Upside Exposure To Rising Amazon Stock - Investor's Bu
+2026-12-09,JPM,General,Neutral,HOLD,311.53,312.69,-0.01,0.37,-0.15,0.38352027027027025,JPMorgan Chase & Co. Raises 2027 Expense Outlook to $117 Billion as Investm
+2026-12-09,GOOGL,General,Neutral,HOLD,284.55,282.54,-0.01,-0.71,-0.04,0.6944797297297297,Prediction: This Will Be Alphabet's Stock Price at the End of 2027 - Nasdaq
+2026-12-09,AMZN,General,Mild Positive,BUY,259.43,257.55,0.4,-0.72,0.09,1.1207429305912595,Amazon Stock Is Down 9% From Its High. Here's the Price at Which I'd Buy. -
+2026-12-09,TSLA,General,Neutral,HOLD,364.7,349.02,-0.01,-4.3,-1.4,4.28747972972973,Prediction: Tesla Stock Will Do This in 2027 (Hint: It's Not About Cars) - 
+2026-12-10,MSFT,General,Neutral,HOLD,457.89,441.6,-0.01,-3.56,-1.13,3.5464797297297297,"I'm 58, Took Microsoft's Buyout and Retire Dec. 31 With $400,000 of Company"
+2026-12-10,AAPL,General,Strong Negative,AVOID,352.27,341.43,-1.62,-3.08,-1.16,1.455228915662651,Nvidia and Apple Stocks: Wall Street Says to Buy 1 and Avoid the Other in 2
+2026-12-10,AAPL,General,Mild Positive,BUY,352.27,341.43,0.4,-3.08,-1.16,3.4727429305912594,"$10,000 in Apple Stock vs. $10,000 in Alphabet: Which Could Be Worth More b"
+2026-12-10,MSFT,General,Strong Positive,BUY,457.89,441.6,0.26,-3.56,-1.13,3.820881081081081,Prediction: This Could Be One of the Best Stocks to Own Through 2030 - 24/7
+2026-12-10,AVGO,General,Mild Negative,HOLD,315.79,322.07,-0.11,1.99,2.39,2.0934093137254903,Is Broadcom Stock a Buy After It Raised Its 2027 AI Forecast to $125 Billio
+2026-12-10,AVGO,Earnings,Strong Positive,BUY,315.79,322.07,1.78,1.99,2.39,0.2095538461538462,"Broadcom stock climbs on strong outlook, revenue and earnings beats - Yahoo"
+2026-12-10,AVGO,Earnings,Neutral,HOLD,315.79,322.07,-0.45,1.99,2.39,2.4366146788990823,Broadcom’s stock rises as the chip maker projects doubling of revenue and a
+2026-12-10,AMZN,General,Mild Negative,HOLD,257.55,249.89,-0.11,-2.97,-1.08,2.86859068627451,Is Buying Amazon Stock Now a Brilliant Move or a Disaster Waiting to Happen
+2026-12-10,NVDA,General,Mild Negative,HOLD,132.82,125.57,-0.11,-5.46,-1.57,5.35359068627451,Nvidia and Apple Stocks: Wall Street Says to Buy 1 and Avoid the Other in 2
+2026-12-10,NVDA,General,Strong Positive,BUY,132.82,125.57,0.26,-5.46,-1.57,5.721881081081081,Nvidia stock erases gains sparked by Jensen Huang’s surprise return - CNBC
+2026-12-10,NVDA,General,Neutral,HOLD,132.82,125.57,-0.01,-5.46,-1.57,5.4474797297297295,Nvidia: 10-Q Filing Overcomes One of Many Steps Needed to Resolve the Compa
+2026-12-10,META,General,Neutral,HOLD,650.67,648.84,-0.01,-0.28,0.83,0.2694797297297298,Elon Musk sends a stark signal to Meta stock investors - TheStreet
+2026-12-10,LLY,General,Neutral,HOLD,1407.69,1369.98,-0.01,-2.68,-0.8,2.6674797297297297,Eli Lilly (LLY) Stock Moves -2.68%: What You Should Know - Nasdaq
+2026-12-10,META,Dividend / Buyback,Mild Negative,AVOID,650.67,648.84,-1.0,-0.28,0.83,0.7163333333333333,Meta's 2-for-1 Stock Split Arrives in January. Is It a Buy Before 2026 Is O
+2026-12-10,GOOGL,General,Neutral,HOLD,282.54,271.98,-0.01,-3.74,-1.12,3.72647972972973,Alphabet May End in the Red This Year. Here's Why 2027 May Be Different. - 
+2026-12-10,JPM,Earnings,Neutral,HOLD,312.69,303.18,-0.45,-3.04,-0.86,2.5923853211009176,JPMorgan Chase: Preferred Yields Now Rival Common Stock Earnings Yields - S
+2026-12-10,AVGO,General,Neutral,HOLD,315.79,322.07,-0.01,1.99,2.39,1.9995202702702701,Why Broadcom Stock Popped Again Today - Nasdaq
+2026-12-10,JPM,General,Neutral,HOLD,312.69,303.18,-0.01,-3.04,-0.86,3.02947972972973,JPMorgan Chase & Co. (JPM) Falls More Steeply Than Broader Market: What Inv
+2026-12-11,GOOGL,General,Mild Negative,HOLD,271.98,268.85,-0.11,-1.15,-2.12,1.04559068627451,Why Alphabet Stock Dropped on Friday - The Motley Fool
+2026-12-11,META,General,Strong Positive,BUY,648.84,686.82,0.26,5.85,2.88,5.589118918918919,"Meta Stock Jumps As JPMorgan Names It Among Top Internet Picks For 2027, Mu"
+2026-12-11,AVGO,General,Neutral,HOLD,322.07,350.15,-0.01,8.72,2.28,8.732520270270271,Why Broadcom Stock Is Jumping Again - Nasdaq
+2026-12-11,AVGO,General,Strong Positive,BUY,322.07,350.15,0.26,8.72,2.28,8.458118918918919,Broadcom (AVGO) Shares Soar. Investors Cheer Over 3 Reasons - Yahoo Finance
+2026-12-11,TSLA,General,Neutral,HOLD,347.87,349.17,-0.01,0.37,-0.59,0.38552027027027025,Tesla Stock Is Having a Terrible Week but It’s Worth Buying at This Level -
+2026-12-11,JPM,General,Neutral,HOLD,303.18,302.9,-0.01,-0.09,-0.6,0.08047972972972975,JPMorgan Chase (JPM) Loses Daniel Pinto As Jamie Dimon Successor Search Con
+2026-12-11,LLY,Earnings,Mild Negative,AVOID,1369.98,1374.86,-2.45,0.36,-0.14,2.8094186046511624,Missed The Pop But Dodged The Chop On Eli Lilly - Investor's Business Daily
+2026-12-11,LLY,General,Mild Positive,BUY,1369.98,1374.86,0.4,0.36,-0.14,0.039742930591259606,Eli Lilly Is Worth More Than $1.2 Trillion. Could Buying It Today Still Set
+2026-12-11,NVDA,General,Neutral,HOLD,125.57,127.53,-0.01,1.56,-0.17,1.57252027027027,Prediction: This Is How Nvidia Stock Will Finish the Month of December - Na
+2026-12-11,AVGO,Dividend / Buyback,Mild Negative,AVOID,322.07,350.15,-1.0,8.72,2.28,9.718333333333334,"Broadcom Pays Its Next Dividend on Dec. 31. Here's How Much $20,000 Earns E"
+2026-12-11,TSLA,General,Strong Negative,AVOID,347.87,349.17,-1.62,0.37,-0.59,1.995771084337349,Tesla Stock Just Lost Its Upside. Can Robotaxis Fill the Gap? - The Motley 
+2026-12-11,META,General,Mild Positive,BUY,648.84,686.82,0.4,5.85,2.88,5.456257069408741,Why is Meta Platforms stock rallying today? - Investing.com
+2026-12-11,NVDA,M&A / Partnership,Mild Positive,BUY,125.57,127.53,0.45,1.56,-0.17,1.115,"Nvidia Stock Is About 44% Below Its Record. Here's What a $1,000 Stake Coul"
+2026-12-11,NVDA,General,Mild Positive,BUY,125.57,127.53,0.4,1.56,-0.17,1.1652570694087403,"Nvidia Stock Is Down 47% From Its High. History Suggests a $5,000 Investmen"
+2026-12-11,META,Order Win / Capex,Neutral,HOLD,648.84,686.82,0.08,5.85,2.88,5.768833333333333,Can Meta Bring Back The Buzz In Muse AI? Zuckerberg Eyes Expansion - Invest
+2026-12-11,META,General,Neutral,HOLD,648.84,686.82,-0.01,5.85,2.88,5.8635202702702705,Why Is Meta Stock Rising Today? - Stocktwits
+2026-12-11,NVDA,General,Neutral,HOLD,125.57,127.53,-0.01,1.56,-0.17,1.57252027027027,Nvidia Stock Is Down for 2026. Is It a Buy Heading Into 2027? - Nasdaq
+2026-12-14,MSFT,Earnings,Neutral,HOLD,439.91,428.19,-0.45,-2.66,0.25,2.215385321100918,Microsoft: 18x Earnings Is Absurd (NASDAQ:MSFT) - Seeking Alpha
+2026-12-14,META,General,Mild Positive,BUY,686.82,659.14,0.4,-4.03,0.11,4.424742930591259,Prediction: Meta Stock Could Have More Room to Run Despite Its Recent Rally
+2026-12-14,AAPL,General,Neutral,HOLD,338.65,332.67,-0.01,-1.77,0.32,1.7544797297297299,"Apple Rises 25% in a Year: Buy, Sell or Hold the AAPL Stock? - Yahoo Financ"
+2026-12-14,LLY,General,Mild Positive,BUY,1374.86,1363.35,0.4,-0.84,-0.43,1.2327429305912596,"If You Invest $5,000 in Eli Lilly Today, Here’s What It Could Be Worth by 2"
+2026-12-14,LLY,General,Neutral,HOLD,1374.86,1363.35,-0.01,-0.84,-0.43,0.8254797297297297,Eli Lilly Just Delivered Incredible News to Investors for 2027 - Nasdaq
+2026-12-14,AAPL,General,Mild Positive,BUY,338.65,332.67,0.4,-1.77,0.32,2.1617429305912594,Is Now a Good Time to Buy Apple (AAPL) Stock? - Nasdaq
+2026-12-14,AVGO,Earnings,Mild Negative,AVOID,350.15,347.48,-2.45,-0.76,0.63,1.6894186046511626,Prediction: This Will Be Broadcom’s Stock Price in 2027 After Its Phenomena
+2026-12-14,JPM,General,Neutral,HOLD,302.9,294.09,-0.01,-2.91,0.4,2.8974797297297297,Bank of America vs. JPMorgan Chase: Which Bank Stock Is a Better Buy for 20
+2026-12-14,AVGO,General,Neutral,HOLD,350.15,347.48,-0.01,-0.76,0.63,0.7524797297297298,Is Broadcom Stock a Buy Right Now? - Nasdaq
+2026-12-14,AVGO,General,Neutral,HOLD,350.15,347.48,-0.01,-0.76,0.63,0.7524797297297298,Broadcom Just Proved Why It's a Better Buy Than Nvidia for 2027 - The Motle
+2026-12-14,AAPL,General,Mild Negative,HOLD,338.65,332.67,-0.11,-1.77,0.32,1.66059068627451,"This Will Be Apple's Stock Price by the End of 2027, According to Wall Stre"
+2026-12-14,JPM,General,Mild Positive,BUY,302.9,294.09,0.4,-2.91,0.4,3.3047429305912592,"JPMorgan Chase (JPM) Issues Fresh Bonds, Is The Stock Still 18% Undervalued"
+2026-12-14,JPM,General,Neutral,HOLD,302.9,294.09,-0.01,-2.91,0.4,2.8974797297297297,"AI infrastructure spending could hit a ceiling next year, JPMorgan Chase M&"
+2026-12-14,GOOGL,General,Mild Positive,BUY,268.85,266.59,0.4,-0.84,0.43,1.2367429305912596,Billionaire Philippe Laffont Sells Alphabet Stock and Buys an AI Stock That
+2026-12-14,LLY,General,Neutral,HOLD,1374.86,1363.35,-0.01,-0.84,-0.43,0.8254797297297297,Johnson & Johnson vs. Eli Lilly: Which Healthcare Stock Is a Better Buy for
+2026-12-14,AAPL,Analyst Rating,Mild Positive,HOLD,338.65,332.67,-0.51,-1.77,0.32,1.2561875000000002,Apple Stock Could Outperform Again In 2027 Despite Smartphone Market Pressu
+2026-12-14,META,General,Mild Positive,BUY,686.82,659.14,0.4,-4.03,0.11,4.424742930591259,Meta Stock Rose 10% in a Week the Market Fell. Time to Take Profits? - 24/7
+2026-12-14,AAPL,General,Strong Positive,BUY,338.65,332.67,0.26,-1.77,0.32,2.028881081081081,Apple stock is not cheap. Why it's still worth it in a market looking for v
+2026-12-14,META,General,Strong Positive,BUY,686.82,659.14,0.26,-4.03,0.11,4.2918810810810815,Alphabet vs. Meta Platforms: Which Artificial Intelligence Stock Is a Bette
+2026-12-14,TSLA,General,Neutral,HOLD,349.17,362.57,-0.01,3.84,2.27,3.84952027027027,Tesla Stock-Split Watch: It's Been More Than 4 Years Since the Last One. He
+2026-12-14,META,General,Strong Positive,BUY,686.82,659.14,0.26,-4.03,0.11,4.2918810810810815,Meta Stock Is Back in Positive Territory for 2026. Here's Why I'm Not Buyin
+2026-12-14,JPM,General,Neutral,HOLD,302.9,294.09,-0.01,-2.91,0.4,2.8974797297297297,JPMorgan Stock Nears a Bear Market After Plunging 19% From Its August High 
+2026-12-14,TSLA,M&A / Partnership,Neutral,HOLD,349.17,362.57,0.61,3.84,2.27,3.2258333333333336,The Tesla-SpaceX Merger Is Off. Here's My Tesla Stock Prediction for 2027. 
+2026-12-15,NVDA,General,Mild Negative,HOLD,123.62,119.22,-0.11,-3.56,-0.39,3.45359068627451,NVDA: Nvidia Stock Hits Fresh 52-Week Low as AI Fears Deepen - Yahoo Financ
+2026-12-15,GOOGL,General,Mild Negative,HOLD,266.59,262.57,-0.11,-1.51,0.84,1.40259068627451,Alphabet Has 53 Buy Ratings and No Sells. So Why Is the Stock Down 15% This
+2026-12-15,MSFT,General,Neutral,HOLD,428.19,422.28,-0.01,-1.38,1.37,1.3684797297297298,Microsoft Stock Just Fell 20% From Its Record High for the 15th Time Since 
+2026-12-15,AVGO,General,Strong Negative,AVOID,347.48,349.31,-1.62,0.53,1.24,2.147771084337349,Broadcom Has Just Piled More Misery on Nvidia Stock Investors - The Motley 
+2026-12-15,AMZN,General,Mild Positive,BUY,253.28,250.87,0.4,-0.95,1.83,1.3477429305912596,Prediction: Amazon Stock Will Be Worth This Much by the End of 2027 - Nasda
+2026-12-15,MSFT,General,Mild Positive,BUY,428.19,422.28,0.4,-1.38,1.37,1.7757429305912595,"JPMorgan adds Microsoft to favorite stocks list, saying it is cheap - CNBC"
+2026-12-15,MSFT,General,Neutral,HOLD,428.19,422.28,-0.01,-1.38,1.37,1.3684797297297298,Microsoft (MSFT) Stock Moves -1.30%: What You Should Know - Nasdaq
+2026-12-15,AVGO,General,Neutral,HOLD,347.48,349.31,-0.01,0.53,1.24,0.5375202702702703,Prediction: This Will Be Broadcom's Stock Price at the End of 2027 - Nasdaq
+2026-12-16,GOOGL,General,Neutral,HOLD,262.57,266.0,-0.01,1.31,0.27,1.3175202702702702,Alphabet’s AI Chip Business Could Send GOOGL Stock Back Above $400 - Yahoo 
+2026-12-16,MSFT,General,Mild Negative,HOLD,422.28,422.29,-0.11,0.0,0.27,0.10740931372549019,Microsoft Stock Has Finished Lower in Only 10 Calendar Years. With 2026 Set
+2026-12-16,AAPL,General,Neutral,HOLD,327.68,326.57,-0.01,-0.34,-0.34,0.3274797297297298,Here's Why Apple (AAPL) Fell More Than Broader Market - Yahoo Finance
+2026-12-16,META,General,Neutral,HOLD,657.72,677.91,-0.01,3.07,1.7,3.08152027027027,Meta Platforms Rises 6% in a Month: Should You Buy or Hold the Stock? - Nas
+2026-12-17,LLY,General,Mild Positive,BUY,1331.11,1325.0,0.4,-0.46,-0.83,0.8547429305912596,Eli Lilly Is Trying to Disrupt Its Own Business. Here's Why That's Great Ne
+2026-12-17,AAPL,General,Mild Positive,BUY,326.57,328.73,0.4,0.66,-0.16,0.26525706940874044,Prediction: Apple Stock Will Be Worth This Much by the End of 2027 - Nasdaq
+2026-12-17,AAPL,General,Neutral,HOLD,326.57,328.73,-0.01,0.66,-0.16,0.6725202702702703,Here's What I Think of Apple Stock for 2027 - Nasdaq
+2026-12-17,TSLA,General,Mild Positive,BUY,363.56,376.03,0.4,3.43,2.61,3.0342570694087407,Tesla Stock Is Down 18% in 2026. Europe Could Help in 2027. - Nasdaq
+2026-12-17,GOOGL,General,Neutral,HOLD,266.0,279.92,-0.01,5.23,1.91,5.24452027027027,Alphabet Stock Is Down 30% From Its High. Here's What I'm Doing Before 2027
+2026-12-17,JPM,General,Mild Negative,HOLD,292.01,300.9,-0.11,3.04,1.04,3.1494093137254904,JPMorgan Chase (JPM) Adds Paul Ryan To Board Risk Committee - Yahoo Finance
+2026-12-17,AVGO,General,Mild Positive,BUY,360.02,388.33,0.4,7.87,2.56,7.47025706940874,Great News for Broadcom Stock Investors - The Motley Fool
+2026-12-17,AAPL,General,Strong Negative,AVOID,326.57,328.73,-1.62,0.66,-0.16,2.282771084337349,Apple stock could be in serious trouble in 2027 as these risks loom - Yahoo
+2026-12-18,LLY,General,Neutral,HOLD,1325.0,1315.0,-0.01,-0.76,-0.23,0.7434797297297298,The Oral GLP-1 Tracker: Wegovy pill hits new record as Foundayo scripts hov
+2026-12-18,AAPL,Order Win / Capex,Mild Negative,HOLD,328.73,337.76,-0.13,2.75,0.91,2.873375,Apple (AAPL) Stock Could Be 36% Overvalued Despite A Fresh Chip Deal - Yaho
+2026-12-18,AVGO,General,Mild Positive,BUY,388.33,390.33,0.4,0.51,-0.89,0.11825706940874042,"If You Buy Broadcom (AVGO) Stock Below $400 Per Share, Could It Make You a "
+2026-12-18,JPM,General,Neutral,HOLD,300.9,304.23,-0.01,1.11,0.89,1.1185202702702701,JPMorgan Chase - CME Group
+2026-12-18,NVDA,General,Neutral,HOLD,137.77,141.22,-0.01,2.5,-0.06,2.51552027027027,Nvidia Stock’s 12% Lutnick Rally Looks Like Desperation - Barron's
+2026-12-18,MSFT,General,Neutral,HOLD,439.2,452.15,-0.01,2.95,1.37,2.96052027027027,MSFT Stock In 2027: Is A Rebound To $625 Realistic? - Trefis
+2026-12-18,AMZN,General,Strong Positive,BUY,259.43,264.38,0.26,1.91,0.57,1.6451189189189188,Jim Cramer says now is the time to scoop up shares of Amazon. Here's why - 
+2026-12-18,GOOGL,General,Mild Negative,HOLD,279.92,282.49,-0.11,0.92,-0.21,1.0234093137254903,"2 Reasons to Buy Alphabet Stock Heading Into 2027, and 1 Reason to Hesitate"
+2026-12-21,META,General,Strong Positive,BUY,712.46,722.49,0.26,1.41,1.77,1.1451189189189188,RBC Names Meta a 2027 Best Idea as Meta Stock Rises 3% - Yahoo Finance
+2026-12-21,NVDA,General,Neutral,HOLD,141.22,141.44,-0.01,0.16,2.69,0.16752027027027025,Nvidia Stock Is at $141. Can It Get Back to $240 in 2027? - Nasdaq
+2026-12-21,TSLA,General,Mild Negative,HOLD,393.33,391.54,-0.11,-0.46,2.1,0.34959068627450984,Forget SpaceX—Tesla Stock Is Back Above $400 - Barron's
+2026-12-21,TSLA,General,Neutral,HOLD,393.33,391.54,-0.01,-0.46,2.1,0.44347972972972977,Tesla (TSLA) Stock Looks Fully Priced Despite Big Sales Ambitions - Yahoo F
+2026-12-21,JPM,General,Neutral,HOLD,304.23,305.93,-0.01,0.56,0.25,0.5705202702702703,JPMorgan Chase Futures Margins - CME Group
+2026-12-21,JPM,General,Strong Negative,AVOID,304.23,305.93,-1.62,0.56,0.25,2.180771084337349,JPMorgan Chase’s $32 Billion Cushion Against Bad Loans - The Motley Fool
+2026-12-21,TSLA,General,Neutral,HOLD,393.33,391.54,-0.01,-0.46,2.1,0.44347972972972977,Should You Buy Tesla Stock Before Its First Delivery Report of 2027? - Nasd
+2026-12-21,LLY,General,Mild Positive,BUY,1315.0,1314.47,0.4,-0.04,0.15,0.43574293059125957,Why Eli Lilly Stock Looks Risky and a Tough Competitor Seems to Be a Better
+2026-12-21,MSFT,General,Neutral,HOLD,452.15,458.76,-0.01,1.46,1.86,1.47352027027027,Will Microsoft Stock Recover? Its Bounces Say Wait - Trefis
+2026-12-21,AAPL,General,Mild Negative,HOLD,337.76,342.01,-0.11,1.26,-0.46,1.3634093137254901,Apple Stock in 10 Years: Here's the Price I Think It Reaches - The Motley F
+2026-12-21,NVDA,General,Mild Negative,HOLD,141.22,141.44,-0.11,0.16,2.69,0.2614093137254902,Nvidia Stock’s Recovery Is an Uphill Battle - Barron's
+2026-12-21,AMZN,General,Mild Negative,HOLD,264.38,269.62,-0.11,1.98,1.32,2.08740931372549,"If You Had Invested $10,000 in Amazon Stock 20 Years Ago, Here's How Much Y"
+2026-12-21,TSLA,General,Mild Positive,BUY,393.33,391.54,0.4,-0.46,2.1,0.8507429305912596,"Cathie Wood’s Ark Invest Predicts Tesla Stock Will Soar 1,031% by 2031. Tim"
+2026-12-21,LLY,General,Neutral,HOLD,1315.0,1314.47,-0.01,-0.04,0.15,0.028479729729729755,How Much Eli Lilly Stock Should You Own Now? - Trefis
+2026-12-21,LLY,General,Neutral,HOLD,1315.0,1314.47,-0.01,-0.04,0.15,0.028479729729729755,Eli Lilly (LLY) Is Under Fresh Obesity Drug Price Pressure - Yahoo Finance
+2026-12-21,META,General,Neutral,HOLD,712.46,722.49,-0.01,1.41,1.77,1.41952027027027,Meta Platforms - CME Group
+2026-12-21,META,General,Neutral,HOLD,712.46,722.49,-0.01,1.41,1.77,1.41952027027027,Meta’s new AI video tool sends a signal to Meta stock investors - TheStreet
+2026-12-21,META,General,Neutral,HOLD,712.46,722.49,-0.01,1.41,1.77,1.41952027027027,500 Million Reasons to Buy Meta Platforms Stock Today - Barchart.com
+2026-12-21,NVDA,General,Mild Negative,HOLD,141.22,141.44,-0.11,0.16,2.69,0.2614093137254902,Here's What Nvidia's Stock Price Could Be by the End of 2027 - The Motley F
+2026-12-21,AAPL,General,Mild Positive,BUY,337.76,342.01,0.4,1.26,-0.46,0.8622570694087404,"Prediction: $10,000 Invested in Apple Stock Today Will Be Worth This Much i"
+2026-12-21,AVGO,Earnings,Mild Positive,HOLD,390.33,399.79,-0.13,2.42,0.89,2.556296703296703,Should You Sell Broadcom Stock After a 20% Rally Since Its Earnings Report?
+2026-12-21,NVDA,General,Mild Negative,HOLD,141.22,141.44,-0.11,0.16,2.69,0.2614093137254902,Prediction: Now Is the Time to Buy Nvidia Stock on the Dip - The Motley Foo
+2026-12-21,NVDA,General,Mild Negative,HOLD,141.22,141.44,-0.11,0.16,2.69,0.2614093137254902,3 Things That Will Determine What Happens to Nvidia Stock in 2027 - The Mot
+2026-12-21,NVDA,General,Mild Negative,HOLD,141.22,141.44,-0.11,0.16,2.69,0.2614093137254902,Is Nvidia Stock a Steal at $137 Before 2027? Here's What the Valuation Says
+2026-12-21,NVDA,General,Neutral,HOLD,141.22,141.44,-0.01,0.16,2.69,0.16752027027027025,Nvidia Stock Is Down 48%. Is It a No-Brainer Buy at $125 or a Value Trap? -
+2026-12-21,LLY,General,Mild Negative,HOLD,1315.0,1314.47,-0.11,-0.04,0.15,0.06540931372549019,Is Eli Lilly Still a Buy After Its Huge Run? Here's What I'd Do Before 2027
+2026-12-22,META,General,Mild Negative,HOLD,722.49,732.04,-0.11,1.32,1.03,1.4274093137254902,Meta Stock Has Jumped 11% in 7 Trading Days as Regulators Target Its Big AI
+2026-12-22,META,General,Strong Positive,BUY,722.49,732.04,0.26,1.32,1.03,1.059118918918919,Meta Stock Rides Winning Streak. Why Analyst Says Rising Muse Costs Could B
+2026-12-22,MSFT,General,Neutral,HOLD,458.76,458.91,-0.01,0.03,0.38,0.04452027027027025,What's Going on With Microsoft Stock on Tuesday? - Microsoft (NASDAQ:MSFT) 
+2026-12-22,MSFT,Earnings,Mild Positive,HOLD,458.76,458.91,-0.13,0.03,0.38,0.1652967032967034,"Why Apple Stock Beat Nvidia And Microsoft, And What Comes Next - Trefis"
+2026-12-22,NVDA,General,Mild Positive,BUY,141.44,134.93,0.4,-4.6,-4.62,4.998742930591259,Nvidia Stock Is Getting Hit by New Chip Controls—It’s Not the Only Drag on 
+2026-12-22,NVDA,General,Neutral,HOLD,141.44,134.93,-0.01,-4.6,-4.62,4.59147972972973,Is Nvidia Stock A Buy Right Now? - Trefis
+2026-12-22,AMZN,General,Strong Positive,BUY,269.62,272.83,0.26,1.19,0.44,0.928118918918919,Amazon Is 1 of the Best Large-Cap Growth Stocks to Buy in December and Hold
+2026-12-22,TSLA,General,Neutral,HOLD,391.54,392.16,-0.01,0.16,-1.08,0.16952027027027025,Prediction: These Will Be SpaceX's and Tesla's Stock Prices by Year-End 202
+2026-12-22,TSLA,General,Mild Positive,BUY,391.54,392.16,0.4,0.16,-1.08,0.2377429305912596,Tesla’s Sales Surge in Europe Isn’t Helping the Stock - Barron's
+2026-12-22,MSFT,General,Neutral,HOLD,458.76,458.91,-0.01,0.03,0.38,0.04452027027027025,Microsoft Stock Price Prediction: Could MSFT Reach $700 by 2028? - Yahoo Fi
+2026-12-22,AVGO,General,Mild Positive,BUY,399.79,388.94,0.4,-2.71,-3.67,3.1097429305912594,Nvidia vs. Broadcom: Which Artificial Intelligence (AI) Chip Stock Is the B
+2026-12-22,JPM,General,Strong Positive,BUY,305.93,307.5,0.26,0.51,0.16,0.25011891891891885,JPMorgan Chase Series GG Preferreds: Attractive Income From A Strong Credit
+2026-12-22,LLY,General,Strong Positive,BUY,1314.47,1321.72,0.26,0.55,1.4,0.2891189189189189,Eli Lilly Is Nearly a $1.2 Trillion Company. Its Biggest Growth Opportunity
+2026-12-22,AAPL,Earnings,Mild Positive,HOLD,342.01,341.54,-0.13,-0.14,0.88,0.004703296703296611,"Why Apple Stock Beat Nvidia And Microsoft, And What Comes Next - Trefis"
+2026-12-22,LLY,Earnings,Mild Positive,HOLD,1314.47,1321.72,-0.13,0.55,1.4,0.6842967032967034,Novo Nordisk Stock at 11 Times Earnings vs. Eli Lilly at 43: Which Is the B
+2026-12-22,JPM,General,Mild Positive,BUY,305.93,307.5,0.4,0.51,0.16,0.11725706940874042,"Top Analyst Reports for JPMorgan Chase, Palantir & Caterpillar - Yahoo Fina"
+2026-12-22,JPM,General,Neutral,HOLD,305.93,307.5,-0.01,0.51,0.16,0.5245202702702703,JPMorgan Chase (JPM) Stock Still Looks Reasonable Despite Its 119% Run - Ya
+2026-12-22,JPM,General,Strong Positive,BUY,305.93,307.5,0.26,0.51,0.16,0.25011891891891885,JPM & BAC Get Capital Relief: Can Shareholder Returns Improve? - Yahoo Fina
+2026-12-22,AAPL,General,Neutral,HOLD,342.01,341.54,-0.01,-0.14,0.88,0.12547972972972976,What's Going On With Apple Stock Tuesday? - Benzinga
+2026-12-22,TSLA,General,Neutral,HOLD,391.54,392.16,-0.01,0.16,-1.08,0.16952027027027025,$500 a Month in Tesla Stock Starting in January: Here's What It Could Grow 
+2026-12-22,MSFT,General,Mild Positive,BUY,458.76,458.91,0.4,0.03,0.38,0.3627429305912596,Is Microsoft Stock a Buy After Its Best 4-Day Run Since August? - The Motle
+2026-12-22,MSFT,General,Strong Positive,BUY,458.76,458.91,0.26,0.03,0.38,0.22988108108108116,"Ranking the Best ""Magnificent Seven"" Stocks to Buy for 2027. Here's My No. "
+2026-12-22,AVGO,General,Neutral,HOLD,399.79,388.94,-0.01,-2.71,-3.67,2.70247972972973,Broadcom Stock Falls About 4% After 331-0 House Vote on China Chip Curbs: W
+2026-12-23,GOOGL,General,Mild Positive,BUY,289.92,289.42,0.4,-0.17,-0.08,0.5677429305912596,"6 AI Stocks to Buy for 2027, According to Citi: Amazon, Alphabet, Meta, 3 S"
+2026-12-23,LLY,Earnings,Neutral,HOLD,1321.72,1329.23,-0.45,0.57,0.58,1.0166146788990824,How Eli Lilly (LLY) Grew Revenue 39% as Drug Prices Fell 15% - Yahoo Financ
+2026-12-23,GOOGL,General,Mild Positive,BUY,289.92,289.42,0.4,-0.17,-0.08,0.5677429305912596,Alphabet Stock Is Back Near GF Value After a 10.5% Four-Day Rally - Yahoo F
+2026-12-23,GOOGL,General,Neutral,HOLD,289.92,289.42,-0.01,-0.17,-0.08,0.16047972972972974,Alphabet Inc Class A - Google
+2026-12-23,GOOGL,General,Mild Positive,BUY,289.92,289.42,0.4,-0.17,-0.08,0.5677429305912596,Amazon vs. Alphabet: Which Is the Better AI Cloud Stock to Own for the Next
+2026-12-23,LLY,General,Neutral,HOLD,1321.72,1329.23,-0.01,0.57,0.58,0.5795202702702702,Here is What to Know Beyond Why Eli Lilly and Company (LLY) is a Trending S
+2026-12-23,NVDA,General,Mild Negative,HOLD,134.93,140.81,-0.11,4.36,-0.76,4.4634093137254895,"Nvidia Stock Is Doing Something for Only the 7th Time in History, and It Si"
+2026-12-23,LLY,General,Strong Negative,AVOID,1321.72,1329.23,-1.62,0.57,0.58,2.189771084337349,"What Eli Lilly’s Worst Falls Did to $500,000 - Trefis"
+2026-12-23,GOOGL,General,Strong Negative,AVOID,289.92,289.42,-1.62,-0.17,-0.08,1.449771084337349,"1 Unstoppable Stock to Buy Before It Joins Apple, Nvidia, Alphabet, and Mic"
+2026-12-23,MSFT,General,Strong Positive,BUY,458.91,460.21,0.26,0.28,-0.07,0.020118918918918816,A Rare Beatdown for Microsoft Stock Presents a Huge Contrarian Opportunity 
+2026-12-23,LLY,General,Mild Positive,BUY,1321.72,1329.23,0.4,0.57,0.58,0.17225706940874036,Eli Lilly: The Market Is Getting Harder To Convince (LLY) - Seeking Alpha
+2026-12-23,LLY,General,Neutral,HOLD,1321.72,1329.23,-0.01,0.57,0.58,0.5795202702702702,Eli Lilly Stock Price Forecast. Should You Buy LLY? - StockInvest.us
+2026-12-23,NVDA,General,Neutral,HOLD,134.93,140.81,-0.01,4.36,-0.76,4.36952027027027,What To Watch Before Buying Nvidia Stock In 2027 - Forbes
+2026-12-23,AAPL,General,Neutral,HOLD,341.54,342.43,-0.01,0.26,0.27,0.27252027027027026,What Could Send Apple Stock Higher? - Trefis
+2026-12-23,AAPL,General,Strong Positive,BUY,341.54,342.43,0.26,0.26,0.27,0.0018810810810811485,"Apple Is on Track to Be the Best ""Magnificent Seven"" Stock of 2026. History"
+2026-12-23,AAPL,General,Strong Positive,BUY,341.54,342.43,0.26,0.26,0.27,0.0018810810810811485,"Ranking the Best ""Magnificent Seven"" Stocks to Buy for 2027. Here's My No. "
+2026-12-23,AAPL,General,Mild Positive,BUY,341.54,342.43,0.4,0.26,0.27,0.13474293059125958,How to Play Apple Stock Before the iPhone Turns 20 - Yahoo Finance
+2026-12-23,AAPL,General,Mild Negative,HOLD,341.54,342.43,-0.11,0.26,0.27,0.3664093137254902,"1 Unstoppable Stock to Buy Before It Joins Apple, Nvidia, Alphabet, and Mic"
+2026-12-23,AAPL,General,Mild Positive,BUY,341.54,342.43,0.4,0.26,0.27,0.13474293059125958,Apple vs. Broadcom: Which Stock Is a Better Buy for 2027? - Nasdaq
+2026-12-23,MSFT,General,Neutral,HOLD,458.91,460.21,-0.01,0.28,-0.07,0.2945202702702702,Are You Overpaying For Microsoft Stock Versus Its Rivals? - Trefis
+2026-12-23,MSFT,General,Neutral,HOLD,458.91,460.21,-0.01,0.28,-0.07,0.2945202702702702,Microsoft: OpenAI's Problem Is Your Opportunity (NASDAQ:MSFT) - Seeking Alp
+2026-12-23,NVDA,Management Change,Mild Positive,HOLD,134.93,140.81,-1.05,4.36,-0.76,5.406499999999999,Prediction: Nvidia Stock Will Skyrocket in 2027 Thanks to This Incredible N
+2026-12-23,AMZN,General,Mild Positive,BUY,272.83,273.24,0.4,0.15,0.1,0.2457429305912596,"Amazon Stock's 2027 Debates Focus On Agentic Shopping, AI Spending - Invest"
+2026-12-23,LLY,General,Neutral,HOLD,1321.72,1329.23,-0.01,0.57,0.58,0.5795202702702702,"Lilly, Pfizer, and Amgen eyeing GLP-1 headliners in 2027 (LLY) - Seeking Al"
+2026-12-23,TSLA,General,Neutral,HOLD,392.16,394.02,-0.01,0.47,-0.13,0.4855202702702702,Is Tesla stock drawing the attention of more traders and investors? - Tifto
+2026-12-23,TSLA,Earnings,Strong Negative,AVOID,392.16,394.02,-2.85,0.47,-0.13,3.3200909090909088,Elon Musk Says Tesla Went From Zero to 2 Million Cars a Year. But Is the St
+2026-12-23,JPM,General,Neutral,HOLD,307.5,308.99,-0.01,0.48,0.33,0.49652027027027024,Jpmorgan Chase Stock Price Forecast. Should You Buy JPM? - StockInvest.us
+2026-12-23,TSLA,General,Neutral,HOLD,392.16,394.02,-0.01,0.47,-0.13,0.4855202702702702,"Tesla Stock Quotes, Company News And Chart Analysis - Investor's Business D"
+2026-12-23,JPM,General,Mild Negative,HOLD,307.5,308.99,-0.11,0.48,0.33,0.5904093137254902,JPMorgan's death cross arrives just as shares bounce (JPM) - Seeking Alpha
+2026-12-23,JPM,General,Mild Positive,BUY,307.5,308.99,0.4,0.48,0.33,0.0892570694087404,JPMorgan Chase & Co. (JPM) is Attracting Investor Attention: Here is What Y
+2026-12-23,JPM,General,Neutral,HOLD,307.5,308.99,-0.01,0.48,0.33,0.49652027027027024,JPMorgan Chase & Co. (JPMPRE) Interactive Stock Chart - Yahoo Finance - Yah
+2026-12-23,META,General,Neutral,HOLD,732.04,730.22,-0.01,-0.25,0.41,0.23747972972972975,Morgan Stanley ties Meta stock’s 2027 test to an AT&T bond gap - Yahoo Fina
+2026-12-23,META,General,Mild Positive,BUY,732.04,730.22,0.4,-0.25,0.41,0.6447429305912595,"6 AI Stocks to Buy for 2027, According to Citi: Amazon, Alphabet, Meta, 3 S"
+2026-12-23,JPM,General,Mild Positive,BUY,307.5,308.99,0.4,0.48,0.33,0.0892570694087404,JPMorgan Stock Down 4.6% YTD: Is It Worth Buying for 2027? - TradingView
+2026-12-23,JPM,General,Neutral,HOLD,307.5,308.99,-0.01,0.48,0.33,0.49652027027027024,"JPM Jan 2027 345.000 call (JPM270122C00345000) Stock Price, News, Quote & H"
+2026-12-23,JPM,General,Neutral,HOLD,307.5,308.99,-0.01,0.48,0.33,0.49652027027027024,"JPM Jan 2027 380.000 call (JPM270122C00380000) Stock Price, News, Quote & H"
+2026-12-23,AMZN,General,Mild Negative,HOLD,272.83,273.24,-0.11,0.15,0.1,0.2554093137254902,3 Reasons to Buy Amazon Stock Like There's No Tomorrow - The Motley Fool
+2026-12-23,AMZN,General,Neutral,HOLD,272.83,273.24,-0.01,0.15,0.1,0.16152027027027024,What’s The One Risk Amazon Stock Investors Should Know? - Trefis
+2026-12-23,META,General,Neutral,HOLD,732.04,730.22,-0.01,-0.25,0.41,0.23747972972972975,"Price Prediction: Meta Stock Could Hit $1,000 on This Date - 24/7 Wall St."
+2026-12-23,AVGO,Analyst Rating,Mild Positive,HOLD,388.94,399.65,-0.51,2.75,-0.93,3.2638125,Broadcom Stock Fell on Chip Export Curbs. Why It Just Got Upgraded to Buy. 
+2026-12-23,AVGO,General,Strong Positive,BUY,388.94,399.65,0.26,2.75,-0.93,2.491118918918919,Morgan Stanley sends strong signal to Broadcom stock investors - TheStreet
+2026-12-24,AVGO,General,Mild Positive,BUY,399.65,398.38,0.4,-0.32,0.09,0.7137429305912596,Morgan Stanley Cheers Broadcom’s Jalapeño Chip. AVGO Stock Has Spicy Potent
+2026-12-24,AVGO,General,Neutral,HOLD,399.65,398.38,-0.01,-0.32,0.09,0.30647972972972976,Michael Burry Has a Bullish Message for Broadcom Stock Fans - Yahoo Finance
+2026-12-24,AAPL,General,Mild Positive,BUY,342.43,345.67,0.4,0.95,0.34,0.5502570694087403,"Yorkville Ives Keeps $400 Apple Stock Target, Sees $75 a Share in AI - Trad"
+2026-12-24,LLY,General,Neutral,HOLD,1329.23,1349.81,-0.01,1.55,0.36,1.5595202702702702,Beyond Obesity: How Eli Lilly’s $30B-Plus Acquisition Spree Is Reshaping It
+2026-12-24,AVGO,General,Mild Negative,HOLD,399.65,398.38,-0.11,-0.32,0.09,0.21259068627450983,Not Nvidia. Not Broadcom. Here’s My Top AI Chip Stock to Buy Ahead of 2027 
+2026-12-24,JPM,General,Neutral,HOLD,308.99,311.5,-0.01,0.81,0.52,0.8235202702702703,JPMorgan Chase's Preferred Stock Series EE Yield Pushes Past 7% - Nasdaq
+2026-12-24,AVGO,General,Neutral,HOLD,399.65,398.38,-0.01,-0.32,0.09,0.30647972972972976,Michael Burry Bets Big on Broadcom Stock After Rival Exit - Yahoo Finance
+2026-12-24,AAPL,General,Strong Negative,AVOID,342.43,345.67,-1.62,0.95,0.34,2.567771084337349,Nvidia's Jensen Huang lost the crown as Apple's boring business keeps print
+2026-12-24,AVGO,General,Mild Negative,HOLD,399.65,398.38,-0.11,-0.32,0.09,0.21259068627450983,Here's the Broadcom Stock Price I Expect in 2 Years - The Motley Fool
+2026-12-24,LLY,General,Mild Positive,BUY,1329.23,1349.81,0.4,1.55,0.36,1.1522570694087404,"Truist Sees Eli Lilly Stock Reaching $1,708 After 15 Deals in 2026 - GuruFo"
+2026-12-24,AVGO,General,Mild Positive,BUY,399.65,398.38,0.4,-0.32,0.09,0.7137429305912596,Michael Burry is betting on this top chip stock as he sees Nvidia’s reign f
+2026-12-24,JPM,General,Neutral,HOLD,308.99,311.5,-0.01,0.81,0.52,0.8235202702702703,"JPM Dec 2026 297.500 call (JPM261231C00297500) Stock Price, News, Quote & H"
+2026-12-24,JPM,Analyst Rating,Mild Positive,HOLD,308.99,311.5,-0.51,0.81,0.52,1.3218125,JPMorgan Chase & Co. (JPM) Stock Forecast and Price Target 2026 $JPM - Mark
+2026-12-24,AAPL,General,Mild Positive,BUY,342.43,345.67,0.4,0.95,0.34,0.5502570694087403,Apple Stock Forecast: Top Analyst Calls AAPL the ‘Toll Collector on the AI 
+2026-12-24,AVGO,General,Strong Positive,BUY,399.65,398.38,0.26,-0.32,0.09,0.5808810810810812,"Michael Burry buys Broadcom, says it is ‘natural winner as Nvidia’s reign f"
+2026-12-24,AAPL,General,Mild Positive,BUY,342.43,345.67,0.4,0.95,0.34,0.5502570694087403,"Apple Eyes AI Advancements, Smart Glasses In 2027 - Investor's Business Dai"
+2026-12-24,JPM,General,Neutral,HOLD,308.99,311.5,-0.01,0.81,0.52,0.8235202702702703,0P0000ZA4P Purchase Info | Investment Information for JPM Taiwan C dist USD
+2026-12-24,LLY,General,Neutral,HOLD,1329.23,1349.81,-0.01,1.55,0.36,1.5595202702702702,What Could Still Lift Eli Lilly Stock? - Trefis
+2026-12-24,AAPL,General,Neutral,HOLD,342.43,345.67,-0.01,0.95,0.34,0.9575202702702702,What's Going On With Apple Stock Thursday? - Benzinga
+2026-12-24,TSLA,Management Change,Neutral,HOLD,394.02,393.52,-0.94,-0.13,1.33,0.8137692307692308,Robinhood Plots a Tesla-Style Payout—How Many Billions the CEO Could Get - 
+2026-12-24,AAPL,General,Neutral,HOLD,342.43,345.67,-0.01,0.95,0.34,0.9575202702702702,What Apple’s Stock Ascendancy Signals for AI Devices - The Information
+2026-12-24,AAPL,General,Neutral,HOLD,342.43,345.67,-0.01,0.95,0.34,0.9575202702702702,Apple Futures - CME Group
+2026-12-24,JPM,General,Neutral,HOLD,308.99,311.5,-0.01,0.81,0.52,0.8235202702702703,JPM Dec 2026 277.500 put (JPM261224P00277500) interactive stock chart - Yah
+2026-12-24,AVGO,General,Strong Positive,BUY,399.65,398.38,0.26,-0.32,0.09,0.5808810810810812,Broadcom Seen As 'Winner' In AI Race With Nvidia - Investor's Business Dail
+2026-12-24,MSFT,General,Neutral,HOLD,460.21,466.63,-0.01,1.4,1.1,1.4065202702702702,What's Going On With Microsoft Stock Thursday? - Benzinga
+2026-12-24,TSLA,General,Mild Positive,BUY,394.02,393.52,0.4,-0.13,1.33,0.5227429305912596,Should You Pay $400 for a Share of Tesla Before 2027? - Nasdaq
+2026-12-24,MSFT,General,Strong Positive,BUY,460.21,466.63,0.26,1.4,1.1,1.132118918918919,This Magnificent Seven Stock Could Surprise Wall Street in 2027 - 24/7 Wall
+2026-12-24,NVDA,General,Strong Negative,AVOID,140.81,141.83,-1.62,0.72,-0.56,2.3457710843373487,Here's the Price at Which Nvidia Stock Becomes a Screaming Buy for 2027 - T
+2026-12-24,NVDA,General,Neutral,HOLD,140.81,141.83,-0.01,0.72,-0.56,0.7355202702702702,"Could a $10,000 Investment in Nvidia Set You Up for Life? - Yahoo Finance"
+2026-12-24,NVDA,Earnings,Neutral,HOLD,140.81,141.83,-0.45,0.72,-0.56,1.1726146788990826,Nvidia Could Be The Mag 9's Best-Performing Stock In H1 2027 — Gene Munster
+2026-12-24,AMZN,Earnings,Strong Positive,BUY,273.24,274.21,1.78,0.35,0.52,1.4234461538461538,Amazon.com (AMZN) Shares Rose Even As Profit Fell - Yahoo Finance
+2026-12-24,AMZN,General,Mild Positive,BUY,273.24,274.21,0.4,0.35,0.52,0.04074293059125961,"If You Invest $1,000 in Amazon Stock Right Now, Here's What It Could Be Wor"
+2026-12-24,GOOGL,General,Mild Negative,HOLD,289.42,292.91,-0.11,1.21,0.72,1.31140931372549,Prediction: These Will Be Amazon's and Alphabet's Stock Prices by Year-End 
+2026-12-24,GOOGL,General,Neutral,HOLD,289.42,292.91,-0.01,1.21,0.72,1.21752027027027,1 Number Tells Me Alphabet's Stock Has Never Been This Cheap Before. But Th
+2026-12-24,AMZN,General,Strong Positive,BUY,273.24,274.21,0.26,0.35,0.52,0.09211891891891882,Is Now a Good Time to Buy Amazon Stock? - Yahoo Finance
+2026-12-24,AMZN,General,Mild Positive,BUY,273.24,274.21,0.4,0.35,0.52,0.04074293059125961,"$10,000 in Amazon Stock vs. $10,000 in MELI: Which Could Be Worth More by 2"
+2026-12-24,AMZN,General,Mild Negative,HOLD,273.24,274.21,-0.11,0.35,0.52,0.46040931372549015,Prediction: These Will Be Amazon's and Alphabet's Stock Prices by Year-End 
+2026-12-24,GOOGL,General,Neutral,HOLD,289.42,292.91,-0.01,1.21,0.72,1.21752027027027,Not Nvidia. Not Alphabet. Why Micron May Be the Cheapest Artificial Intelli
+2026-12-24,AMZN,General,Mild Positive,BUY,273.24,274.21,0.4,0.35,0.52,0.04074293059125961,Amazon Stock vs. New York City's New Delivery Law: What Investors Need to K
+2026-12-24,GOOGL,General,Mild Negative,HOLD,289.42,292.91,-0.11,1.21,0.72,1.31140931372549,I Own Nvidia and Alphabet. Here's What It Would Take for Me to Buy Microsof
+2026-12-24,AMZN,General,Neutral,HOLD,273.24,274.21,-0.01,0.35,0.52,0.36652027027027023,"Prediction: Here's What a $1,000 Investment in Amazon Could Be Worth by 203"
+2026-12-24,NVDA,General,Mild Negative,HOLD,140.81,141.83,-0.11,0.72,-0.56,0.8294093137254902,Could Nvidia Stock Really Fall to $62 a Share? - The Motley Fool
+2026-12-24,AMZN,General,Mild Positive,BUY,273.24,274.21,0.4,0.35,0.52,0.04074293059125961,Own Amazon For Anthropic? Its Stock Has Paid Little - Trefis
+2026-12-24,META,General,Strong Positive,BUY,730.22,736.89,0.26,0.91,0.21,0.6501189189189189,Meta Stock Is Having Its Best December Since 2013 - Yahoo Finance
+2026-12-24,MSFT,General,Neutral,HOLD,460.21,466.63,-0.01,1.4,1.1,1.4065202702702702,Microsoft Stock Leads This AI Trade as Foreign Money Returns to US Tech - Y
+2026-12-24,TSLA,General,Neutral,HOLD,394.02,393.52,-0.01,-0.13,1.33,0.11547972972972975,A Major Breakthrough Could Change the Future of Tesla Stock - 24/7 Wall St.
+2026-12-24,MSFT,General,Mild Positive,BUY,460.21,466.63,0.4,1.4,1.1,0.9992570694087404,SSNC vs. MSFT: Which Stock Should Value Investors Buy Now? - Yahoo Finance
+2026-12-24,MSFT,General,Strong Positive,BUY,460.21,466.63,0.26,1.4,1.1,1.132118918918919,Microsoft Stock Climbs 9.0% On A 6-Day Winning Streak - Trefis
+2026-12-24,TSLA,General,Mild Positive,BUY,394.02,393.52,0.4,-0.13,1.33,0.5227429305912596,Tesla Stock Is Up on Christmas Eve. Why December 2026 Still Broke a Winning
+2026-12-24,TSLA,General,Mild Negative,HOLD,394.02,393.52,-0.11,-0.13,1.33,0.021590686274509815,Prediction: Tesla Stock Finishes 2027 Near This Level - The Motley Fool
+2026-12-24,MSFT,General,Mild Negative,HOLD,460.21,466.63,-0.11,1.4,1.1,1.5004093137254901,I Own Nvidia and Alphabet. Here's What It Would Take for Me to Buy Microsof
+2026-12-24,MSFT,General,Mild Negative,HOLD,460.21,466.63,-0.11,1.4,1.1,1.5004093137254901,Microsoft Has More Demand Than It Can Supply - Yahoo Finance
+2026-12-24,META,General,Mild Positive,BUY,730.22,736.89,0.4,0.91,0.21,0.5172570694087404,Meta Platforms (META) Shares Soared Following Launch of Consumer AI Agent M
+2026-12-24,META,General,Neutral,HOLD,730.22,736.89,-0.01,0.91,0.21,0.9245202702702703,What Is Options Market Telling Us About Meta Stock? - Yahoo Finance
+2026-12-24,META,General,Neutral,HOLD,730.22,736.89,-0.01,0.91,0.21,0.9245202702702703,"Meta Platforms (META) Stock Price: Pre-Market, Overnight & 24/7 - CoinGlass"
+2026-12-24,META,General,Mild Positive,BUY,730.22,736.89,0.4,0.91,0.21,0.5172570694087404,Christmas Eve rally lifts our stocks — and why we’re not sweating Meta’s gl
+2026-12-24,META,General,Mild Negative,HOLD,730.22,736.89,-0.11,0.91,0.21,1.0184093137254902,Meta Stock Continues to Climb Despite Dutch Smart Glasses Ruling - Benzinga
+2026-12-24,META,General,Strong Positive,BUY,730.22,736.89,0.26,0.91,0.21,0.6501189189189189,Why Is Meta Stock Up? 5 Straight Gains Despite a Target Cut - FinanceFeeds
+2026-12-24,AVGO,Management Change,Neutral,HOLD,399.65,398.38,-0.94,-0.32,0.09,0.6227692307692307,Broadcom CEO Hock Tan Sells $17 Million of AVGO Stock Near $400 - Yahoo Fin

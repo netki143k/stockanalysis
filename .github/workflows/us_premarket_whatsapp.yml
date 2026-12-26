@@ -1,0 +1,45 @@
+name: US Pre-Market WhatsApp Report
+
+on:
+  schedule:
+    # 13:45 UTC = 08:45 EST / 09:45 EDT (weekday mornings, before/at US market open)
+    - cron: "45 13 * * 1-5"
+  workflow_dispatch:
+
+jobs:
+  us-premarket:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Ensure US learned rules exist
+        run: |
+          if [ ! -f data_us/learned_rules.json ]; then
+            python us_phase1_learn_rules.py --universe us_watchlist_sample.csv --days 365 --sleep 0.2 --min-samples 3
+          fi
+
+      - name: Run US Phase 2 Pre-Market Analysis
+        run: python us_phase2_premarket_score.py --watchlist us_watchlist_sample.csv --rules data_us/learned_rules.json --hours 24 --sleep 0.2
+
+      - name: Send US Report to WhatsApp
+        env:
+          CALLMEBOT_PHONE: ${{ secrets.CALLMEBOT_PHONE }}
+          CALLMEBOT_APIKEY: ${{ secrets.CALLMEBOT_APIKEY }}
+        run: python us_send_whatsapp.py
+
+      - name: Commit daily US report to repo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data_us/
+          git diff --cached --quiet || git commit -m "chore: daily US pre-market report"
+          git push

@@ -209,6 +209,8 @@ def compute_price_effects(
                     abn_3d = ret_3d - ((b3 - b_prev) / b_prev * 100.0)
 
     return {
+        "prev_day_close": round(prev_close, 2),
+        "day0_close": round(close0, 2),
         "gap_pct": round(gap_pct, 3),
         "ret_1d_pct": round(ret_1d, 3),
         "abn_1d_pct": round(abn_1d, 3),
