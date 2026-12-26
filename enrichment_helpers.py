@@ -47,10 +47,17 @@ def build_llm_enrichment_context(docs_dir: Path = Path("docs"), top_k: int = 25)
             rot = block.get("rotation", "NEUTRAL")
             avg1m = block.get("avg_1m_pct", 0.0)
             secs = block.get("sectors") or []
-            sec_str = ", ".join(
-                f"{s['sector']} (1D {s['day_pct']:+.1f}%, 1M {s['ret_1m_pct']:+.1f}%)"
-                for s in secs
-            )
+            sec_bits = []
+            for s in secs:
+                if not isinstance(s, dict):
+                    continue
+                sname = s.get("sector") or s.get("name") or s.get("ticker") or "Unknown"
+                d1 = s.get("day_pct") if s.get("day_pct") is not None else s.get("ret_1d_pct", s.get("1d_pct", s.get("chg_1d_pct")))
+                m1 = s.get("ret_1m_pct") if s.get("ret_1m_pct") is not None else s.get("1m_pct", s.get("chg_1m_pct"))
+                d1_s = f"{float(d1):+.1f}%" if d1 is not None else "n/a"
+                m1_s = f"{float(m1):+.1f}%" if m1 is not None else "n/a"
+                sec_bits.append(f"{sname} (1D {d1_s}, 1M {m1_s})")
+            sec_str = ", ".join(sec_bits)
             lines.append(f"[{label}] Rotation: {rot} | AvgSector1M: {avg1m:+.1f}% | Sectors: {sec_str}")
 
     # 2. All 7-Dimension Enriched Metrics (India + US, Top K each)
@@ -567,10 +574,17 @@ def format_sector_heatmap_text(docs_dir: Path = Path("docs")) -> str:
         block = hm.get(key) or {}
         rot = block.get("rotation", "NEUTRAL")
         secs = block.get("sectors") or []
-        sec_str = ", ".join(
-            f"{s.get('sector','')} (1D {s.get('day_pct',0):+.1f}%, 1M {s.get('ret_1m_pct',0):+.1f}%)"
-            for s in secs
-        )
+        sec_bits = []
+        for s in secs:
+            if not isinstance(s, dict):
+                continue
+            sname = s.get("sector") or s.get("name") or s.get("ticker") or ""
+            d1 = s.get("day_pct") if s.get("day_pct") is not None else s.get("ret_1d_pct", s.get("1d_pct", s.get("chg_1d_pct")))
+            m1 = s.get("ret_1m_pct") if s.get("ret_1m_pct") is not None else s.get("1m_pct", s.get("chg_1m_pct"))
+            d1_s = f"{float(d1):+.1f}%" if d1 is not None else "n/a"
+            m1_s = f"{float(m1):+.1f}%" if m1 is not None else "n/a"
+            sec_bits.append(f"{sname} (1D {d1_s}, 1M {m1_s})")
+        sec_str = ", ".join(sec_bits)
         lines.append(f"[{label}] Rotation: {rot} | {sec_str}")
     return "\n".join(lines)
 
