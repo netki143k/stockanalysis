@@ -1,0 +1,23 @@
+{
+  "updated_utc": "2026-12-26T20:18:32.822914+00:00",
+  "markets": {
+    "india": {
+      "captured": 0,
+      "graded": 0,
+      "buy_count": 0,
+      "buy_net_win_rate_pct": null,
+      "buy_avg_net_pct": null,
+      "buy_avg_excess_pct": null,
+      "mae_pct": null
+    },
+    "us": {
+      "captured": 0,
+      "graded": 0,
+      "buy_count": 0,
+      "buy_net_win_rate_pct": null,
+      "buy_avg_net_pct": null,
+      "buy_avg_excess_pct": null,
+      "mae_pct": null
+    }
+  }
+}
