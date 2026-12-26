@@ -1,0 +1,119 @@
+{
+  "date": "2026-12-26",
+  "model": "gemini-3.5-flash-lite",
+  "updated_utc": "2026-12-26 17:26 UTC",
+  "scanned_headlines": 200,
+  "india_rules_count": 40,
+  "us_rules_count": 36,
+  "top10": [
+    {
+      "rank": 1,
+      "market": "India",
+      "symbol": "ETERNAL.NS",
+      "impact": "BULLISH",
+      "score": 85,
+      "catalyst": "Order Win / Capex",
+      "headline": "Merry Christmas for Zomato-parent Eternal as daily order value tops Rs 500 crore",
+      "why_it_matters": "Matches the 'Order Win / Capex | Strong Positive' rule with robust momentum (trend=UP, RSI=72.3). Despite a defensive India regime, this high-conviction order milestone easily clears the raised threshold.",
+      "url": ""
+    },
+    {
+      "rank": 2,
+      "market": "US",
+      "symbol": "APP",
+      "impact": "BULLISH",
+      "score": 88,
+      "catalyst": "Earnings Beat",
+      "headline": "AppLovin\u2019s 80%-Plus Margins on 55% Growth Mean \u201c$7 Billion of Aggregate Profit Annually and Growing.\u201d Time to Buy?",
+      "why_it_matters": "Aligns with the 'Earnings | Strong Positive' historical rule under a RISK-ON US regime. Backed by an aggressive uptrend (RSI=88.5) and stellar fundamental growth metrics.",
+      "url": ""
+    },
+    {
+      "rank": 3,
+      "market": "US",
+      "symbol": "PANW",
+      "impact": "BULLISH",
+      "score": 82,
+      "catalyst": "Earnings Beat",
+      "headline": "Sales, Earnings Gains Push Palo Alto Shares Higher \u2013 Up 170% YTD",
+      "why_it_matters": "Strong alignment with the 'Earnings | Strong Positive' rule combined with a healthy technical setup (trend=UP, RSI=62.1) in a supportive RISK-ON US market environment.",
+      "url": ""
+    },
+    {
+      "rank": 4,
+      "market": "India",
+      "symbol": "TITAN.NS",
+      "impact": "BULLISH",
+      "score": 75,
+      "catalyst": "Rule Match + Uptrend",
+      "headline": "Share Market News: Nifty 50 Outlook & Prediction - Liquide Blog",
+      "why_it_matters": "Matches the 'General | Strong Positive' rule with a solid uptrend and healthy RSI (62.6), demonstrating strong relative resilience in a RISK-OFF defensive India regime.",
+      "url": ""
+    },
+    {
+      "rank": 5,
+      "market": "US",
+      "symbol": "DIS",
+      "impact": "BULLISH",
+      "score": 79,
+      "catalyst": "Rule Match + Uptrend",
+      "headline": "Wall Street Loves Disney Again. History Shows What Happens After Blockbuster Rallies.",
+      "why_it_matters": "Benefits from positive market sentiment matching general bullish historical rules, supported by a strong technical trend and RSI of 68.1 under US RISK-ON conditions.",
+      "url": ""
+    },
+    {
+      "rank": 6,
+      "market": "India",
+      "symbol": "TRENT.NS",
+      "impact": "BULLISH",
+      "score": 72,
+      "catalyst": "Rule Match + Uptrend",
+      "headline": "Share Market News: Nifty 50 Outlook & Prediction - Liquide Blog",
+      "why_it_matters": "Matches the 'General | Strong Positive' historical rule with a confirmed upward price trend, making it one of the better-positioned retail plays despite broader market headwinds.",
+      "url": ""
+    },
+    {
+      "rank": 7,
+      "market": "US",
+      "symbol": "AMZN",
+      "impact": "BULLISH",
+      "score": 77,
+      "catalyst": "Rule Match + Uptrend",
+      "headline": "Amazon: Accelerating AWS Growth, Custom Silicon, Improving Retail Margins, And An Attractive Valuation",
+      "why_it_matters": "Taps into strong general positive historical rules with accelerated cloud growth catalysts, an established uptrend, and favorable RSI (72.0) in the US market.",
+      "url": ""
+    },
+    {
+      "rank": 8,
+      "market": "India",
+      "symbol": "POWERGRID.NS",
+      "impact": "BULLISH",
+      "score": 70,
+      "catalyst": "Rule Match + Uptrend",
+      "headline": "Share Market News: Nifty 50 Outlook & Prediction - Liquide Blog",
+      "why_it_matters": "Fits the defensive requirements of the Indian RISK-OFF regime, matching positive general rules with stable uptrend alignment and moderate RSI (59.2).",
+      "url": ""
+    },
+    {
+      "rank": 9,
+      "market": "US",
+      "symbol": "SCHW",
+      "impact": "BULLISH",
+      "score": 74,
+      "catalyst": "Earnings Beat",
+      "headline": "Charles Schwab Stock And 2 US Financials With Earnings Tied to Interest Rates",
+      "why_it_matters": "Aligns with historical earnings-positive patterns, supported by an established upward trend and strong momentum (RSI=66.5) in a RISK-ON US framework.",
+      "url": ""
+    },
+    {
+      "rank": 10,
+      "market": "US",
+      "symbol": "INTC",
+      "impact": "BEARISH",
+      "score": 40,
+      "catalyst": "Earnings / Regulatory Risk",
+      "headline": "Intel Stock Is Having Its Worst Quarter Since at Least 1980 - 24/7 Wall St.",
+      "why_it_matters": "Selected as a top Avoid warning due to severe fundamental weakness, negative sentiment, and historical earnings misses under downward trend pressure."
+    }
+  ]
+}
