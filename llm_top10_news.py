@@ -1,0 +1,225 @@
+"""
+LLM Full-Universe Analyst — Reads ALL 100 India (NSE) + ALL 100 US stocks' latest news
+ALONGSIDE your learned rulebooks (data/learned_rules.json & data_us/learned_rules.json)
+and Market Regime, then asks Gemini (via GEMINI_API_KEY) to suggest the Top 10 picks.
+
+Usage:
+  set GEMINI_API_KEY=your_key_here
+  python llm_top10_news.py
+  python llm_top10_news.py --date 2026-12-26
+"""
+
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import json
+import os
+import re
+from pathlib import Path
+from typing import Dict, List, Optional
+
+import pandas as pd
+import requests
+
+IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
+GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
+
+
+def find_report(folder: Path, target_date: dt.date) -> Optional[Path]:
+    exact = folder / f"premarket_report_{target_date.isoformat()}.csv"
+    if exact.exists():
+        return exact
+    reports = sorted(folder.glob("premarket_report_*.csv"))
+    return reports[-1] if reports else None
+
+
+def load_json(path: Path, default):
+    if not path.exists():
+        return default
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except Exception:
+        return default
+
+
+def summarize_rules(rulebook: Dict, max_rules: int = 25) -> str:
+    rules = rulebook.get("rules", [])[:max_rules]
+    if not rules:
+        return "No rules loaded."
+    lines = []
+    for r in rules:
+        lines.append(
+            f"- {r.get('category')} | {r.get('sentiment_bucket')}: "
+            f"avg_1d={r.get('avg_1d_pct'):+.2f}%, win={r.get('win_rate_pct')}%, "
+            f"p75={r.get('p75_1d_pct'):+.2f}%, n={r.get('samples')}"
+        )
+    return "\n".join(lines)
+
+
+def format_all_stocks(report_path: Optional[Path], market: str, currency: str, price_col: str) -> List[str]:
+    if not report_path or not report_path.exists():
+        return []
+    df = pd.read_csv(report_path).sort_values("score", ascending=False)
+    lines = []
+    for _, r in df.iterrows():
+        sym = str(r.get("symbol", "")).strip()
+        sec = str(r.get("sector", ""))
+        score = r.get("score", "")
+        rating = r.get("rating", "")
+        price = r.get(price_col, "")
+        trend = r.get("trend_status", "N/A")
+        rsi = r.get("rsi14", "")
+        sent = r.get("avg_sentiment", "")
+        cat = str(r.get("top_category", "General"))
+        hl = str(r.get("top_headline", "")).strip()
+        if hl.lower() == "nan":
+            hl = "(no fresh headline)"
+        note = str(r.get("filter_note", "")).strip()
+        if note.lower() == "nan":
+            note = ""
+        lines.append(
+            f"[{market}] {sym} ({sec}) | {rating} score={score} | "
+            f"close={currency}{price} trend={trend} rsi={rsi} sent={sent} | "
+            f"cat={cat} {('note=' + note) if note else ''} | headline: {hl}"
+        )
+    return lines
+
+
+def call_gemini(
+    api_key: str,
+    target_date: dt.date,
+    india_lines: List[str],
+    us_lines: List[str],
+    india_rules_txt: str,
+    us_rules_txt: str,
+    india_regime: Dict,
+    us_regime: Dict,
+) -> List[Dict]:
+    prompt = f"""You are a senior equity portfolio manager.
+Date: {target_date.isoformat()}
+
+Below are:
+1) Market Regimes for India (NSE) and US (NYSE/NASDAQ)
+2) Our historical Phase 1 learned rules (category + sentiment -> actual historical 1D move & win rate)
+3) ALL {len(india_lines)} India (NSE) stocks and ALL {len(us_lines)} US stocks with today's score, trend, RSI, rating, and top news headline.
+
+Your job:
+- Cross-check every stock's fresh news against our learned rules, trend status, RSI, and market regime.
+- Ignore noisy listicles, "X vs Y" comparisons, and weak/no-news stocks.
+- Penalize stocks with regulatory/legal/fraud risks or downtrends (trend=DOWN).
+- Select the **Top 10 highest-conviction actionable suggestions** across India and US (ideally ~5 India + ~5 US when strong candidates exist).
+
+Return ONLY a valid JSON array of up to 10 objects with these exact keys:
+- "rank": integer 1 to 10
+- "market": "India" or "US"
+- "symbol": exact ticker symbol
+- "impact": "BULLISH", "BEARISH", or "NEUTRAL" (use BULLISH for Strong Buy/Buy picks, BEARISH for top Avoid warning)
+- "score": integer 0-100 (your final conviction score)
+- "catalyst": short label (e.g. "Earnings Beat", "Order Win", "Rule Match + Uptrend", "Regulatory Risk")
+- "headline": concise summary of the stock's key news
+- "why_it_matters": 1-2 sentences citing the matching learned rule, trend/RSI alignment, and why it makes the Top 10
+- "url": ""
+
+=== INDIA MARKET REGIME ===
+Status: {india_regime.get('status', 'N/A')} | VIX: {india_regime.get('vix')} | Note: {india_regime.get('note', '')}
+
+=== US MARKET REGIME ===
+Status: {us_regime.get('status', 'N/A')} | VIX: {us_regime.get('vix')} | Note: {us_regime.get('note', '')}
+
+=== INDIA LEARNED RULES ===
+{india_rules_txt}
+
+=== US LEARNED RULES ===
+{us_rules_txt}
+
+=== ALL INDIA STOCKS ({len(india_lines)}) ===
+{chr(10).join(india_lines)}
+
+=== ALL US STOCKS ({len(us_lines)}) ===
+{chr(10).join(us_lines)}
+"""
+    endpoint = f"https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_MODEL}:generateContent?key={api_key}"
+    body = {
+        "contents": [{"parts": [{"text": prompt}]}],
+        "generationConfig": {
+            "temperature": 0.2,
+            "responseMimeType": "application/json",
+        },
+    }
+    resp = requests.post(endpoint, json=body, timeout=90)
+    resp.raise_for_status()
+    data = resp.json()
+    text = data["candidates"][0]["content"]["parts"][0]["text"].strip()
+    text = re.sub(r"^```json\s*|\s*```$", "", text, flags=re.IGNORECASE).strip()
+    parsed = json.loads(text)
+    return parsed if isinstance(parsed, list) else parsed.get("top_10", [])
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="LLM reads ALL 100 NSE + 100 US news + learned rules -> Top 10 suggestions")
+    parser.add_argument("--date", default="", help="Date in YYYY-MM-DD format (default: today IST)")
+    args = parser.parse_args()
+
+    target_date = dt.date.fromisoformat(args.date) if args.date else dt.datetime.now(IST).date()
+    api_key = os.environ.get("GEMINI_API_KEY", "").strip()
+    if not api_key:
+        print("GEMINI_API_KEY is not set — skipping LLM Top 10 analysis.")
+        print("Add GEMINI_API_KEY in GitHub Repo Settings -> Secrets -> Actions to enable it.")
+        return
+
+    india_report = find_report(Path("data"), target_date)
+    us_report = find_report(Path("data_us"), target_date)
+    india_lines = format_all_stocks(india_report, "India", "₹", "last_close_inr")
+    us_lines = format_all_stocks(us_report, "US", "$", "last_close_usd")
+    total_stocks = len(india_lines) + len(us_lines)
+
+    if total_stocks == 0:
+        print("No pre-market CSV reports found. Run Phase 2 first.")
+        return
+
+    india_rules = load_json(Path("data/learned_rules.json"), {})
+    us_rules = load_json(Path("data_us/learned_rules.json"), {})
+    india_regime = load_json(Path("data/market_regime.json"), {})
+    us_regime = load_json(Path("data_us/market_regime.json"), {})
+
+    print(f"Sending {len(india_lines)} India + {len(us_lines)} US stocks + learned rules to {GEMINI_MODEL}...")
+    top10 = call_gemini(
+        api_key,
+        target_date,
+        india_lines,
+        us_lines,
+        summarize_rules(india_rules),
+        summarize_rules(us_rules),
+        india_regime,
+        us_regime,
+    )
+
+    payload = {
+        "date": target_date.isoformat(),
+        "model": GEMINI_MODEL,
+        "updated_utc": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
+        "scanned_headlines": total_stocks,
+        "india_rules_count": len(india_rules.get("rules", [])),
+        "us_rules_count": len(us_rules.get("rules", [])),
+        "top10": top10[:10],
+    }
+
+    Path("data").mkdir(parents=True, exist_ok=True)
+    Path("docs").mkdir(parents=True, exist_ok=True)
+    out_daily = Path(f"data/llm_top10_news_{target_date.isoformat()}.json")
+    out_docs = Path("docs/llm_top10_news.json")
+    out_daily.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+    out_docs.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+
+    print(f"\n=== LLM TOP 10 SUGGESTIONS ({target_date.isoformat()}) ===")
+    for item in payload["top10"]:
+        print(
+            f"#{item.get('rank')} [{item.get('market')}] {item.get('symbol')} "
+            f"| {item.get('impact')} ({item.get('score')}) | {item.get('catalyst')}: {item.get('headline')}"
+        )
+    print(f"\nSaved -> {out_daily} and {out_docs}")
+
+
+if __name__ == "__main__":
+    main()

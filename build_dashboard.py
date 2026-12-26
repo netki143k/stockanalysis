@@ -241,7 +241,42 @@ def save_history_snapshot(docs_dir: Path, payload: Dict) -> List[str]:
     return dates
 
 
-def build_html(payload: Dict, india_regime: Dict, us_regime: Dict, perf: Dict, history_dates: List[str]) -> str:
+def render_llm_news_section(llm_news: Dict) -> str:
+    items = llm_news.get("top10", []) if isinstance(llm_news, dict) else []
+    if not items:
+        return ""
+    dt_lbl = html.escape(str(llm_news.get("date", "")))
+    model_lbl = html.escape(str(llm_news.get("model", "LLM")))
+    rows_html = []
+    for it in items:
+        impact = str(it.get("impact", "NEUTRAL")).upper()
+        imp_cls = "badge-strong-buy" if impact == "BULLISH" else ("badge-avoid" if impact == "BEARISH" else "badge-hold")
+        url = str(it.get("url", "")).strip()
+        hl_esc = html.escape(str(it.get("headline", "")))
+        hl_html = f'<a href="{html.escape(url)}" target="_blank" rel="noopener" style="color:var(--text);text-decoration:none;">{hl_esc}</a>' if url else hl_esc
+        mkt_cls = "pill-india" if str(it.get("market", "")).lower() == "india" else "pill-us"
+        rows_html.append(
+            f'<div style="padding:10px 12px;border-bottom:1px solid #1c2742;">'
+            f'<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:3px;">'
+            f'<strong>#{html.escape(str(it.get("rank", "")))}</strong> '
+            f'<span class="pill {mkt_cls}">{html.escape(str(it.get("market", "")))}</span> '
+            f'<b>{html.escape(str(it.get("symbol", "MARKET")))}</b> '
+            f'<span class="badge {imp_cls}">{html.escape(impact)} · {html.escape(str(it.get("score", "")))}</span> '
+            f'<span class="cat">{html.escape(str(it.get("catalyst", "")))}</span>'
+            f'</div>'
+            f'<div style="font-weight:600;font-size:0.9rem;">{hl_html}</div>'
+            f'<div class="sub" style="margin-top:2px;">{html.escape(str(it.get("why_it_matters", "")))}</div>'
+            f'</div>'
+        )
+    return (
+        f'<section id="llm-news-section" class="section" style="border-top:3px solid var(--accent);">'
+        f'<div class="section-head"><h2>LLM Top 10 Daily News <span class="pill" style="background:rgba(56,189,248,0.2);color:#7dd3fc;">{model_lbl}</span></h2>'
+        f'<span class="subtitle">Date: {dt_lbl} · Scanned {html.escape(str(llm_news.get("scanned_headlines", 0)))} headlines</span></div>'
+        f'{chr(10).join(rows_html)}</section>'
+    )
+
+
+def build_html(payload: Dict, india_regime: Dict, us_regime: Dict, perf: Dict, history_dates: List[str], llm_news: Dict) -> str:
     india_rows: List[Dict] = payload["india_rows"]
     us_rows: List[Dict] = payload["us_rows"]
     updated_at: str = payload["updated_utc"]
@@ -403,6 +438,7 @@ def build_html(payload: Dict, india_regime: Dict, us_regime: Dict, perf: Dict, h
 
     {render_holdings_strip(india_rows + us_rows)}
     {render_perf_panel(perf)}
+    {render_llm_news_section(llm_news)}
 
     <div class="stats">
       <div class="stat">
@@ -560,6 +596,7 @@ def main() -> None:
     india_regime = load_json_safe(Path("data/market_regime.json"), {"status": "NEUTRAL", "note": "Run Phase 2 to populate."})
     us_regime = load_json_safe(Path("data_us/market_regime.json"), {"status": "NEUTRAL", "note": "Run Phase 2 to populate."})
     perf = load_json_safe(Path("docs/performance.json"), {})
+    llm_news = load_json_safe(Path("docs/llm_top10_news.json"), {})
 
     payload = {
         "updated_utc": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
@@ -573,7 +610,7 @@ def main() -> None:
     docs_dir.mkdir(parents=True, exist_ok=True)
     hist_dates = save_history_snapshot(docs_dir, payload)
     (docs_dir / "latest.json").write_text(json.dumps(payload, indent=2), encoding="utf-8")
-    (docs_dir / "index.html").write_text(build_html(payload, india_regime, us_regime, perf, hist_dates), encoding="utf-8")
+    (docs_dir / "index.html").write_text(build_html(payload, india_regime, us_regime, perf, hist_dates, llm_news), encoding="utf-8")
     print(f"Built docs/index.html — India Top 10/{len(india_rows)}, US Top 10/{len(us_rows)}, History snapshots: {len(hist_dates)}")
 
 
