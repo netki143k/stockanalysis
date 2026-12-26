@@ -1,20 +1,15 @@
 """
-Phase 2: Daily Pre-Market Analysis & Scoring (50 NSE Companies)
----------------------------------------------------------------
-Loads the rules learned in Phase 1 (data/learned_rules.json), fetches
-overnight / recent news for your 50-stock daily watchlist before 09:15 IST,
-matches each stock's news against the historical rules, and outputs:
-  - Buy / Hold / Avoid rating
-  - Composite Score (0-100)
-  - Expected today's move (%) and high-conviction range based on Phase 1 data
-
-Usage:
-  python phase2_premarket_score.py --watchlist watchlist_sample.csv --rules data/learned_rules.json
+Phase 2: Daily Pre-Market Analysis & Scoring (India NSE — supports 100+ stocks)
+-------------------------------------------------------------------------------
+Loads learned rules (data/learned_rules.json), downloads price snapshots in one
+batch call, fetches overnight news concurrently via Google News RSS, matches
+each stock against historical rules, and writes data/premarket_report_YYYY-MM-DD.csv.
 """
 
 from __future__ import annotations
 
 import argparse
+import concurrent.futures
 import datetime as dt
 import json
 import time
@@ -36,12 +31,15 @@ from phase1_learn_rules import (
 )
 
 
-def fetch_overnight_news(company_name: str, hours_back: int = 24, max_items: int = 15) -> List[Dict]:
+def fetch_overnight_news(company_name: str, hours_back: int = 24, max_items: int = 12) -> List[Dict]:
     cutoff = dt.datetime.now(IST) - dt.timedelta(hours=hours_back)
     query = f'"{company_name}" stock OR share OR NSE when:1d'
     encoded = urllib.parse.quote(query)
     url = f"https://news.google.com/rss/search?q={encoded}&hl=en-IN&gl=IN&ceid=IN:en"
-    feed = feedparser.parse(url)
+    try:
+        feed = feedparser.parse(url)
+    except Exception:
+        return []
     items = []
     for entry in feed.entries[:max_items]:
         published = None
@@ -57,32 +55,44 @@ def fetch_overnight_news(company_name: str, hours_back: int = 24, max_items: int
     return items
 
 
-def get_prev_snapshot(symbol: str) -> Dict[str, Optional[float]]:
+def batch_price_snapshots(symbols: List[str]) -> Dict[str, Dict[str, Optional[float]]]:
+    snaps: Dict[str, Dict[str, Optional[float]]] = {
+        s: {"last_close": None, "vol_ratio": None, "ret_5d_pct": None} for s in symbols
+    }
+    if not symbols:
+        return snaps
     try:
-        df = yf.download(symbol, period="1mo", auto_adjust=True, progress=False)
-        if df.empty:
-            return {"last_close": None, "vol_ratio": None, "ret_5d_pct": None}
-        if isinstance(df.columns, pd.MultiIndex):
-            df.columns = df.columns.get_level_values(0)
-        last_close = float(df["Close"].iloc[-1])
-        avg_vol = float(df["Volume"].iloc[:-1].tail(20).mean()) if len(df) > 2 else 0.0
-        last_vol = float(df["Volume"].iloc[-1])
-        vol_ratio = round(last_vol / avg_vol, 2) if avg_vol > 0 else None
-        ret_5d = None
-        if len(df) >= 6:
-            c5 = float(df["Close"].iloc[-6])
-            if c5 > 0:
-                ret_5d = round((last_close - c5) / c5 * 100.0, 2)
-        return {"last_close": round(last_close, 2), "vol_ratio": vol_ratio, "ret_5d_pct": ret_5d}
-    except Exception:
-        return {"last_close": None, "vol_ratio": None, "ret_5d_pct": None}
+        raw = yf.download(symbols, period="1mo", auto_adjust=True, progress=False, group_by="ticker", threads=True)
+    except Exception as exc:
+        print(f"Batch price download warning: {exc}")
+        return snaps
+
+    single = len(symbols) == 1
+    for sym in symbols:
+        try:
+            df = raw if single else raw[sym]
+            if df is None or df.empty:
+                continue
+            df = df.dropna(subset=["Close"])
+            if df.empty:
+                continue
+            last_close = float(df["Close"].iloc[-1])
+            avg_vol = float(df["Volume"].iloc[:-1].tail(20).mean()) if len(df) > 2 else 0.0
+            last_vol = float(df["Volume"].iloc[-1])
+            vol_ratio = round(last_vol / avg_vol, 2) if avg_vol > 0 else None
+            ret_5d = None
+            if len(df) >= 6:
+                c5 = float(df["Close"].iloc[-6])
+                if c5 > 0:
+                    ret_5d = round((last_close - c5) / c5 * 100.0, 2)
+            snaps[sym] = {"last_close": round(last_close, 2), "vol_ratio": vol_ratio, "ret_5d_pct": ret_5d}
+        except Exception:
+            continue
+    return snaps
 
 
 def build_rule_lookup(rulebook: Dict) -> Dict[Tuple[str, str], Dict]:
-    lookup: Dict[Tuple[str, str], Dict] = {}
-    for r in rulebook.get("rules", []):
-        lookup[(r["category"], r["sentiment_bucket"])] = r
-    return lookup
+    return {(r["category"], r["sentiment_bucket"]): r for r in rulebook.get("rules", [])}
 
 
 def rating_from_score(score: float) -> str:
@@ -96,11 +106,12 @@ def rating_from_score(score: float) -> str:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Phase 2: Pre-market scoring for 50 NSE watchlist stocks")
+    parser = argparse.ArgumentParser(description="Phase 2: Pre-market scoring for NSE watchlist stocks")
     parser.add_argument("--watchlist", default="watchlist_sample.csv", help="CSV with symbol,company_name,sector")
     parser.add_argument("--rules", default="data/learned_rules.json", help="Learned rulebook from Phase 1")
     parser.add_argument("--hours", type=int, default=24, help="Overnight news lookback window in hours")
-    parser.add_argument("--sleep", type=float, default=0.35, help="Pause between RSS requests")
+    parser.add_argument("--sleep", type=float, default=0.05, help="Pause per worker RSS request")
+    parser.add_argument("--workers", type=int, default=6, help="Concurrent RSS fetch workers")
     parser.add_argument("--out-dir", default="data", help="Output folder")
     args = parser.parse_args()
 
@@ -109,42 +120,48 @@ def main() -> None:
 
     rules_path = Path(args.rules)
     if not rules_path.exists():
-        raise FileNotFoundError(
-            f"Rulebook not found at {rules_path}. Run phase1_learn_rules.py first."
-        )
+        raise FileNotFoundError(f"Rulebook not found at {rules_path}. Run phase1_learn_rules.py first.")
     rulebook = json.loads(rules_path.read_text(encoding="utf-8"))
     rule_lookup = build_rule_lookup(rulebook)
 
     watchlist = pd.read_csv(args.watchlist)
+    symbols = [str(s).strip() for s in watchlist["symbol"].tolist()]
+    print(f"Running NSE Pre-Market Analysis ({dt.datetime.now(IST).strftime('%Y-%m-%d %H:%M IST')})")
+    print(f"Watchlist: {len(watchlist)} stocks | Loaded rules: {len(rule_lookup)} | Workers: {args.workers}")
+
+    snaps = batch_price_snapshots(symbols)
     analyzer = SentimentIntensityAnalyzer()
+
+    def _fetch(row_dict: Dict) -> Tuple[Dict, List[Dict]]:
+        arts = fetch_overnight_news(str(row_dict["company_name"]), hours_back=args.hours)
+        if args.sleep > 0:
+            time.sleep(args.sleep)
+        return row_dict, arts
+
+    rows_list = watchlist.to_dict(orient="records")
+    fetched: List[Tuple[Dict, List[Dict]]] = []
+    with concurrent.futures.ThreadPoolExecutor(max_workers=max(1, args.workers)) as pool:
+        for res in pool.map(_fetch, rows_list):
+            fetched.append(res)
+
     results = []
-
-    print(f"Running Pre-Market Analysis ({dt.datetime.now(IST).strftime('%Y-%m-%d %H:%M IST')})")
-    print(f"Watchlist: {len(watchlist)} stocks | Loaded rules: {len(rule_lookup)}")
-
-    for _, row in watchlist.iterrows():
-        sym = str(row["symbol"])
+    for row, articles in fetched:
+        sym = str(row["symbol"]).strip()
         name = str(row["company_name"])
         sector = str(row.get("sector", "Unknown"))
-        articles = fetch_overnight_news(name, hours_back=args.hours)
 
         seen = set()
-        matched_moves = []
-        matched_p75 = []
-        matched_wins = []
-        sentiments = []
-        top_headline = ""
-        top_category = "None"
-        best_abs = -1.0
+        matched_moves, matched_p75, matched_wins, sentiments = [], [], [], []
+        top_headline, top_category, best_abs = "", "None", -1.0
 
         for art in articles:
             title = art["title"]
             if not title:
                 continue
-            norm = normalize_headline(title)
-            if norm[:60] in seen:
+            norm = normalize_headline(title)[:60]
+            if norm in seen:
                 continue
-            seen.add(norm[:60])
+            seen.add(norm)
 
             cat = classify_category(title)
             sent = score_sentiment(analyzer, title)
@@ -152,9 +169,7 @@ def main() -> None:
             sentiments.append(sent)
 
             if abs(sent) > best_abs:
-                best_abs = abs(sent)
-                top_headline = title
-                top_category = cat
+                best_abs, top_headline, top_category = abs(sent), title, cat
 
             rule = rule_lookup.get((cat, bucket))
             if rule:
@@ -162,7 +177,7 @@ def main() -> None:
                 matched_p75.append(rule["p75_1d_pct"])
                 matched_wins.append(rule["win_rate_pct"])
 
-        snap = get_prev_snapshot(sym)
+        snap = snaps.get(sym, {"last_close": None, "vol_ratio": None, "ret_5d_pct": None})
         avg_sent = round(sum(sentiments) / len(sentiments), 3) if sentiments else 0.0
         exp_move = round(sum(matched_moves) / len(matched_moves), 2) if matched_moves else 0.0
         exp_high = round(max(matched_p75), 2) if matched_p75 else 0.0
@@ -190,17 +205,16 @@ def main() -> None:
             "top_category": top_category,
             "top_headline": top_headline,
         })
-        time.sleep(args.sleep)
 
     out_df = pd.DataFrame(results).sort_values("score", ascending=False).reset_index(drop=True)
-    today_tag = dt.date.today().isoformat()
+    today_tag = dt.datetime.now(IST).date().isoformat()
     report_path = out_dir / f"premarket_report_{today_tag}.csv"
     out_df.to_csv(report_path, index=False)
 
-    print("\n=== PRE-MARKET SHORTLIST ===")
-    cols = ["symbol", "rating", "score", "expected_move_pct", "upside_p75_pct", "news_count", "top_category"]
-    print(out_df[cols].to_string(index=False))
-    print(f"\nFull report saved -> {report_path}")
+    print("\n=== TOP 10 NSE PRE-MARKET PICKS ===")
+    cols = ["symbol", "rating", "score", "last_close_inr", "expected_move_pct", "upside_p75_pct", "news_count"]
+    print(out_df.head(10)[cols].to_string(index=False))
+    print(f"\nFull report ({len(out_df)} stocks) saved -> {report_path}")
 
 
 if __name__ == "__main__":

@@ -1,6 +1,7 @@
 """
-Build a static HTML dashboard with separate India (NSE) and US (NYSE/NASDAQ) sections
-from the latest pre-market CSV reports.
+Build a static HTML dashboard with separate India (NSE) and US (NYSE/NASDAQ) sections.
+Highlights the Top 10 highest-scoring stocks per market by default, with a toggle to
+expand and inspect all ~100 scored stocks.
 
 Outputs:
   - docs/index.html
@@ -62,17 +63,7 @@ def load_market_rows(report_path: Optional[Path], market: str, currency: str, pr
 
 
 def sort_rows(rows: List[Dict]) -> List[Dict]:
-    def _rank(r: Dict) -> int:
-        rt = r["rating"].upper()
-        if "STRONG BUY" in rt:
-            return 3
-        if rt == "BUY":
-            return 2
-        if rt == "HOLD":
-            return 1
-        return 0
-
-    return sorted(rows, key=lambda x: (_rank(x), x["score"]), reverse=True)
+    return sorted(rows, key=lambda x: (x["score"], x["expected_move_pct"]), reverse=True)
 
 
 def rating_badge(rating: str) -> str:
@@ -100,7 +91,7 @@ def fmt_pct(val: float) -> str:
     return f'<span class="{cls}">{sign}{val:.2f}%</span>'
 
 
-def render_rows(rows: List[Dict]) -> str:
+def render_rows(rows: List[Dict], market_key: str) -> str:
     if not rows:
         return (
             '<tr><td colspan="9" style="text-align:center;color:var(--muted);padding:24px;">'
@@ -114,8 +105,10 @@ def render_rows(rows: List[Dict]) -> str:
         name_esc = html.escape(r["company_name"])
         mkt = html.escape(r["market"])
         cat_esc = html.escape(r["top_category"])
+        extra_cls = " extra-row" if idx > 10 else ""
         out.append(
-            f'<tr class="stock-row" data-market="{mkt}" data-rating="{html.escape(r["rating"].upper())}" '
+            f'<tr class="stock-row{extra_cls}" data-group="{market_key}" data-market="{mkt}" '
+            f'data-rating="{html.escape(r["rating"].upper())}" '
             f'data-search="{sym_esc.lower()} {name_esc.lower()} {mkt.lower()} {cat_esc.lower()}">'
             f'<td class="num">{idx}</td>'
             f'<td><div class="sym">{sym_esc}</div><div class="sub">{name_esc}</div></td>'
@@ -158,12 +151,23 @@ def build_html(payload: Dict) -> str:
             </tr>
           </thead>"""
 
+    india_toggle = (
+        f'<button class="toggle-btn" data-toggle="india" data-total="{len(india_rows)}">'
+        f'Show all {len(india_rows)} India stocks</button>'
+        if len(india_rows) > 10 else ""
+    )
+    us_toggle = (
+        f'<button class="toggle-btn" data-toggle="us" data-total="{len(us_rows)}">'
+        f'Show all {len(us_rows)} US stocks</button>'
+        if len(us_rows) > 10 else ""
+    )
+
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Daily Strong Buy Dashboard — India &amp; US Stocks</title>
+  <title>Top 10 Daily Stock Dashboard — India &amp; US</title>
   <style>
     :root {{
       --bg: #0b1020;
@@ -176,7 +180,6 @@ def build_html(payload: Dict) -> str:
       --us: #34d399;
       --pos: #22c55e;
       --neg: #f43f5e;
-      --warn: #f59e0b;
     }}
     * {{ box-sizing: border-box; }}
     body {{
@@ -186,141 +189,60 @@ def build_html(payload: Dict) -> str:
       color: var(--text);
       line-height: 1.45;
     }}
-    .wrap {{
-      max-width: 1220px;
-      margin: 0 auto;
-      padding: 24px 16px 48px;
-    }}
+    .wrap {{ max-width: 1220px; margin: 0 auto; padding: 24px 16px 48px; }}
     header {{
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 12px;
-      margin-bottom: 18px;
+      display: flex; flex-wrap: wrap; justify-content: space-between;
+      align-items: flex-end; gap: 12px; margin-bottom: 18px;
     }}
-    h1 {{
-      margin: 0;
-      font-size: 1.75rem;
-      letter-spacing: -0.02em;
-    }}
-    .subtitle {{
-      color: var(--muted);
-      font-size: 0.9rem;
-      margin-top: 4px;
-    }}
+    h1 {{ margin: 0; font-size: 1.75rem; letter-spacing: -0.02em; }}
+    .subtitle {{ color: var(--muted); font-size: 0.9rem; margin-top: 4px; }}
     .stats {{
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 12px;
-      margin-bottom: 18px;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px; margin-bottom: 18px;
     }}
     .stat {{
-      background: var(--card);
-      border: 1px solid var(--card-border);
-      border-radius: 12px;
-      padding: 14px 16px;
+      background: var(--card); border: 1px solid var(--card-border);
+      border-radius: 12px; padding: 14px 16px;
     }}
-    .stat-label {{
-      color: var(--muted);
-      font-size: 0.76rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }}
-    .stat-val {{
-      font-size: 1.35rem;
-      font-weight: 700;
-      margin-top: 4px;
-    }}
-    .stat-sub {{
-      color: var(--muted);
-      font-size: 0.78rem;
-      margin-top: 2px;
-    }}
+    .stat-label {{ color: var(--muted); font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.05em; }}
+    .stat-val {{ font-size: 1.3rem; font-weight: 700; margin-top: 4px; }}
+    .stat-sub {{ color: var(--muted); font-size: 0.78rem; margin-top: 2px; }}
     .toolbar {{
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 18px;
-      padding: 12px 16px;
-      background: var(--card);
-      border: 1px solid var(--card-border);
-      border-radius: 12px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 10px; margin-bottom: 18px; padding: 12px 16px;
+      background: var(--card); border: 1px solid var(--card-border); border-radius: 12px;
     }}
-    .controls {{
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }}
+    .controls {{ display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }}
     button, input {{
-      background: #0d1426;
-      color: var(--text);
-      border: 1px solid var(--card-border);
-      border-radius: 8px;
-      padding: 6px 12px;
-      font-size: 0.85rem;
+      background: #0d1426; color: var(--text); border: 1px solid var(--card-border);
+      border-radius: 8px; padding: 6px 12px; font-size: 0.85rem;
     }}
     button {{ cursor: pointer; }}
     button.active {{
-      background: var(--accent);
-      color: #08101f;
-      border-color: var(--accent);
-      font-weight: 600;
+      background: var(--accent); color: #08101f; border-color: var(--accent); font-weight: 600;
     }}
     input {{ min-width: 210px; }}
     .section {{
-      background: var(--card);
-      border: 1px solid var(--card-border);
-      border-radius: 14px;
-      padding: 18px;
-      margin-bottom: 20px;
+      background: var(--card); border: 1px solid var(--card-border);
+      border-radius: 14px; padding: 18px; margin-bottom: 20px;
     }}
     .section-india {{ border-top: 3px solid var(--india); }}
     .section-us {{ border-top: 3px solid var(--us); }}
     .section-head {{
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 12px;
+      display: flex; flex-wrap: wrap; justify-content: space-between;
+      align-items: center; gap: 10px; margin-bottom: 12px;
     }}
-    h2 {{
-      margin: 0;
-      font-size: 1.2rem;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }}
-    .pill {{
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 999px;
-    }}
+    h2 {{ margin: 0; font-size: 1.2rem; display: flex; align-items: center; gap: 8px; }}
+    .pill {{ font-size: 0.72rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; }}
     .pill-india {{ background: rgba(129, 140, 248, 0.2); color: #c7d2fe; }}
     .pill-us {{ background: rgba(52, 211, 153, 0.2); color: #bbf7d0; }}
     .table-wrap {{ overflow-x: auto; }}
-    table {{
-      width: 100%;
-      border-collapse: collapse;
-      min-width: 840px;
-    }}
+    table {{ width: 100%; border-collapse: collapse; min-width: 840px; }}
     th, td {{
-      text-align: left;
-      padding: 10px 8px;
-      border-bottom: 1px solid #1c2742;
-      vertical-align: top;
-      font-size: 0.88rem;
+      text-align: left; padding: 10px 8px; border-bottom: 1px solid #1c2742;
+      vertical-align: top; font-size: 0.88rem;
     }}
-    th {{
-      color: var(--muted);
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }}
+    th {{ color: var(--muted); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; }}
     .num {{ text-align: right; white-space: nowrap; }}
     .sym {{ font-weight: 700; }}
     .sub {{ color: var(--muted); font-size: 0.78rem; }}
@@ -329,49 +251,36 @@ def build_html(payload: Dict) -> str:
     .neg {{ color: var(--neg); font-weight: 600; }}
     .flat {{ color: var(--muted); }}
     .badge {{
-      display: inline-block;
-      padding: 3px 8px;
-      border-radius: 999px;
-      font-size: 0.72rem;
-      font-weight: 700;
-      white-space: nowrap;
+      display: inline-block; padding: 3px 8px; border-radius: 999px;
+      font-size: 0.72rem; font-weight: 700; white-space: nowrap;
     }}
     .badge-strong-buy {{ background: rgba(34, 197, 94, 0.22); color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.45); }}
     .badge-buy {{ background: rgba(56, 189, 248, 0.18); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.4); }}
     .badge-hold {{ background: rgba(245, 158, 11, 0.18); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.35); }}
     .badge-avoid {{ background: rgba(244, 63, 94, 0.18); color: #fda4af; border: 1px solid rgba(244, 63, 94, 0.4); }}
     .cat {{
-      display: inline-block;
-      font-size: 0.7rem;
-      color: var(--accent);
-      background: rgba(56, 189, 248, 0.12);
-      padding: 1px 6px;
-      border-radius: 4px;
-      margin-bottom: 3px;
+      display: inline-block; font-size: 0.7rem; color: var(--accent);
+      background: rgba(56, 189, 248, 0.12); padding: 1px 6px; border-radius: 4px; margin-bottom: 3px;
     }}
     .headline {{ color: #cbd5e1; font-size: 0.8rem; max-width: 340px; }}
+    .toggle-wrap {{ text-align: center; margin-top: 12px; }}
+    .toggle-btn {{
+      background: transparent; color: var(--accent); border: 1px solid var(--card-border);
+      padding: 7px 16px; border-radius: 8px; font-weight: 600;
+    }}
+    .extra-row {{ display: none; }}
     .jump-links a {{
-      color: var(--accent);
-      text-decoration: none;
-      font-size: 0.85rem;
-      margin-right: 12px;
-      font-weight: 600;
+      color: var(--accent); text-decoration: none; font-size: 0.85rem; margin-right: 12px; font-weight: 600;
     }}
-    .jump-links a:hover {{ text-decoration: underline; }}
-    footer {{
-      color: var(--muted);
-      font-size: 0.78rem;
-      text-align: center;
-      margin-top: 24px;
-    }}
+    footer {{ color: var(--muted); font-size: 0.78rem; text-align: center; margin-top: 24px; }}
   </style>
 </head>
 <body>
   <div class="wrap">
     <header>
       <div>
-        <h1>Daily Stock Dashboard</h1>
-        <div class="subtitle">Separate India (NSE) &amp; US (NYSE/NASDAQ) pre-market news scoring</div>
+        <h1>Top 10 Daily Stock Dashboard</h1>
+        <div class="subtitle">Scans Top 100 India (Nifty 100) &amp; Top 100 US (S&amp;P 500) news daily — ranked by score</div>
       </div>
       <div class="subtitle">Last built: {html.escape(updated_at)}</div>
     </header>
@@ -380,18 +289,18 @@ def build_html(payload: Dict) -> str:
       <div class="stat">
         <div class="stat-label">India (NSE) Signals</div>
         <div class="stat-val" style="color: var(--india);">{india_sb} Strong Buy · {india_buy} Buy</div>
-        <div class="stat-sub">Report: {html.escape(nse_date)} · {len(india_rows)} stocks</div>
+        <div class="stat-sub">Scanned {len(india_rows)} stocks · {html.escape(nse_date)}</div>
       </div>
       <div class="stat">
-        <div class="stat-label">US Signals</div>
+        <div class="stat-label">US (S&amp;P 500) Signals</div>
         <div class="stat-val" style="color: var(--us);">{us_sb} Strong Buy · {us_buy} Buy</div>
-        <div class="stat-sub">Report: {html.escape(us_date)} · {len(us_rows)} stocks</div>
+        <div class="stat-sub">Scanned {len(us_rows)} stocks · {html.escape(us_date)}</div>
       </div>
     </div>
 
     <div class="toolbar">
       <div class="controls">
-        <button class="active" data-filter="ALL">All Ratings</button>
+        <button class="active" data-filter="ALL">Top 10 / All</button>
         <button data-filter="STRONG BUY">Strong Buy</button>
         <button data-filter="BUY">Buy</button>
         <button data-filter="HOLD">Hold</button>
@@ -399,8 +308,8 @@ def build_html(payload: Dict) -> str:
       </div>
       <div class="controls">
         <span class="jump-links">
-          <a href="#india-section">↓ India (NSE)</a>
-          <a href="#us-section">↓ US Stocks</a>
+          <a href="#india-section">↓ India Top 10</a>
+          <a href="#us-section">↓ US Top 10</a>
         </span>
         <input type="search" id="searchBox" placeholder="Search symbol or company..." />
       </div>
@@ -408,32 +317,34 @@ def build_html(payload: Dict) -> str:
 
     <section id="india-section" class="section section-india">
       <div class="section-head">
-        <h2>India Stocks <span class="pill pill-india">NSE · INR ₹</span></h2>
-        <span class="subtitle">Report date: {html.escape(nse_date)} · Ranked by rating &amp; score</span>
+        <h2>India Top 10 <span class="pill pill-india">NSE · INR ₹</span></h2>
+        <span class="subtitle">From {len(india_rows)} Nifty 100 stocks · {html.escape(nse_date)}</span>
       </div>
       <div class="table-wrap">
         <table>
           {table_head}
           <tbody>
-            {render_rows(india_rows)}
+            {render_rows(india_rows, "india")}
           </tbody>
         </table>
       </div>
+      <div class="toggle-wrap">{india_toggle}</div>
     </section>
 
     <section id="us-section" class="section section-us">
       <div class="section-head">
-        <h2>US Stocks <span class="pill pill-us">NYSE / NASDAQ · USD $</span></h2>
-        <span class="subtitle">Report date: {html.escape(us_date)} · Ranked by rating &amp; score</span>
+        <h2>US Top 10 <span class="pill pill-us">NYSE / NASDAQ · USD $</span></h2>
+        <span class="subtitle">From {len(us_rows)} S&amp;P 500 stocks · {html.escape(us_date)}</span>
       </div>
       <div class="table-wrap">
         <table>
           {table_head}
           <tbody>
-            {render_rows(us_rows)}
+            {render_rows(us_rows, "us")}
           </tbody>
         </table>
       </div>
+      <div class="toggle-wrap">{us_toggle}</div>
     </section>
 
     <footer>
@@ -443,20 +354,38 @@ def build_html(payload: Dict) -> str:
 
   <script>
     const buttons = document.querySelectorAll('.controls button[data-filter]');
+    const toggles = document.querySelectorAll('.toggle-btn');
     const searchBox = document.getElementById('searchBox');
     const rows = document.querySelectorAll('tr.stock-row');
+    const expanded = {{ india: false, us: false }};
     let activeFilter = 'ALL';
 
     function applyFilters() {{
       const q = (searchBox.value || '').trim().toLowerCase();
+      const filtering = activeFilter !== 'ALL' || q.length > 0;
       rows.forEach((tr) => {{
+        const grp = tr.getAttribute('data-group');
         const rating = tr.getAttribute('data-rating') || '';
         const search = tr.getAttribute('data-search') || '';
+        const isExtra = tr.classList.contains('extra-row');
         let ok = activeFilter === 'ALL' ? true : rating === activeFilter;
         if (ok && q) ok = search.includes(q);
+        if (ok && isExtra && !filtering && !expanded[grp]) ok = false;
         tr.style.display = ok ? '' : 'none';
       }});
     }}
+
+    toggles.forEach((btn) => {{
+      btn.addEventListener('click', () => {{
+        const grp = btn.getAttribute('data-toggle');
+        const total = btn.getAttribute('data-total');
+        expanded[grp] = !expanded[grp];
+        btn.textContent = expanded[grp]
+          ? `Collapse back to Top 10`
+          : `Show all ${{total}} ${{grp === 'india' ? 'India' : 'US'}} stocks`;
+        applyFilters();
+      }});
+    }});
 
     buttons.forEach((btn) => {{
       btn.addEventListener('click', () => {{
@@ -467,6 +396,7 @@ def build_html(payload: Dict) -> str:
       }});
     }});
     searchBox.addEventListener('input', applyFilters);
+    applyFilters();
   </script>
 </body>
 </html>
@@ -492,7 +422,7 @@ def main() -> None:
     docs_dir.mkdir(parents=True, exist_ok=True)
     (docs_dir / "latest.json").write_text(json.dumps(payload, indent=2), encoding="utf-8")
     (docs_dir / "index.html").write_text(build_html(payload), encoding="utf-8")
-    print(f"Built docs/index.html — India (NSE): {len(india_rows)} rows, US: {len(us_rows)} rows")
+    print(f"Built docs/index.html — India Top 10/{len(india_rows)}, US Top 10/{len(us_rows)}")
 
 
 if __name__ == "__main__":

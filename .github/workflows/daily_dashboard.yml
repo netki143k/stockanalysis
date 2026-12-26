@@ -28,7 +28,10 @@ jobs:
           python-version: "3.12"
 
       - name: Install dependencies
-        run: pip install -r requirements.txt
+        run: pip install -r requirements.txt && pip install lxml html5lib
+
+      - name: Fetch daily Top 100 India (NSE) and US watchlists
+        run: python fetch_top100_watchlists.py
 
       - name: Ensure NSE learned rules exist
         run: |
@@ -42,13 +45,13 @@ jobs:
             python us_phase1_learn_rules.py --universe us_watchlist_sample.csv --days 365 --sleep 0.2 --min-samples 3
           fi
 
-      - name: Run NSE Phase 2 Pre-Market Analysis
-        run: python phase2_premarket_score.py --watchlist watchlist_sample.csv --rules data/learned_rules.json --hours 24 --sleep 0.2
+      - name: Run NSE Phase 2 Pre-Market Analysis (Top 100)
+        run: python phase2_premarket_score.py --watchlist data/watchlist_top100.csv --rules data/learned_rules.json --hours 24 --sleep 0.05 --workers 6
 
-      - name: Run US Phase 2 Pre-Market Analysis
-        run: python us_phase2_premarket_score.py --watchlist us_watchlist_sample.csv --rules data_us/learned_rules.json --hours 24 --sleep 0.2
+      - name: Run US Phase 2 Pre-Market Analysis (Top 100)
+        run: python us_phase2_premarket_score.py --watchlist data_us/watchlist_top100.csv --rules data_us/learned_rules.json --hours 24 --sleep 0.05 --workers 6
 
-      - name: Build Dashboard HTML
+      - name: Build Dashboard HTML (Top 10 per market)
         run: python build_dashboard.py
 
       - name: Commit updated reports and dashboard
@@ -57,7 +60,7 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add data/ data_us/ docs/
           if ! git diff --cached --quiet; then
-            git commit -m "chore: update daily stock dashboard"
+            git commit -m "chore: update daily top 100 -> top 10 stock dashboard"
             git pull --rebase -X theirs origin main
             git push origin main
           fi
