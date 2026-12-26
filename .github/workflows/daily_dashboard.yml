@@ -45,11 +45,14 @@ jobs:
             python us_phase1_learn_rules.py --universe us_watchlist_sample.csv --days 365 --sleep 0.2 --min-samples 3
           fi
 
-      - name: Run NSE Phase 2 Pre-Market Analysis (Top 100)
+      - name: Run NSE Phase 2 Pre-Market Analysis (Top 100 + Risk Filters)
         run: python phase2_premarket_score.py --watchlist data/watchlist_top100.csv --rules data/learned_rules.json --hours 24 --sleep 0.05 --workers 6
 
-      - name: Run US Phase 2 Pre-Market Analysis (Top 100)
+      - name: Run US Phase 2 Pre-Market Analysis (Top 100 + Risk Filters)
         run: python us_phase2_premarket_score.py --watchlist data_us/watchlist_top100.csv --rules data_us/learned_rules.json --hours 24 --sleep 0.05 --workers 6
+
+      - name: Update Daily Performance Tracker
+        run: python track_performance.py
 
       - name: Build Dashboard HTML (Top 10 per market)
         run: python build_dashboard.py

@@ -1,11 +1,15 @@
 """
-Build a static HTML dashboard with separate India (NSE) and US (NYSE/NASDAQ) sections.
-Highlights the Top 10 highest-scoring stocks per market by default, with a toggle to
-expand and inspect all ~100 scored stocks.
+Build the complete daily HTML dashboard for India (NSE) & US (NYSE/NASDAQ) stocks.
 
-Outputs:
-  - docs/index.html
-  - docs/latest.json
+Includes:
+  - Market Regime banners (India ^NSEI / ^INDIAVIX & US ^GSPC / ^VIX)
+  - My Holdings Alert Strip (from my_holdings.csv)
+  - Live Performance Scorecard (from docs/performance.json)
+  - Date Picker / Past-Reports Archive (docs/history/YYYY-MM-DD.json + manifest.json)
+  - Sector-diversified Top 10 per market (max 3 stocks/sector in Top 10 view)
+  - ATR Stop-Loss, Target (1:2 R:R), RSI(14), 50-DMA Trend, Filter/Veto & Data-Quality badges
+  - Expandable "Show all 100" table per market
+  - Mobile-responsive stacked card layout (< 768px)
 """
 
 from __future__ import annotations
@@ -26,44 +30,68 @@ def find_latest_report(folder: Path) -> Optional[Path]:
     return reports[-1] if reports else None
 
 
+def load_json_safe(path: Path, default):
+    if not path.exists():
+        return default
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except Exception:
+        return default
+
+
 def load_market_rows(report_path: Optional[Path], market: str, currency: str, price_col: str) -> List[Dict]:
     if not report_path or not report_path.exists():
         return []
     df = pd.read_csv(report_path)
     report_date = report_path.stem.replace("premarket_report_", "")
     rows: List[Dict] = []
+
+    def _num(r, col: str, default: Optional[float] = 0.0) -> Optional[float]:
+        val = r.get(col, default)
+        if val is None or pd.isna(val):
+            return default
+        return round(float(val), 2)
+
     for _, r in df.iterrows():
-        price_val = r.get(price_col)
-        price_val = None if pd.isna(price_val) else round(float(price_val), 2)
-
-        def _num(col: str, default: float = 0.0) -> float:
-            val = r.get(col, default)
-            return round(float(val), 2) if not pd.isna(val) else default
-
         rows.append({
             "market": market,
             "currency": currency,
             "report_date": report_date,
-            "symbol": str(r.get("symbol", "")),
+            "symbol": str(r.get("symbol", "")).strip(),
             "company_name": str(r.get("company_name", "")),
-            "sector": str(r.get("sector", "")),
-            "last_close": price_val,
+            "sector": str(r.get("sector", "Unknown")),
+            "last_close": _num(r, price_col, None),
+            "stop_loss": _num(r, "stop_loss", None),
+            "target_price": _num(r, "target_price", None),
+            "rsi14": _num(r, "rsi14", None),
+            "trend_status": str(r.get("trend_status", "N/A")) if not pd.isna(r.get("trend_status", "N/A")) else "N/A",
             "news_count": int(r.get("news_count", 0)) if not pd.isna(r.get("news_count", 0)) else 0,
             "avg_sentiment": round(float(r.get("avg_sentiment", 0.0)), 3) if not pd.isna(r.get("avg_sentiment", 0.0)) else 0.0,
-            "matched_rules": int(r.get("matched_rules", 0)) if not pd.isna(r.get("matched_rules", 0)) else 0,
-            "expected_move_pct": _num("expected_move_pct"),
-            "upside_p75_pct": _num("upside_p75_pct"),
+            "expected_move_pct": _num(r, "expected_move_pct", 0.0) or 0.0,
+            "upside_p75_pct": _num(r, "upside_p75_pct", 0.0) or 0.0,
             "hist_win_rate_pct": round(float(r.get("hist_win_rate_pct", 50.0)), 1) if not pd.isna(r.get("hist_win_rate_pct", 50.0)) else 50.0,
             "score": round(float(r.get("score", 0.0)), 1) if not pd.isna(r.get("score", 0.0)) else 0.0,
             "rating": str(r.get("rating", "HOLD")),
+            "filter_note": "" if pd.isna(r.get("filter_note", "")) else str(r.get("filter_note", "")),
+            "data_quality": "OK" if pd.isna(r.get("data_quality", "OK")) else str(r.get("data_quality", "OK")),
             "top_category": str(r.get("top_category", "General")),
-            "top_headline": str(r.get("top_headline", "")),
+            "top_headline": "" if pd.isna(r.get("top_headline", "")) else str(r.get("top_headline", "")),
         })
-    return sort_rows(rows)
-
-
-def sort_rows(rows: List[Dict]) -> List[Dict]:
     return sorted(rows, key=lambda x: (x["score"], x["expected_move_pct"]), reverse=True)
+
+
+def diversify_top10_order(rows: List[Dict], max_per_sector: int = 3) -> List[Dict]:
+    """Place up to max_per_sector highest-scoring stocks per sector in the Top 10."""
+    picked, overflow = [], []
+    sec_counts: Dict[str, int] = {}
+    for r in rows:
+        sec = r.get("sector", "Unknown") or "Unknown"
+        if len(picked) < 10 and sec_counts.get(sec, 0) < max_per_sector:
+            picked.append(r)
+            sec_counts[sec] = sec_counts.get(sec, 0) + 1
+        else:
+            overflow.append(r)
+    return picked + overflow
 
 
 def rating_badge(rating: str) -> str:
@@ -80,9 +108,7 @@ def rating_badge(rating: str) -> str:
 
 
 def fmt_price(val: Optional[float], currency: str) -> str:
-    if val is None:
-        return "—"
-    return f"{currency}{val:,.2f}"
+    return "—" if val is None else f"{currency}{val:,.2f}"
 
 
 def fmt_pct(val: float) -> str:
@@ -91,40 +117,131 @@ def fmt_pct(val: float) -> str:
     return f'<span class="{cls}">{sign}{val:.2f}%</span>'
 
 
+def render_regime_banner(label: str, regime: Dict) -> str:
+    status = regime.get("status", "NEUTRAL")
+    cls = "regime-on" if status == "RISK-ON" else ("regime-off" if status == "RISK-OFF" else "regime-neutral")
+    vix = regime.get("vix")
+    idx_c = regime.get("index_close")
+    dma = regime.get("index_dma20")
+    details = []
+    if idx_c is not None and dma is not None:
+        details.append(f"{regime.get('index_symbol', '')}: {idx_c:,.1f} vs 20-DMA {dma:,.1f}")
+    if vix is not None:
+        details.append(f"VIX: {vix:.2f}")
+    details.append(regime.get("note", ""))
+    return (
+        f'<div class="regime-card {cls}">'
+        f'<div class="regime-top"><strong>{html.escape(label)}</strong>'
+        f'<span class="regime-pill">{html.escape(status)}</span></div>'
+        f'<div class="regime-sub">{html.escape(" · ".join([d for d in details if d]))}</div>'
+        f'</div>'
+    )
+
+
+def render_perf_panel(perf: Dict) -> str:
+    def _block(title: str, data: Dict) -> str:
+        n = data.get("evaluated_signals", 0)
+        if not n:
+            return f'<div class="perf-box"><strong>{html.escape(title)}</strong><div class="sub">Tracking begins after the first trading day closes.</div></div>'
+        items = []
+        for rt in ("STRONG BUY", "BUY", "AVOID"):
+            b = data.get("buckets", {}).get(rt)
+            if not b:
+                continue
+            hr = f"{b['hit_rate_pct']:.1f}%" if b.get("hit_rate_pct") is not None else "—"
+            items.append(f"<span><b>{rt}</b>: {b['count']} picks · Hit {hr} · Avg 1D {b['avg_1d_pct']:+.2f}%</span>")
+        body = " &nbsp;|&nbsp; ".join(items) if items else f"{n} signals logged"
+        return f'<div class="perf-box"><strong>{html.escape(title)} ({n} graded)</strong><div class="sub">{body}</div></div>'
+
+    return f'<div class="perf-grid">{_block("India Accuracy", perf.get("india", {}))}{_block("US Accuracy", perf.get("us", {}))}</div>'
+
+
+def render_holdings_strip(all_rows: List[Dict]) -> str:
+    hp = Path("my_holdings.csv")
+    if not hp.exists():
+        return ""
+    try:
+        hdf = pd.read_csv(hp)
+        syms = {str(s).strip().upper() for s in hdf["symbol"].dropna().tolist()}
+    except Exception:
+        return ""
+    matches = [r for r in all_rows if r["symbol"].upper() in syms]
+    if not matches:
+        return ""
+    chips = []
+    for r in matches:
+        alert = " ⚠️" if r["rating"].upper() == "AVOID" or abs(r["avg_sentiment"]) >= 0.4 else ""
+        chips.append(
+            f'<div class="holding-chip">'
+            f'<b>{html.escape(r["symbol"])}</b>{alert} '
+            f'{rating_badge(r["rating"])} '
+            f'<span class="sub">Score {r["score"]:.1f} · {fmt_price(r["last_close"], r["currency"])}</span>'
+            f'</div>'
+        )
+    return f'<div class="holdings-bar"><div class="holdings-title">My Holdings Alerts</div><div class="holdings-list">{"".join(chips)}</div></div>'
+
+
 def render_rows(rows: List[Dict], market_key: str) -> str:
     if not rows:
         return (
             '<tr><td colspan="9" style="text-align:center;color:var(--muted);padding:24px;">'
-            'No pre-market report found yet for this market. Run the daily workflow to populate.'
+            'No pre-market report found yet for this market.'
             '</td></tr>'
         )
     out = []
     for idx, r in enumerate(rows, start=1):
-        headline_esc = html.escape(r["top_headline"])
         sym_esc = html.escape(r["symbol"])
         name_esc = html.escape(r["company_name"])
+        sec_esc = html.escape(r["sector"])
         mkt = html.escape(r["market"])
         cat_esc = html.escape(r["top_category"])
+        headline_esc = html.escape(r["top_headline"])
         extra_cls = " extra-row" if idx > 10 else ""
+        trend = r.get("trend_status", "N/A")
+        trend_cls = "pos" if trend == "UP" else ("neg" if trend == "DOWN" else "flat")
+        rsi_txt = f"RSI {r['rsi14']:.0f}" if r.get("rsi14") is not None else "RSI —"
+        plan = f"SL {fmt_price(r['stop_loss'], r['currency'])} · T {fmt_price(r['target_price'], r['currency'])}"
+        badges_extra = ""
+        if r.get("filter_note"):
+            badges_extra += f'<div class="note-tag">{html.escape(r["filter_note"])}</div>'
+        if r.get("data_quality") and r["data_quality"] != "OK":
+            badges_extra += f'<div class="warn-tag">⚠ {html.escape(r["data_quality"])}</div>'
+
         out.append(
             f'<tr class="stock-row{extra_cls}" data-group="{market_key}" data-market="{mkt}" '
             f'data-rating="{html.escape(r["rating"].upper())}" '
-            f'data-search="{sym_esc.lower()} {name_esc.lower()} {mkt.lower()} {cat_esc.lower()}">'
-            f'<td class="num">{idx}</td>'
-            f'<td><div class="sym">{sym_esc}</div><div class="sub">{name_esc}</div></td>'
-            f'<td>{rating_badge(r["rating"])}</td>'
-            f'<td class="num score-cell">{r["score"]:.1f}</td>'
-            f'<td class="num">{fmt_price(r["last_close"], r["currency"])}</td>'
-            f'<td class="num">{fmt_pct(r["expected_move_pct"])}</td>'
-            f'<td class="num">{fmt_pct(r["upside_p75_pct"])}</td>'
-            f'<td class="num">{r["hist_win_rate_pct"]:.1f}%</td>'
-            f'<td><span class="cat">{cat_esc}</span><div class="headline">{headline_esc}</div></td>'
+            f'data-search="{sym_esc.lower()} {name_esc.lower()} {sec_esc.lower()} {cat_esc.lower()}">'
+            f'<td class="num" data-label="#">{idx}</td>'
+            f'<td data-label="Stock"><div class="sym">{sym_esc}</div><div class="sub">{name_esc} · {sec_esc}</div>{badges_extra}</td>'
+            f'<td data-label="Rating">{rating_badge(r["rating"])}<div class="sub"><span class="{trend_cls}">Trend {trend}</span> · {rsi_txt}</div></td>'
+            f'<td class="num score-cell" data-label="Score">{r["score"]:.1f}</td>'
+            f'<td class="num" data-label="Price / Plan"><div>{fmt_price(r["last_close"], r["currency"])}</div><div class="sub">{plan}</div></td>'
+            f'<td class="num" data-label="Exp 1D">{fmt_pct(r["expected_move_pct"])}</td>'
+            f'<td class="num" data-label="P75 Upside">{fmt_pct(r["upside_p75_pct"])}</td>'
+            f'<td class="num" data-label="Win Rate">{r["hist_win_rate_pct"]:.1f}%</td>'
+            f'<td data-label="Catalyst"><span class="cat">{cat_esc}</span><div class="headline">{headline_esc}</div></td>'
             f"</tr>"
         )
     return "\n".join(out)
 
 
-def build_html(payload: Dict) -> str:
+def save_history_snapshot(docs_dir: Path, payload: Dict) -> List[str]:
+    hist_dir = docs_dir / "history"
+    hist_dir.mkdir(parents=True, exist_ok=True)
+    snap_date = payload.get("nse_report_date") or payload.get("us_report_date") or dt.date.today().isoformat()
+    compact = {
+        "date": snap_date,
+        "updated_utc": payload["updated_utc"],
+        "india_top10": payload["india_rows"][:10],
+        "us_top10": payload["us_rows"][:10],
+    }
+    (hist_dir / f"{snap_date}.json").write_text(json.dumps(compact, indent=2), encoding="utf-8")
+    dates = sorted([p.stem for p in hist_dir.glob("*.json") if p.stem != "manifest"], reverse=True)[:30]
+    (hist_dir / "manifest.json").write_text(json.dumps({"dates": dates}, indent=2), encoding="utf-8")
+    return dates
+
+
+def build_html(payload: Dict, india_regime: Dict, us_regime: Dict, perf: Dict, history_dates: List[str]) -> str:
     india_rows: List[Dict] = payload["india_rows"]
     us_rows: List[Dict] = payload["us_rows"]
     updated_at: str = payload["updated_utc"]
@@ -140,10 +257,10 @@ def build_html(payload: Dict) -> str:
           <thead>
             <tr>
               <th class="num">#</th>
-              <th>Stock</th>
-              <th>Rating</th>
+              <th>Stock &amp; Sector</th>
+              <th>Rating &amp; Trend</th>
               <th class="num">Score</th>
-              <th class="num">Last Close</th>
+              <th class="num">Price &amp; 1:2 Plan</th>
               <th class="num">Exp 1D</th>
               <th class="num">P75 Upside</th>
               <th class="num">Win Rate</th>
@@ -151,15 +268,14 @@ def build_html(payload: Dict) -> str:
             </tr>
           </thead>"""
 
+    date_opts = "".join(f'<option value="{html.escape(d)}">{html.escape(d)}</option>' for d in history_dates)
     india_toggle = (
         f'<button class="toggle-btn" data-toggle="india" data-total="{len(india_rows)}">'
-        f'Show all {len(india_rows)} India stocks</button>'
-        if len(india_rows) > 10 else ""
+        f'Show all {len(india_rows)} India stocks</button>' if len(india_rows) > 10 else ""
     )
     us_toggle = (
         f'<button class="toggle-btn" data-toggle="us" data-total="{len(us_rows)}">'
-        f'Show all {len(us_rows)} US stocks</button>'
-        if len(us_rows) > 10 else ""
+        f'Show all {len(us_rows)} US stocks</button>' if len(us_rows) > 10 else ""
     )
 
     return f"""<!DOCTYPE html>
@@ -170,109 +286,104 @@ def build_html(payload: Dict) -> str:
   <title>Top 10 Daily Stock Dashboard — India &amp; US</title>
   <style>
     :root {{
-      --bg: #0b1020;
-      --card: #121a30;
-      --card-border: #223052;
-      --text: #eef2ff;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --india: #818cf8;
-      --us: #34d399;
-      --pos: #22c55e;
-      --neg: #f43f5e;
+      --bg: #0b1020; --card: #121a30; --card-border: #223052;
+      --text: #eef2ff; --muted: #94a3b8; --accent: #38bdf8;
+      --india: #818cf8; --us: #34d399; --pos: #22c55e; --neg: #f43f5e; --warn: #f59e0b;
     }}
     * {{ box-sizing: border-box; }}
     body {{
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.45;
+      margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.45;
     }}
-    .wrap {{ max-width: 1220px; margin: 0 auto; padding: 24px 16px 48px; }}
-    header {{
-      display: flex; flex-wrap: wrap; justify-content: space-between;
-      align-items: flex-end; gap: 12px; margin-bottom: 18px;
+    .wrap {{ max-width: 1260px; margin: 0 auto; padding: 20px 14px 48px; }}
+    header {{ display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px; margin-bottom: 14px; }}
+    h1 {{ margin: 0; font-size: 1.7rem; letter-spacing: -0.02em; }}
+    .subtitle {{ color: var(--muted); font-size: 0.88rem; margin-top: 3px; }}
+    .regime-grid, .perf-grid {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; margin-bottom: 14px; }}
+    .regime-card, .perf-box {{ background: var(--card); border: 1px solid var(--card-border); border-radius: 12px; padding: 12px 14px; }}
+    .regime-on {{ border-left: 4px solid var(--pos); }}
+    .regime-off {{ border-left: 4px solid var(--neg); }}
+    .regime-neutral {{ border-left: 4px solid var(--warn); }}
+    .regime-top {{ display: flex; justify-content: space-between; align-items: center; }}
+    .regime-pill {{ font-size: 0.7rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: #1e293b; }}
+    .regime-sub {{ color: var(--muted); font-size: 0.8rem; margin-top: 4px; }}
+    .holdings-bar {{
+      background: linear-gradient(90deg, rgba(56,189,248,0.12), rgba(129,140,248,0.08));
+      border: 1px solid var(--card-border); border-radius: 12px; padding: 12px 14px; margin-bottom: 14px;
     }}
-    h1 {{ margin: 0; font-size: 1.75rem; letter-spacing: -0.02em; }}
-    .subtitle {{ color: var(--muted); font-size: 0.9rem; margin-top: 4px; }}
-    .stats {{
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 12px; margin-bottom: 18px;
-    }}
-    .stat {{
-      background: var(--card); border: 1px solid var(--card-border);
-      border-radius: 12px; padding: 14px 16px;
-    }}
-    .stat-label {{ color: var(--muted); font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.05em; }}
-    .stat-val {{ font-size: 1.3rem; font-weight: 700; margin-top: 4px; }}
-    .stat-sub {{ color: var(--muted); font-size: 0.78rem; margin-top: 2px; }}
+    .holdings-title {{ font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent); font-weight: 700; margin-bottom: 8px; }}
+    .holdings-list {{ display: flex; flex-wrap: wrap; gap: 8px; }}
+    .holding-chip {{ background: #0d1426; border: 1px solid var(--card-border); border-radius: 8px; padding: 6px 10px; display: flex; align-items: center; gap: 8px; font-size: 0.84rem; }}
+    .stats {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-bottom: 14px; }}
+    .stat {{ background: var(--card); border: 1px solid var(--card-border); border-radius: 12px; padding: 13px 15px; }}
+    .stat-label {{ color: var(--muted); font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.05em; }}
+    .stat-val {{ font-size: 1.25rem; font-weight: 700; margin-top: 4px; }}
     .toolbar {{
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
-      gap: 10px; margin-bottom: 18px; padding: 12px 16px;
+      gap: 10px; margin-bottom: 16px; padding: 10px 14px;
       background: var(--card); border: 1px solid var(--card-border); border-radius: 12px;
     }}
-    .controls {{ display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }}
-    button, input {{
+    .controls {{ display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }}
+    button, input, select {{
       background: #0d1426; color: var(--text); border: 1px solid var(--card-border);
-      border-radius: 8px; padding: 6px 12px; font-size: 0.85rem;
+      border-radius: 8px; padding: 6px 11px; font-size: 0.84rem;
     }}
     button {{ cursor: pointer; }}
-    button.active {{
-      background: var(--accent); color: #08101f; border-color: var(--accent); font-weight: 600;
-    }}
-    input {{ min-width: 210px; }}
-    .section {{
-      background: var(--card); border: 1px solid var(--card-border);
-      border-radius: 14px; padding: 18px; margin-bottom: 20px;
-    }}
+    button.active {{ background: var(--accent); color: #08101f; border-color: var(--accent); font-weight: 600; }}
+    .section {{ background: var(--card); border: 1px solid var(--card-border); border-radius: 14px; padding: 16px; margin-bottom: 18px; }}
     .section-india {{ border-top: 3px solid var(--india); }}
     .section-us {{ border-top: 3px solid var(--us); }}
-    .section-head {{
-      display: flex; flex-wrap: wrap; justify-content: space-between;
-      align-items: center; gap: 10px; margin-bottom: 12px;
-    }}
-    h2 {{ margin: 0; font-size: 1.2rem; display: flex; align-items: center; gap: 8px; }}
-    .pill {{ font-size: 0.72rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; }}
-    .pill-india {{ background: rgba(129, 140, 248, 0.2); color: #c7d2fe; }}
-    .pill-us {{ background: rgba(52, 211, 153, 0.2); color: #bbf7d0; }}
+    .section-head {{ display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }}
+    h2 {{ margin: 0; font-size: 1.18rem; display: flex; align-items: center; gap: 8px; }}
+    .pill {{ font-size: 0.7rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; }}
+    .pill-india {{ background: rgba(129,140,248,0.2); color: #c7d2fe; }}
+    .pill-us {{ background: rgba(52,211,153,0.2); color: #bbf7d0; }}
     .table-wrap {{ overflow-x: auto; }}
-    table {{ width: 100%; border-collapse: collapse; min-width: 840px; }}
-    th, td {{
-      text-align: left; padding: 10px 8px; border-bottom: 1px solid #1c2742;
-      vertical-align: top; font-size: 0.88rem;
-    }}
-    th {{ color: var(--muted); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; }}
+    table {{ width: 100%; border-collapse: collapse; min-width: 900px; }}
+    th, td {{ text-align: left; padding: 10px 8px; border-bottom: 1px solid #1c2742; vertical-align: top; font-size: 0.86rem; }}
+    th {{ color: var(--muted); font-size: 0.73rem; text-transform: uppercase; letter-spacing: 0.04em; }}
     .num {{ text-align: right; white-space: nowrap; }}
     .sym {{ font-weight: 700; }}
-    .sub {{ color: var(--muted); font-size: 0.78rem; }}
+    .sub {{ color: var(--muted); font-size: 0.76rem; }}
     .score-cell {{ font-weight: 700; color: var(--accent); }}
     .pos {{ color: var(--pos); font-weight: 600; }}
     .neg {{ color: var(--neg); font-weight: 600; }}
     .flat {{ color: var(--muted); }}
-    .badge {{
-      display: inline-block; padding: 3px 8px; border-radius: 999px;
-      font-size: 0.72rem; font-weight: 700; white-space: nowrap;
-    }}
-    .badge-strong-buy {{ background: rgba(34, 197, 94, 0.22); color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.45); }}
-    .badge-buy {{ background: rgba(56, 189, 248, 0.18); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.4); }}
-    .badge-hold {{ background: rgba(245, 158, 11, 0.18); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.35); }}
-    .badge-avoid {{ background: rgba(244, 63, 94, 0.18); color: #fda4af; border: 1px solid rgba(244, 63, 94, 0.4); }}
-    .cat {{
-      display: inline-block; font-size: 0.7rem; color: var(--accent);
-      background: rgba(56, 189, 248, 0.12); padding: 1px 6px; border-radius: 4px; margin-bottom: 3px;
-    }}
-    .headline {{ color: #cbd5e1; font-size: 0.8rem; max-width: 340px; }}
-    .toggle-wrap {{ text-align: center; margin-top: 12px; }}
-    .toggle-btn {{
-      background: transparent; color: var(--accent); border: 1px solid var(--card-border);
-      padding: 7px 16px; border-radius: 8px; font-weight: 600;
-    }}
+    .badge {{ display: inline-block; padding: 3px 8px; border-radius: 999px; font-size: 0.7rem; font-weight: 700; white-space: nowrap; }}
+    .badge-strong-buy {{ background: rgba(34,197,94,0.22); color: #4ade80; border: 1px solid rgba(34,197,94,0.45); }}
+    .badge-buy {{ background: rgba(56,189,248,0.18); color: #7dd3fc; border: 1px solid rgba(56,189,248,0.4); }}
+    .badge-hold {{ background: rgba(245,158,11,0.18); color: #fcd34d; border: 1px solid rgba(245,158,11,0.35); }}
+    .badge-avoid {{ background: rgba(244,63,94,0.18); color: #fda4af; border: 1px solid rgba(244,63,94,0.4); }}
+    .cat {{ display: inline-block; font-size: 0.68rem; color: var(--accent); background: rgba(56,189,248,0.12); padding: 1px 6px; border-radius: 4px; margin-bottom: 3px; }}
+    .note-tag {{ font-size: 0.68rem; color: #fcd34d; margin-top: 2px; }}
+    .warn-tag {{ font-size: 0.68rem; color: #fda4af; margin-top: 2px; }}
+    .headline {{ color: #cbd5e1; font-size: 0.78rem; max-width: 300px; }}
+    .toggle-wrap {{ text-align: center; margin-top: 10px; }}
+    .toggle-btn {{ background: transparent; color: var(--accent); border: 1px solid var(--card-border); padding: 7px 16px; border-radius: 8px; font-weight: 600; }}
     .extra-row {{ display: none; }}
-    .jump-links a {{
-      color: var(--accent); text-decoration: none; font-size: 0.85rem; margin-right: 12px; font-weight: 600;
-    }}
+    .jump-links a {{ color: var(--accent); text-decoration: none; font-size: 0.84rem; margin-right: 10px; font-weight: 600; }}
+    #historyModal {{ display: none; background: #0d1426; border: 1px solid var(--accent); border-radius: 12px; padding: 14px; margin-bottom: 16px; }}
     footer {{ color: var(--muted); font-size: 0.78rem; text-align: center; margin-top: 24px; }}
+
+    /* Mobile stacked card view */
+    @media (max-width: 768px) {{
+      table {{ min-width: 0; }}
+      thead {{ display: none; }}
+      tbody tr {{
+        display: block; background: #0d1426; border: 1px solid var(--card-border);
+        border-radius: 10px; padding: 10px 12px; margin-bottom: 10px;
+      }}
+      td {{
+        display: flex; justify-content: space-between; align-items: flex-start;
+        gap: 10px; border-bottom: 1px dashed #1e293b; padding: 5px 0; text-align: right;
+      }}
+      td:last-child {{ border-bottom: none; display: block; text-align: left; }}
+      td::before {{
+        content: attr(data-label); color: var(--muted); font-size: 0.72rem;
+        text-transform: uppercase; font-weight: 600; text-align: left;
+      }}
+      .headline {{ max-width: 100%; }}
+    }}
   </style>
 </head>
 <body>
@@ -280,21 +391,29 @@ def build_html(payload: Dict) -> str:
     <header>
       <div>
         <h1>Top 10 Daily Stock Dashboard</h1>
-        <div class="subtitle">Scans Top 100 India (Nifty 100) &amp; Top 100 US (S&amp;P 500) news daily — ranked by score</div>
+        <div class="subtitle">Top 100 India (Nifty 100) &amp; Top 100 US (S&amp;P 500) · Trend, ATR 1:2 Plan, Regime Gate &amp; Sector Cap</div>
       </div>
       <div class="subtitle">Last built: {html.escape(updated_at)}</div>
     </header>
+
+    <div class="regime-grid">
+      {render_regime_banner("India Market Regime", india_regime)}
+      {render_regime_banner("US Market Regime", us_regime)}
+    </div>
+
+    {render_holdings_strip(india_rows + us_rows)}
+    {render_perf_panel(perf)}
 
     <div class="stats">
       <div class="stat">
         <div class="stat-label">India (NSE) Signals</div>
         <div class="stat-val" style="color: var(--india);">{india_sb} Strong Buy · {india_buy} Buy</div>
-        <div class="stat-sub">Scanned {len(india_rows)} stocks · {html.escape(nse_date)}</div>
+        <div class="sub">Scanned {len(india_rows)} stocks · {html.escape(nse_date)}</div>
       </div>
       <div class="stat">
         <div class="stat-label">US (S&amp;P 500) Signals</div>
         <div class="stat-val" style="color: var(--us);">{us_sb} Strong Buy · {us_buy} Buy</div>
-        <div class="stat-sub">Scanned {len(us_rows)} stocks · {html.escape(us_date)}</div>
+        <div class="sub">Scanned {len(us_rows)} stocks · {html.escape(us_date)}</div>
       </div>
     </div>
 
@@ -308,24 +427,28 @@ def build_html(payload: Dict) -> str:
       </div>
       <div class="controls">
         <span class="jump-links">
-          <a href="#india-section">↓ India Top 10</a>
-          <a href="#us-section">↓ US Top 10</a>
+          <a href="#india-section">↓ India</a>
+          <a href="#us-section">↓ US</a>
         </span>
-        <input type="search" id="searchBox" placeholder="Search symbol or company..." />
+        <select id="historySelect" title="View past report snapshot">
+          <option value="">History archive...</option>
+          {date_opts}
+        </select>
+        <input type="search" id="searchBox" placeholder="Search symbol or sector..." />
       </div>
     </div>
+
+    <div id="historyModal"></div>
 
     <section id="india-section" class="section section-india">
       <div class="section-head">
         <h2>India Top 10 <span class="pill pill-india">NSE · INR ₹</span></h2>
-        <span class="subtitle">From {len(india_rows)} Nifty 100 stocks · {html.escape(nse_date)}</span>
+        <span class="subtitle">Max 3/sector in Top 10 · From {len(india_rows)} stocks · {html.escape(nse_date)}</span>
       </div>
       <div class="table-wrap">
         <table>
           {table_head}
-          <tbody>
-            {render_rows(india_rows, "india")}
-          </tbody>
+          <tbody>{render_rows(india_rows, "india")}</tbody>
         </table>
       </div>
       <div class="toggle-wrap">{india_toggle}</div>
@@ -334,14 +457,12 @@ def build_html(payload: Dict) -> str:
     <section id="us-section" class="section section-us">
       <div class="section-head">
         <h2>US Top 10 <span class="pill pill-us">NYSE / NASDAQ · USD $</span></h2>
-        <span class="subtitle">From {len(us_rows)} S&amp;P 500 stocks · {html.escape(us_date)}</span>
+        <span class="subtitle">Max 3/sector in Top 10 · From {len(us_rows)} stocks · {html.escape(us_date)}</span>
       </div>
       <div class="table-wrap">
         <table>
           {table_head}
-          <tbody>
-            {render_rows(us_rows, "us")}
-          </tbody>
+          <tbody>{render_rows(us_rows, "us")}</tbody>
         </table>
       </div>
       <div class="toggle-wrap">{us_toggle}</div>
@@ -356,6 +477,8 @@ def build_html(payload: Dict) -> str:
     const buttons = document.querySelectorAll('.controls button[data-filter]');
     const toggles = document.querySelectorAll('.toggle-btn');
     const searchBox = document.getElementById('searchBox');
+    const histSel = document.getElementById('historySelect');
+    const histModal = document.getElementById('historyModal');
     const rows = document.querySelectorAll('tr.stock-row');
     const expanded = {{ india: false, us: false }};
     let activeFilter = 'ALL';
@@ -381,7 +504,7 @@ def build_html(payload: Dict) -> str:
         const total = btn.getAttribute('data-total');
         expanded[grp] = !expanded[grp];
         btn.textContent = expanded[grp]
-          ? `Collapse back to Top 10`
+          ? 'Collapse back to Top 10'
           : `Show all ${{total}} ${{grp === 'india' ? 'India' : 'US'}} stocks`;
         applyFilters();
       }});
@@ -396,6 +519,31 @@ def build_html(payload: Dict) -> str:
       }});
     }});
     searchBox.addEventListener('input', applyFilters);
+
+    histSel.addEventListener('change', async () => {{
+      const d = histSel.value;
+      if (!d) {{ histModal.style.display = 'none'; return; }}
+      try {{
+        const res = await fetch(`history/${{d}}.json`);
+        const snap = await res.json();
+        const fmt = (arr) => (arr || []).slice(0, 5).map(r =>
+          `<div><b>${{r.symbol}}</b> (${{r.rating}}, ${{r.score}}) — ${{r.currency}}${{r.last_close ?? '—'}}</div>`
+        ).join('') || '<div>No rows</div>';
+        histModal.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <strong>Snapshot: ${{snap.date}}</strong>
+          <button onclick="document.getElementById('historyModal').style.display='none'">Close</button>
+        </div>
+        <div class="regime-grid">
+          <div><div class="sub">India Top 5</div>${{fmt(snap.india_top10)}}</div>
+          <div><div class="sub">US Top 5</div>${{fmt(snap.us_top10)}}</div>
+        </div>`;
+        histModal.style.display = 'block';
+      }} catch (e) {{
+        histModal.innerHTML = '<div class="sub">Could not load snapshot.</div>';
+        histModal.style.display = 'block';
+      }}
+    }});
+
     applyFilters();
   </script>
 </body>
@@ -407,8 +555,11 @@ def main() -> None:
     nse_path = find_latest_report(Path("data"))
     us_path = find_latest_report(Path("data_us"))
 
-    india_rows = load_market_rows(nse_path, "NSE", "₹", "last_close_inr")
-    us_rows = load_market_rows(us_path, "US", "$", "last_close_usd")
+    india_rows = diversify_top10_order(load_market_rows(nse_path, "NSE", "₹", "last_close_inr"), max_per_sector=3)
+    us_rows = diversify_top10_order(load_market_rows(us_path, "US", "$", "last_close_usd"), max_per_sector=3)
+    india_regime = load_json_safe(Path("data/market_regime.json"), {"status": "NEUTRAL", "note": "Run Phase 2 to populate."})
+    us_regime = load_json_safe(Path("data_us/market_regime.json"), {"status": "NEUTRAL", "note": "Run Phase 2 to populate."})
+    perf = load_json_safe(Path("docs/performance.json"), {})
 
     payload = {
         "updated_utc": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
@@ -420,9 +571,10 @@ def main() -> None:
 
     docs_dir = Path("docs")
     docs_dir.mkdir(parents=True, exist_ok=True)
+    hist_dates = save_history_snapshot(docs_dir, payload)
     (docs_dir / "latest.json").write_text(json.dumps(payload, indent=2), encoding="utf-8")
-    (docs_dir / "index.html").write_text(build_html(payload), encoding="utf-8")
-    print(f"Built docs/index.html — India Top 10/{len(india_rows)}, US Top 10/{len(us_rows)}")
+    (docs_dir / "index.html").write_text(build_html(payload, india_regime, us_regime, perf, hist_dates), encoding="utf-8")
+    print(f"Built docs/index.html — India Top 10/{len(india_rows)}, US Top 10/{len(us_rows)}, History snapshots: {len(hist_dates)}")
 
 
 if __name__ == "__main__":

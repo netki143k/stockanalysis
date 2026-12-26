@@ -2,3 +2,6 @@
 .venv/
 __pycache__/
 *.pyc
+.idea/
+Microsoft/
+data_us/realtime_30d_test.csv
