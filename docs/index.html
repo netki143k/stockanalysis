@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Daily Strong Buy Stock Dashboard</title>
+  <title>Daily Strong Buy Dashboard — India &amp; US Stocks</title>
   <style>
     :root {
       --bg: #0b1020;
@@ -12,6 +12,8 @@
       --text: #eef2ff;
       --muted: #94a3b8;
       --accent: #38bdf8;
+      --india: #818cf8;
+      --us: #34d399;
       --pos: #22c55e;
       --neg: #f43f5e;
       --warn: #f59e0b;
@@ -35,7 +37,7 @@
       justify-content: space-between;
       align-items: flex-end;
       gap: 12px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
     h1 {
       margin: 0;
@@ -44,14 +46,14 @@
     }
     .subtitle {
       color: var(--muted);
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       margin-top: 4px;
     }
     .stats {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
       gap: 12px;
-      margin-bottom: 22px;
+      margin-bottom: 18px;
     }
     .stat {
       background: var(--card);
@@ -61,33 +63,31 @@
     }
     .stat-label {
       color: var(--muted);
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       text-transform: uppercase;
       letter-spacing: 0.05em;
     }
     .stat-val {
-      font-size: 1.45rem;
+      font-size: 1.35rem;
       font-weight: 700;
       margin-top: 4px;
     }
-    .section {
-      background: var(--card);
-      border: 1px solid var(--card-border);
-      border-radius: 14px;
-      padding: 18px;
-      margin-bottom: 20px;
+    .stat-sub {
+      color: var(--muted);
+      font-size: 0.78rem;
+      margin-top: 2px;
     }
-    .section-head {
+    .toolbar {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      margin-bottom: 12px;
-    }
-    h2 {
-      margin: 0;
-      font-size: 1.15rem;
+      margin-bottom: 18px;
+      padding: 12px 16px;
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
     }
     .controls {
       display: flex;
@@ -109,12 +109,44 @@
       border-color: var(--accent);
       font-weight: 600;
     }
-    input { min-width: 190px; }
+    input { min-width: 210px; }
+    .section {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 20px;
+    }
+    .section-india { border-top: 3px solid var(--india); }
+    .section-us { border-top: 3px solid var(--us); }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    h2 {
+      margin: 0;
+      font-size: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .pill-india { background: rgba(129, 140, 248, 0.2); color: #c7d2fe; }
+    .pill-us { background: rgba(52, 211, 153, 0.2); color: #bbf7d0; }
     .table-wrap { overflow-x: auto; }
     table {
       width: 100%;
       border-collapse: collapse;
-      min-width: 860px;
+      min-width: 840px;
     }
     th, td {
       text-align: left;
@@ -125,7 +157,7 @@
     }
     th {
       color: var(--muted);
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       text-transform: uppercase;
       letter-spacing: 0.04em;
     }
@@ -148,16 +180,6 @@
     .badge-buy { background: rgba(56, 189, 248, 0.18); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.4); }
     .badge-hold { background: rgba(245, 158, 11, 0.18); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.35); }
     .badge-avoid { background: rgba(244, 63, 94, 0.18); color: #fda4af; border: 1px solid rgba(244, 63, 94, 0.4); }
-    .mkt-tag {
-      font-size: 0.65rem;
-      padding: 1px 5px;
-      border-radius: 4px;
-      margin-left: 4px;
-      vertical-align: middle;
-      font-weight: 700;
-    }
-    .mkt-nse { background: #312e81; color: #c7d2fe; }
-    .mkt-us { background: #14532d; color: #bbf7d0; }
     .cat {
       display: inline-block;
       font-size: 0.7rem;
@@ -168,6 +190,14 @@
       margin-bottom: 3px;
     }
     .headline { color: #cbd5e1; font-size: 0.8rem; max-width: 340px; }
+    .jump-links a {
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 0.85rem;
+      margin-right: 12px;
+      font-weight: 600;
+    }
+    .jump-links a:hover { text-decoration: underline; }
     footer {
       color: var(--muted);
       font-size: 0.78rem;
@@ -180,38 +210,50 @@
   <div class="wrap">
     <header>
       <div>
-        <h1>Daily Strong Buy Stock Dashboard</h1>
-        <div class="subtitle">Automated pre-market news &amp; rule-based scoring for NSE (India) and US markets</div>
+        <h1>Daily Stock Dashboard</h1>
+        <div class="subtitle">Separate India (NSE) &amp; US (NYSE/NASDAQ) pre-market news scoring</div>
       </div>
-      <div class="subtitle">Last built: 2026-12-26 15:10 UTC</div>
+      <div class="subtitle">Last built: 2026-12-26 15:20 UTC</div>
     </header>
 
     <div class="stats">
       <div class="stat">
-        <div class="stat-label">Strong Buy Signals</div>
-        <div class="stat-val" style="color: var(--pos);">0</div>
+        <div class="stat-label">India (NSE) Signals</div>
+        <div class="stat-val" style="color: var(--india);">0 Strong Buy · 0 Buy</div>
+        <div class="stat-sub">Report: 2026-12-26 · 10 stocks</div>
       </div>
       <div class="stat">
-        <div class="stat-label">Buy Signals</div>
-        <div class="stat-val" style="color: var(--accent);">0</div>
-      </div>
-      <div class="stat">
-        <div class="stat-label">NSE Report Date</div>
-        <div class="stat-val" style="font-size: 1.15rem;">2026-12-26</div>
-      </div>
-      <div class="stat">
-        <div class="stat-label">US Report Date</div>
-        <div class="stat-val" style="font-size: 1.15rem;">2026-12-26</div>
+        <div class="stat-label">US Signals</div>
+        <div class="stat-val" style="color: var(--us);">0 Strong Buy · 0 Buy</div>
+        <div class="stat-sub">Report: 2026-12-26 · 10 stocks</div>
       </div>
     </div>
 
-    <div class="section">
+    <div class="toolbar">
+      <div class="controls">
+        <button class="active" data-filter="ALL">All Ratings</button>
+        <button data-filter="STRONG BUY">Strong Buy</button>
+        <button data-filter="BUY">Buy</button>
+        <button data-filter="HOLD">Hold</button>
+        <button data-filter="AVOID">Avoid</button>
+      </div>
+      <div class="controls">
+        <span class="jump-links">
+          <a href="#india-section">↓ India (NSE)</a>
+          <a href="#us-section">↓ US Stocks</a>
+        </span>
+        <input type="search" id="searchBox" placeholder="Search symbol or company..." />
+      </div>
+    </div>
+
+    <section id="india-section" class="section section-india">
       <div class="section-head">
-        <h2>Top 10 Picks (Strong Buy &amp; Highest Score)</h2>
-        <span class="subtitle">20 stocks scored across latest runs</span>
+        <h2>India Stocks <span class="pill pill-india">NSE · INR ₹</span></h2>
+        <span class="subtitle">Report date: 2026-12-26 · Ranked by rating &amp; score</span>
       </div>
       <div class="table-wrap">
         <table>
+          
           <thead>
             <tr>
               <th class="num">#</th>
@@ -226,34 +268,29 @@
             </tr>
           </thead>
           <tbody>
-            <tr data-market="NSE" data-rating="HOLD" data-search="polycab.ns polycab india nse general"><td class="num">1</td><td><div class="sym">POLYCAB.NS <span class="mkt-tag mkt-nse">NSE</span></div><div class="sub">Polycab India</div></td><td><span class="badge badge-hold">HOLD</span></td><td class="num score-cell">55.3</td><td class="num">₹7,085.00</td><td class="num"><span class="pos">+0.39%</span></td><td class="num"><span class="pos">+2.23%</span></td><td class="num">59.2%</td><td><span class="cat">General</span><div class="headline">Home Improvement Trends in 2026: Safety, Quality and Changing Consumer Preferences Take Centre Stage - Indian Retailer</div></td></tr>
-<tr data-market="US" data-rating="HOLD" data-search="amzn amazon us general"><td class="num">2</td><td><div class="sym">AMZN <span class="mkt-tag mkt-us">US</span></div><div class="sub">Amazon</div></td><td><span class="badge badge-hold">HOLD</span></td><td class="num score-cell">53.2</td><td class="num">$274.21</td><td class="num"><span class="pos">+0.34%</span></td><td class="num"><span class="pos">+1.55%</span></td><td class="num">52.9%</td><td><span class="cat">General</span><div class="headline">Amazon: Accelerating AWS Growth, Custom Silicon, Improving Retail Margins, And An Attractive Valuation - Seeking Alpha</div></td></tr>
-<tr data-market="NSE" data-rating="HOLD" data-search="shriramfin.ns shriram finance nse general"><td class="num">3</td><td><div class="sym">SHRIRAMFIN.NS <span class="mkt-tag mkt-nse">NSE</span></div><div class="sub">Shriram Finance</div></td><td><span class="badge badge-hold">HOLD</span></td><td class="num score-cell">51.7</td><td class="num">₹872.30</td><td class="num"><span class="pos">+0.05%</span></td><td class="num"><span class="pos">+1.24%</span></td><td class="num">52.5%</td><td><span class="cat">General</span><div class="headline">Sensex, Nifty open higher tracking Asian gains and easing crude prices; realty leads sectoral rally - DD News</div></td></tr>
-<tr data-market="NSE" data-rating="HOLD" data-search="sbin.ns state bank of india nse general"><td class="num">4</td><td><div class="sym">SBIN.NS <span class="mkt-tag mkt-nse">NSE</span></div><div class="sub">State Bank of India</div></td><td><span class="badge badge-hold">HOLD</span></td><td class="num score-cell">50.5</td><td class="num">₹1,092.00</td><td class="num"><span class="neg">-0.05%</span></td><td class="num"><span class="pos">+2.23%</span></td><td class="num">60.3%</td><td><span class="cat">General</span><div class="headline">Sensex jumps 422 points, Nifty reclaims 26K mark on buying in IT, banking shares - DD News</div></td></tr>
-<tr data-market="NSE" data-rating="HOLD" data-search="infy.ns infosys nse general"><td class="num">5</td><td><div class="sym">INFY.NS <span class="mkt-tag mkt-nse">NSE</span></div><div class="sub">Infosys</div></td><td><span class="badge badge-hold">HOLD</span></td><td class="num score-cell">50.3</td><td class="num">₹1,083.50</td><td class="num"><span class="neg">-0.16%</span></td><td class="num"><span class="pos">+2.23%</span></td><td class="num">57.5%</td><td><span class="cat">General</span><div class="headline">Worst Nifty losers of 2026: Infosys, HDFC Bank, 8 others that dragged the benchmark lower. See full list - The Economic Times</div></td></tr>
-<tr data-market="NSE" data-rating="HOLD" data-search="icicibank.ns icici bank nse general"><td class="num">6</td><td><div class="sym">ICICIBANK.NS <span class="mkt-tag mkt-nse">NSE</span></div><div class="sub">ICICI Bank</div></td><td><span class="badge badge-hold">HOLD</span></td><td class="num score-cell">50.0</td><td class="num">₹1,630.00</td><td class="num"><span class="neg">-0.07%</span></td><td class="num"><span class="pos">+2.23%</span></td><td class="num">57.5%</td><td><span class="cat">General</span><div class="headline">Sensex jumps 422 points, Nifty reclaims 26K mark on buying in IT, banking shares - DD News</div></td></tr>
-<tr data-market="US" data-rating="HOLD" data-search="aapl apple us m&amp;a / partnership"><td class="num">7</td><td><div class="sym">AAPL <span class="mkt-tag mkt-us">US</span></div><div class="sub">Apple</div></td><td><span class="badge badge-hold">HOLD</span></td><td class="num score-cell">48.9</td><td class="num">$345.67</td><td class="num"><span class="neg">-0.19%</span></td><td class="num"><span class="pos">+1.41%</span></td><td class="num">48.4%</td><td><span class="cat">M&amp;A / Partnership</span><div class="headline">Billionaire George Soros&#x27; Fund Increased Its Stake in One Magnificent Seven Stock by 596% While Cutting Another by 26% - 24/7 Wall St.</div></td></tr>
-<tr data-market="NSE" data-rating="HOLD" data-search="bajfinance.ns bajaj finance nse general"><td class="num">8</td><td><div class="sym">BAJFINANCE.NS <span class="mkt-tag mkt-nse">NSE</span></div><div class="sub">Bajaj Finance</div></td><td><span class="badge badge-hold">HOLD</span></td><td class="num score-cell">48.8</td><td class="num">₹1,075.00</td><td class="num"><span class="neg">-0.06%</span></td><td class="num"><span class="pos">+2.23%</span></td><td class="num">54.5%</td><td><span class="cat">General</span><div class="headline">Sensex jumps 422 points, Nifty reclaims 26K mark on buying in IT, banking shares - DD News</div></td></tr>
-<tr data-market="NSE" data-rating="HOLD" data-search="lt.ns larsen &amp; toubro nse general"><td class="num">9</td><td><div class="sym">LT.NS <span class="mkt-tag mkt-nse">NSE</span></div><div class="sub">Larsen &amp; Toubro</div></td><td><span class="badge badge-hold">HOLD</span></td><td class="num score-cell">48.6</td><td class="num">₹4,220.00</td><td class="num"><span class="neg">-0.06%</span></td><td class="num"><span class="pos">+2.23%</span></td><td class="num">55.7%</td><td><span class="cat">General</span><div class="headline">Sensex jumps 422 points, Nifty reclaims 26K mark on buying in IT, banking shares - DD News</div></td></tr>
-<tr data-market="US" data-rating="HOLD" data-search="meta meta platforms us general"><td class="num">10</td><td><div class="sym">META <span class="mkt-tag mkt-us">US</span></div><div class="sub">Meta Platforms</div></td><td><span class="badge badge-hold">HOLD</span></td><td class="num score-cell">48.5</td><td class="num">$736.89</td><td class="num"><span class="pos">+0.28%</span></td><td class="num"><span class="pos">+1.69%</span></td><td class="num">48.6%</td><td><span class="cat">General</span><div class="headline">Certain Class B Common Stock of Meta Platforms, Inc. are subject to a Lock-Up Agreement Ending on 26-DEC-2026. - marketscreener.com</div></td></tr>
+            <tr class="stock-row" data-market="NSE" data-rating="HOLD" data-search="polycab.ns polycab india nse general"><td class="num">1</td><td><div class="sym">POLYCAB.NS</div><div class="sub">Polycab India</div></td><td><span class="badge badge-hold">HOLD</span></td><td class="num score-cell">55.3</td><td class="num">₹7,085.00</td><td class="num"><span class="pos">+0.39%</span></td><td class="num"><span class="pos">+2.23%</span></td><td class="num">59.2%</td><td><span class="cat">General</span><div class="headline">Home Improvement Trends in 2026: Safety, Quality and Changing Consumer Preferences Take Centre Stage - Indian Retailer</div></td></tr>
+<tr class="stock-row" data-market="NSE" data-rating="HOLD" data-search="shriramfin.ns shriram finance nse general"><td class="num">2</td><td><div class="sym">SHRIRAMFIN.NS</div><div class="sub">Shriram Finance</div></td><td><span class="badge badge-hold">HOLD</span></td><td class="num score-cell">51.7</td><td class="num">₹872.30</td><td class="num"><span class="pos">+0.05%</span></td><td class="num"><span class="pos">+1.24%</span></td><td class="num">52.5%</td><td><span class="cat">General</span><div class="headline">Sensex, Nifty open higher tracking Asian gains and easing crude prices; realty leads sectoral rally - DD News</div></td></tr>
+<tr class="stock-row" data-market="NSE" data-rating="HOLD" data-search="sbin.ns state bank of india nse general"><td class="num">3</td><td><div class="sym">SBIN.NS</div><div class="sub">State Bank of India</div></td><td><span class="badge badge-hold">HOLD</span></td><td class="num score-cell">50.5</td><td class="num">₹1,092.00</td><td class="num"><span class="neg">-0.05%</span></td><td class="num"><span class="pos">+2.23%</span></td><td class="num">60.3%</td><td><span class="cat">General</span><div class="headline">Sensex jumps 422 points, Nifty reclaims 26K mark on buying in IT, banking shares - DD News</div></td></tr>
+<tr class="stock-row" data-market="NSE" data-rating="HOLD" data-search="infy.ns infosys nse general"><td class="num">4</td><td><div class="sym">INFY.NS</div><div class="sub">Infosys</div></td><td><span class="badge badge-hold">HOLD</span></td><td class="num score-cell">50.3</td><td class="num">₹1,083.50</td><td class="num"><span class="neg">-0.16%</span></td><td class="num"><span class="pos">+2.23%</span></td><td class="num">57.5%</td><td><span class="cat">General</span><div class="headline">Worst Nifty losers of 2026: Infosys, HDFC Bank, 8 others that dragged the benchmark lower. See full list - The Economic Times</div></td></tr>
+<tr class="stock-row" data-market="NSE" data-rating="HOLD" data-search="icicibank.ns icici bank nse general"><td class="num">5</td><td><div class="sym">ICICIBANK.NS</div><div class="sub">ICICI Bank</div></td><td><span class="badge badge-hold">HOLD</span></td><td class="num score-cell">50.0</td><td class="num">₹1,630.00</td><td class="num"><span class="neg">-0.07%</span></td><td class="num"><span class="pos">+2.23%</span></td><td class="num">57.5%</td><td><span class="cat">General</span><div class="headline">Sensex jumps 422 points, Nifty reclaims 26K mark on buying in IT, banking shares - DD News</div></td></tr>
+<tr class="stock-row" data-market="NSE" data-rating="HOLD" data-search="bajfinance.ns bajaj finance nse general"><td class="num">6</td><td><div class="sym">BAJFINANCE.NS</div><div class="sub">Bajaj Finance</div></td><td><span class="badge badge-hold">HOLD</span></td><td class="num score-cell">48.8</td><td class="num">₹1,075.00</td><td class="num"><span class="neg">-0.06%</span></td><td class="num"><span class="pos">+2.23%</span></td><td class="num">54.5%</td><td><span class="cat">General</span><div class="headline">Sensex jumps 422 points, Nifty reclaims 26K mark on buying in IT, banking shares - DD News</div></td></tr>
+<tr class="stock-row" data-market="NSE" data-rating="HOLD" data-search="lt.ns larsen &amp; toubro nse general"><td class="num">7</td><td><div class="sym">LT.NS</div><div class="sub">Larsen &amp; Toubro</div></td><td><span class="badge badge-hold">HOLD</span></td><td class="num score-cell">48.6</td><td class="num">₹4,220.00</td><td class="num"><span class="neg">-0.06%</span></td><td class="num"><span class="pos">+2.23%</span></td><td class="num">55.7%</td><td><span class="cat">General</span><div class="headline">Sensex jumps 422 points, Nifty reclaims 26K mark on buying in IT, banking shares - DD News</div></td></tr>
+<tr class="stock-row" data-market="NSE" data-rating="HOLD" data-search="hdfcbank.ns hdfc bank nse general"><td class="num">8</td><td><div class="sym">HDFCBANK.NS</div><div class="sub">HDFC Bank</div></td><td><span class="badge badge-hold">HOLD</span></td><td class="num score-cell">48.3</td><td class="num">₹859.80</td><td class="num"><span class="neg">-0.24%</span></td><td class="num"><span class="pos">+2.29%</span></td><td class="num">59.4%</td><td><span class="cat">General</span><div class="headline">Worst Nifty losers of 2026: Infosys, HDFC Bank, 8 others that dragged the benchmark lower. See full list - The Economic Times</div></td></tr>
+<tr class="stock-row" data-market="NSE" data-rating="HOLD" data-search="reliance.ns reliance industries nse earnings"><td class="num">9</td><td><div class="sym">RELIANCE.NS</div><div class="sub">Reliance Industries</div></td><td><span class="badge badge-hold">HOLD</span></td><td class="num score-cell">47.4</td><td class="num">₹1,228.80</td><td class="num"><span class="neg">-0.10%</span></td><td class="num"><span class="pos">+1.29%</span></td><td class="num">53.5%</td><td><span class="cat">Earnings</span><div class="headline">NDTV Profit Live TV: Watch Business News &amp; Stock Market Live - NDTV Profit</div></td></tr>
+<tr class="stock-row" data-market="NSE" data-rating="HOLD" data-search="tcs.ns tata consultancy services nse general"><td class="num">10</td><td><div class="sym">TCS.NS</div><div class="sub">Tata Consultancy Services</div></td><td><span class="badge badge-hold">HOLD</span></td><td class="num score-cell">45.5</td><td class="num">₹2,474.90</td><td class="num"><span class="neg">-0.55%</span></td><td class="num"><span class="pos">+2.23%</span></td><td class="num">60.8%</td><td><span class="cat">General</span><div class="headline">Worst Nifty losers of 2026: Infosys, HDFC Bank, 8 others that dragged the benchmark lower. See full list - The Economic Times</div></td></tr>
           </tbody>
         </table>
       </div>
-    </div>
+    </section>
 
-    <div class="section">
+    <section id="us-section" class="section section-us">
       <div class="section-head">
-        <h2>All Tracked Stocks</h2>
-        <div class="controls">
-          <button class="active" data-filter="ALL">All</button>
-          <button data-filter="STRONG BUY">Strong Buy</button>
-          <button data-filter="NSE">NSE</button>
-          <button data-filter="US">US</button>
-          <input type="search" id="searchBox" placeholder="Search symbol or company..." />
-        </div>
+        <h2>US Stocks <span class="pill pill-us">NYSE / NASDAQ · USD $</span></h2>
+        <span class="subtitle">Report date: 2026-12-26 · Ranked by rating &amp; score</span>
       </div>
       <div class="table-wrap">
-        <table id="allTable">
+        <table>
+          
           <thead>
             <tr>
               <th class="num">#</th>
@@ -268,30 +305,20 @@
             </tr>
           </thead>
           <tbody>
-            <tr data-market="NSE" data-rating="HOLD" data-search="polycab.ns polycab india nse general"><td class="num">1</td><td><div class="sym">POLYCAB.NS <span class="mkt-tag mkt-nse">NSE</span></div><div class="sub">Polycab India</div></td><td><span class="badge badge-hold">HOLD</span></td><td class="num score-cell">55.3</td><td class="num">₹7,085.00</td><td class="num"><span class="pos">+0.39%</span></td><td class="num"><span class="pos">+2.23%</span></td><td class="num">59.2%</td><td><span class="cat">General</span><div class="headline">Home Improvement Trends in 2026: Safety, Quality and Changing Consumer Preferences Take Centre Stage - Indian Retailer</div></td></tr>
-<tr data-market="US" data-rating="HOLD" data-search="amzn amazon us general"><td class="num">2</td><td><div class="sym">AMZN <span class="mkt-tag mkt-us">US</span></div><div class="sub">Amazon</div></td><td><span class="badge badge-hold">HOLD</span></td><td class="num score-cell">53.2</td><td class="num">$274.21</td><td class="num"><span class="pos">+0.34%</span></td><td class="num"><span class="pos">+1.55%</span></td><td class="num">52.9%</td><td><span class="cat">General</span><div class="headline">Amazon: Accelerating AWS Growth, Custom Silicon, Improving Retail Margins, And An Attractive Valuation - Seeking Alpha</div></td></tr>
-<tr data-market="NSE" data-rating="HOLD" data-search="shriramfin.ns shriram finance nse general"><td class="num">3</td><td><div class="sym">SHRIRAMFIN.NS <span class="mkt-tag mkt-nse">NSE</span></div><div class="sub">Shriram Finance</div></td><td><span class="badge badge-hold">HOLD</span></td><td class="num score-cell">51.7</td><td class="num">₹872.30</td><td class="num"><span class="pos">+0.05%</span></td><td class="num"><span class="pos">+1.24%</span></td><td class="num">52.5%</td><td><span class="cat">General</span><div class="headline">Sensex, Nifty open higher tracking Asian gains and easing crude prices; realty leads sectoral rally - DD News</div></td></tr>
-<tr data-market="NSE" data-rating="HOLD" data-search="sbin.ns state bank of india nse general"><td class="num">4</td><td><div class="sym">SBIN.NS <span class="mkt-tag mkt-nse">NSE</span></div><div class="sub">State Bank of India</div></td><td><span class="badge badge-hold">HOLD</span></td><td class="num score-cell">50.5</td><td class="num">₹1,092.00</td><td class="num"><span class="neg">-0.05%</span></td><td class="num"><span class="pos">+2.23%</span></td><td class="num">60.3%</td><td><span class="cat">General</span><div class="headline">Sensex jumps 422 points, Nifty reclaims 26K mark on buying in IT, banking shares - DD News</div></td></tr>
-<tr data-market="NSE" data-rating="HOLD" data-search="infy.ns infosys nse general"><td class="num">5</td><td><div class="sym">INFY.NS <span class="mkt-tag mkt-nse">NSE</span></div><div class="sub">Infosys</div></td><td><span class="badge badge-hold">HOLD</span></td><td class="num score-cell">50.3</td><td class="num">₹1,083.50</td><td class="num"><span class="neg">-0.16%</span></td><td class="num"><span class="pos">+2.23%</span></td><td class="num">57.5%</td><td><span class="cat">General</span><div class="headline">Worst Nifty losers of 2026: Infosys, HDFC Bank, 8 others that dragged the benchmark lower. See full list - The Economic Times</div></td></tr>
-<tr data-market="NSE" data-rating="HOLD" data-search="icicibank.ns icici bank nse general"><td class="num">6</td><td><div class="sym">ICICIBANK.NS <span class="mkt-tag mkt-nse">NSE</span></div><div class="sub">ICICI Bank</div></td><td><span class="badge badge-hold">HOLD</span></td><td class="num score-cell">50.0</td><td class="num">₹1,630.00</td><td class="num"><span class="neg">-0.07%</span></td><td class="num"><span class="pos">+2.23%</span></td><td class="num">57.5%</td><td><span class="cat">General</span><div class="headline">Sensex jumps 422 points, Nifty reclaims 26K mark on buying in IT, banking shares - DD News</div></td></tr>
-<tr data-market="US" data-rating="HOLD" data-search="aapl apple us m&amp;a / partnership"><td class="num">7</td><td><div class="sym">AAPL <span class="mkt-tag mkt-us">US</span></div><div class="sub">Apple</div></td><td><span class="badge badge-hold">HOLD</span></td><td class="num score-cell">48.9</td><td class="num">$345.67</td><td class="num"><span class="neg">-0.19%</span></td><td class="num"><span class="pos">+1.41%</span></td><td class="num">48.4%</td><td><span class="cat">M&amp;A / Partnership</span><div class="headline">Billionaire George Soros&#x27; Fund Increased Its Stake in One Magnificent Seven Stock by 596% While Cutting Another by 26% - 24/7 Wall St.</div></td></tr>
-<tr data-market="NSE" data-rating="HOLD" data-search="bajfinance.ns bajaj finance nse general"><td class="num">8</td><td><div class="sym">BAJFINANCE.NS <span class="mkt-tag mkt-nse">NSE</span></div><div class="sub">Bajaj Finance</div></td><td><span class="badge badge-hold">HOLD</span></td><td class="num score-cell">48.8</td><td class="num">₹1,075.00</td><td class="num"><span class="neg">-0.06%</span></td><td class="num"><span class="pos">+2.23%</span></td><td class="num">54.5%</td><td><span class="cat">General</span><div class="headline">Sensex jumps 422 points, Nifty reclaims 26K mark on buying in IT, banking shares - DD News</div></td></tr>
-<tr data-market="NSE" data-rating="HOLD" data-search="lt.ns larsen &amp; toubro nse general"><td class="num">9</td><td><div class="sym">LT.NS <span class="mkt-tag mkt-nse">NSE</span></div><div class="sub">Larsen &amp; Toubro</div></td><td><span class="badge badge-hold">HOLD</span></td><td class="num score-cell">48.6</td><td class="num">₹4,220.00</td><td class="num"><span class="neg">-0.06%</span></td><td class="num"><span class="pos">+2.23%</span></td><td class="num">55.7%</td><td><span class="cat">General</span><div class="headline">Sensex jumps 422 points, Nifty reclaims 26K mark on buying in IT, banking shares - DD News</div></td></tr>
-<tr data-market="US" data-rating="HOLD" data-search="meta meta platforms us general"><td class="num">10</td><td><div class="sym">META <span class="mkt-tag mkt-us">US</span></div><div class="sub">Meta Platforms</div></td><td><span class="badge badge-hold">HOLD</span></td><td class="num score-cell">48.5</td><td class="num">$736.89</td><td class="num"><span class="pos">+0.28%</span></td><td class="num"><span class="pos">+1.69%</span></td><td class="num">48.6%</td><td><span class="cat">General</span><div class="headline">Certain Class B Common Stock of Meta Platforms, Inc. are subject to a Lock-Up Agreement Ending on 26-DEC-2026. - marketscreener.com</div></td></tr>
-<tr data-market="NSE" data-rating="HOLD" data-search="hdfcbank.ns hdfc bank nse general"><td class="num">11</td><td><div class="sym">HDFCBANK.NS <span class="mkt-tag mkt-nse">NSE</span></div><div class="sub">HDFC Bank</div></td><td><span class="badge badge-hold">HOLD</span></td><td class="num score-cell">48.3</td><td class="num">₹859.80</td><td class="num"><span class="neg">-0.24%</span></td><td class="num"><span class="pos">+2.29%</span></td><td class="num">59.4%</td><td><span class="cat">General</span><div class="headline">Worst Nifty losers of 2026: Infosys, HDFC Bank, 8 others that dragged the benchmark lower. See full list - The Economic Times</div></td></tr>
-<tr data-market="US" data-rating="HOLD" data-search="avgo broadcom us general"><td class="num">12</td><td><div class="sym">AVGO <span class="mkt-tag mkt-us">US</span></div><div class="sub">Broadcom</div></td><td><span class="badge badge-hold">HOLD</span></td><td class="num score-cell">48.3</td><td class="num">$398.38</td><td class="num"><span class="pos">+0.03%</span></td><td class="num"><span class="pos">+1.55%</span></td><td class="num">51.6%</td><td><span class="cat">General</span><div class="headline">If Anthropic and Broadcom Are Both Worth $2 Trillion, Alphabet Stock Is a Screaming Buy - The Motley Fool</div></td></tr>
-<tr data-market="US" data-rating="HOLD" data-search="msft microsoft us m&amp;a / partnership"><td class="num">13</td><td><div class="sym">MSFT <span class="mkt-tag mkt-us">US</span></div><div class="sub">Microsoft</div></td><td><span class="badge badge-hold">HOLD</span></td><td class="num score-cell">47.6</td><td class="num">$466.63</td><td class="num"><span class="neg">-0.18%</span></td><td class="num"><span class="pos">+3.33%</span></td><td class="num">54.3%</td><td><span class="cat">M&amp;A / Partnership</span><div class="headline">Is Microsoft (MSFT) Fully Valued Following Its Bosch AI Partnership? - Yahoo Finance</div></td></tr>
-<tr data-market="US" data-rating="HOLD" data-search="tsla tesla us general"><td class="num">14</td><td><div class="sym">TSLA <span class="mkt-tag mkt-us">US</span></div><div class="sub">Tesla</div></td><td><span class="badge badge-hold">HOLD</span></td><td class="num score-cell">47.6</td><td class="num">$393.52</td><td class="num"><span class="pos">+0.01%</span></td><td class="num"><span class="pos">+3.33%</span></td><td class="num">50.5%</td><td><span class="cat">General</span><div class="headline">1 &quot;Magnificent Seven&quot; Stock to Buy Ahead of 2027, and 1 to Sell - The Globe and Mail</div></td></tr>
-<tr data-market="NSE" data-rating="HOLD" data-search="reliance.ns reliance industries nse earnings"><td class="num">15</td><td><div class="sym">RELIANCE.NS <span class="mkt-tag mkt-nse">NSE</span></div><div class="sub">Reliance Industries</div></td><td><span class="badge badge-hold">HOLD</span></td><td class="num score-cell">47.4</td><td class="num">₹1,228.80</td><td class="num"><span class="neg">-0.10%</span></td><td class="num"><span class="pos">+1.29%</span></td><td class="num">53.5%</td><td><span class="cat">Earnings</span><div class="headline">NDTV Profit Live TV: Watch Business News &amp; Stock Market Live - NDTV Profit</div></td></tr>
-<tr data-market="NSE" data-rating="HOLD" data-search="tcs.ns tata consultancy services nse general"><td class="num">16</td><td><div class="sym">TCS.NS <span class="mkt-tag mkt-nse">NSE</span></div><div class="sub">Tata Consultancy Services</div></td><td><span class="badge badge-hold">HOLD</span></td><td class="num score-cell">45.5</td><td class="num">₹2,474.90</td><td class="num"><span class="neg">-0.55%</span></td><td class="num"><span class="pos">+2.23%</span></td><td class="num">60.8%</td><td><span class="cat">General</span><div class="headline">Worst Nifty losers of 2026: Infosys, HDFC Bank, 8 others that dragged the benchmark lower. See full list - The Economic Times</div></td></tr>
-<tr data-market="US" data-rating="HOLD" data-search="jpm jpmorgan chase us general"><td class="num">17</td><td><div class="sym">JPM <span class="mkt-tag mkt-us">US</span></div><div class="sub">JPMorgan Chase</div></td><td><span class="badge badge-hold">HOLD</span></td><td class="num score-cell">45.5</td><td class="num">$311.50</td><td class="num"><span class="neg">-0.04%</span></td><td class="num"><span class="pos">+1.33%</span></td><td class="num">50.4%</td><td><span class="cat">General</span><div class="headline">JPMorgan Chase Bank, N.A. Capped Point to Point CD ACQROXX (ACQROXX) Stock Price, News, Quote &amp; History - Yahoo! Finance Canada</div></td></tr>
-<tr data-market="US" data-rating="HOLD" data-search="lly eli lilly us general"><td class="num">18</td><td><div class="sym">LLY <span class="mkt-tag mkt-us">US</span></div><div class="sub">Eli Lilly</div></td><td><span class="badge badge-hold">HOLD</span></td><td class="num score-cell">45.4</td><td class="num">$1,349.81</td><td class="num"><span class="neg">-0.10%</span></td><td class="num"><span class="pos">+1.55%</span></td><td class="num">50.9%</td><td><span class="cat">General</span><div class="headline">What Eli Lilly (LLY) Doubters Got Wrong - Simply Wall St</div></td></tr>
-<tr data-market="US" data-rating="AVOID" data-search="nvda nvidia us earnings"><td class="num">19</td><td><div class="sym">NVDA <span class="mkt-tag mkt-us">US</span></div><div class="sub">Nvidia</div></td><td><span class="badge badge-avoid">AVOID</span></td><td class="num score-cell">44.9</td><td class="num">$141.83</td><td class="num"><span class="neg">-0.17%</span></td><td class="num"><span class="pos">+2.55%</span></td><td class="num">54.7%</td><td><span class="cat">Earnings</span><div class="headline">Walmart Stock Costs About 3 Times as Much as Nvidia&#x27;s for Every Dollar of Profit. Here&#x27;s What I Think It&#x27;s Worth. - Nasdaq</div></td></tr>
-<tr data-market="US" data-rating="AVOID" data-search="googl alphabet us general"><td class="num">20</td><td><div class="sym">GOOGL <span class="mkt-tag mkt-us">US</span></div><div class="sub">Alphabet</div></td><td><span class="badge badge-avoid">AVOID</span></td><td class="num score-cell">43.6</td><td class="num">$292.91</td><td class="num"><span class="neg">-0.11%</span></td><td class="num"><span class="pos">+1.55%</span></td><td class="num">53.8%</td><td><span class="cat">General</span><div class="headline">If Anthropic and Broadcom Are Both Worth $2 Trillion, Alphabet Stock Is a Screaming Buy - The Motley Fool</div></td></tr>
+            <tr class="stock-row" data-market="US" data-rating="HOLD" data-search="amzn amazon us general"><td class="num">1</td><td><div class="sym">AMZN</div><div class="sub">Amazon</div></td><td><span class="badge badge-hold">HOLD</span></td><td class="num score-cell">53.2</td><td class="num">$274.21</td><td class="num"><span class="pos">+0.34%</span></td><td class="num"><span class="pos">+1.55%</span></td><td class="num">52.9%</td><td><span class="cat">General</span><div class="headline">Amazon: Accelerating AWS Growth, Custom Silicon, Improving Retail Margins, And An Attractive Valuation - Seeking Alpha</div></td></tr>
+<tr class="stock-row" data-market="US" data-rating="HOLD" data-search="aapl apple us m&amp;a / partnership"><td class="num">2</td><td><div class="sym">AAPL</div><div class="sub">Apple</div></td><td><span class="badge badge-hold">HOLD</span></td><td class="num score-cell">48.9</td><td class="num">$345.67</td><td class="num"><span class="neg">-0.19%</span></td><td class="num"><span class="pos">+1.41%</span></td><td class="num">48.4%</td><td><span class="cat">M&amp;A / Partnership</span><div class="headline">Billionaire George Soros&#x27; Fund Increased Its Stake in One Magnificent Seven Stock by 596% While Cutting Another by 26% - 24/7 Wall St.</div></td></tr>
+<tr class="stock-row" data-market="US" data-rating="HOLD" data-search="meta meta platforms us general"><td class="num">3</td><td><div class="sym">META</div><div class="sub">Meta Platforms</div></td><td><span class="badge badge-hold">HOLD</span></td><td class="num score-cell">48.5</td><td class="num">$736.89</td><td class="num"><span class="pos">+0.28%</span></td><td class="num"><span class="pos">+1.69%</span></td><td class="num">48.6%</td><td><span class="cat">General</span><div class="headline">Certain Class B Common Stock of Meta Platforms, Inc. are subject to a Lock-Up Agreement Ending on 26-DEC-2026. - marketscreener.com</div></td></tr>
+<tr class="stock-row" data-market="US" data-rating="HOLD" data-search="avgo broadcom us general"><td class="num">4</td><td><div class="sym">AVGO</div><div class="sub">Broadcom</div></td><td><span class="badge badge-hold">HOLD</span></td><td class="num score-cell">48.3</td><td class="num">$398.38</td><td class="num"><span class="pos">+0.03%</span></td><td class="num"><span class="pos">+1.55%</span></td><td class="num">51.6%</td><td><span class="cat">General</span><div class="headline">If Anthropic and Broadcom Are Both Worth $2 Trillion, Alphabet Stock Is a Screaming Buy - The Motley Fool</div></td></tr>
+<tr class="stock-row" data-market="US" data-rating="HOLD" data-search="msft microsoft us m&amp;a / partnership"><td class="num">5</td><td><div class="sym">MSFT</div><div class="sub">Microsoft</div></td><td><span class="badge badge-hold">HOLD</span></td><td class="num score-cell">47.6</td><td class="num">$466.63</td><td class="num"><span class="neg">-0.18%</span></td><td class="num"><span class="pos">+3.33%</span></td><td class="num">54.3%</td><td><span class="cat">M&amp;A / Partnership</span><div class="headline">Is Microsoft (MSFT) Fully Valued Following Its Bosch AI Partnership? - Yahoo Finance</div></td></tr>
+<tr class="stock-row" data-market="US" data-rating="HOLD" data-search="tsla tesla us general"><td class="num">6</td><td><div class="sym">TSLA</div><div class="sub">Tesla</div></td><td><span class="badge badge-hold">HOLD</span></td><td class="num score-cell">47.6</td><td class="num">$393.52</td><td class="num"><span class="pos">+0.01%</span></td><td class="num"><span class="pos">+3.33%</span></td><td class="num">50.5%</td><td><span class="cat">General</span><div class="headline">1 &quot;Magnificent Seven&quot; Stock to Buy Ahead of 2027, and 1 to Sell - The Globe and Mail</div></td></tr>
+<tr class="stock-row" data-market="US" data-rating="HOLD" data-search="jpm jpmorgan chase us general"><td class="num">7</td><td><div class="sym">JPM</div><div class="sub">JPMorgan Chase</div></td><td><span class="badge badge-hold">HOLD</span></td><td class="num score-cell">45.5</td><td class="num">$311.50</td><td class="num"><span class="neg">-0.04%</span></td><td class="num"><span class="pos">+1.33%</span></td><td class="num">50.4%</td><td><span class="cat">General</span><div class="headline">JPMorgan Chase Bank, N.A. Capped Point to Point CD ACQROXX (ACQROXX) Stock Price, News, Quote &amp; History - Yahoo! Finance Canada</div></td></tr>
+<tr class="stock-row" data-market="US" data-rating="HOLD" data-search="lly eli lilly us general"><td class="num">8</td><td><div class="sym">LLY</div><div class="sub">Eli Lilly</div></td><td><span class="badge badge-hold">HOLD</span></td><td class="num score-cell">45.4</td><td class="num">$1,349.81</td><td class="num"><span class="neg">-0.10%</span></td><td class="num"><span class="pos">+1.55%</span></td><td class="num">50.9%</td><td><span class="cat">General</span><div class="headline">What Eli Lilly (LLY) Doubters Got Wrong - Simply Wall St</div></td></tr>
+<tr class="stock-row" data-market="US" data-rating="AVOID" data-search="nvda nvidia us earnings"><td class="num">9</td><td><div class="sym">NVDA</div><div class="sub">Nvidia</div></td><td><span class="badge badge-avoid">AVOID</span></td><td class="num score-cell">44.9</td><td class="num">$141.83</td><td class="num"><span class="neg">-0.17%</span></td><td class="num"><span class="pos">+2.55%</span></td><td class="num">54.7%</td><td><span class="cat">Earnings</span><div class="headline">Walmart Stock Costs About 3 Times as Much as Nvidia&#x27;s for Every Dollar of Profit. Here&#x27;s What I Think It&#x27;s Worth. - Nasdaq</div></td></tr>
+<tr class="stock-row" data-market="US" data-rating="AVOID" data-search="googl alphabet us general"><td class="num">10</td><td><div class="sym">GOOGL</div><div class="sub">Alphabet</div></td><td><span class="badge badge-avoid">AVOID</span></td><td class="num score-cell">43.6</td><td class="num">$292.91</td><td class="num"><span class="neg">-0.11%</span></td><td class="num"><span class="pos">+1.55%</span></td><td class="num">53.8%</td><td><span class="cat">General</span><div class="headline">If Anthropic and Broadcom Are Both Worth $2 Trillion, Alphabet Stock Is a Screaming Buy - The Motley Fool</div></td></tr>
           </tbody>
         </table>
       </div>
-    </div>
+    </section>
 
     <footer>
       <em>This is for informational purposes only. For financial advice, consult a professional.</em>
@@ -301,18 +328,15 @@
   <script>
     const buttons = document.querySelectorAll('.controls button[data-filter]');
     const searchBox = document.getElementById('searchBox');
-    const rows = document.querySelectorAll('#allTable tbody tr');
+    const rows = document.querySelectorAll('tr.stock-row');
     let activeFilter = 'ALL';
 
     function applyFilters() {
       const q = (searchBox.value || '').trim().toLowerCase();
       rows.forEach((tr) => {
-        const mkt = tr.getAttribute('data-market') || '';
         const rating = tr.getAttribute('data-rating') || '';
         const search = tr.getAttribute('data-search') || '';
-        let ok = true;
-        if (activeFilter === 'STRONG BUY') ok = rating === 'STRONG BUY';
-        else if (activeFilter === 'NSE' || activeFilter === 'US') ok = mkt === activeFilter;
+        let ok = activeFilter === 'ALL' ? true : rating === activeFilter;
         if (ok && q) ok = search.includes(q);
         tr.style.display = ok ? '' : 'none';
       });

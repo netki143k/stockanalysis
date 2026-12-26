@@ -1,5 +1,6 @@
 """
-Build a static GitHub Pages HTML dashboard from the latest NSE and US pre-market CSV reports.
+Build a static HTML dashboard with separate India (NSE) and US (NYSE/NASDAQ) sections
+from the latest pre-market CSV reports.
 
 Outputs:
   - docs/index.html
@@ -32,10 +33,7 @@ def load_market_rows(report_path: Optional[Path], market: str, currency: str, pr
     rows: List[Dict] = []
     for _, r in df.iterrows():
         price_val = r.get(price_col)
-        if pd.isna(price_val):
-            price_val = None
-        else:
-            price_val = round(float(price_val), 2)
+        price_val = None if pd.isna(price_val) else round(float(price_val), 2)
 
         def _num(col: str, default: float = 0.0) -> float:
             val = r.get(col, default)
@@ -60,7 +58,21 @@ def load_market_rows(report_path: Optional[Path], market: str, currency: str, pr
             "top_category": str(r.get("top_category", "General")),
             "top_headline": str(r.get("top_headline", "")),
         })
-    return rows
+    return sort_rows(rows)
+
+
+def sort_rows(rows: List[Dict]) -> List[Dict]:
+    def _rank(r: Dict) -> int:
+        rt = r["rating"].upper()
+        if "STRONG BUY" in rt:
+            return 3
+        if rt == "BUY":
+            return 2
+        if rt == "HOLD":
+            return 1
+        return 0
+
+    return sorted(rows, key=lambda x: (_rank(x), x["score"]), reverse=True)
 
 
 def rating_badge(rating: str) -> str:
@@ -88,36 +100,25 @@ def fmt_pct(val: float) -> str:
     return f'<span class="{cls}">{sign}{val:.2f}%</span>'
 
 
-def build_html(payload: Dict) -> str:
-    all_rows: List[Dict] = payload["rows"]
-    updated_at: str = payload["updated_utc"]
-    nse_date: str = payload["nse_report_date"] or "Not yet run"
-    us_date: str = payload["us_report_date"] or "Not yet run"
-
-    strong_buys = [r for r in all_rows if r["rating"].upper() == "STRONG BUY"]
-    buys = [r for r in all_rows if r["rating"].upper() == "BUY"]
-    # Top 10 priority: STRONG BUY first, then highest composite score
-    top_10 = sorted(
-        all_rows,
-        key=lambda x: (
-            2 if x["rating"].upper() == "STRONG BUY" else (1 if x["rating"].upper() == "BUY" else 0),
-            x["score"],
-        ),
-        reverse=True,
-    )[:10]
-
-    def render_tr(idx: int, r: Dict) -> str:
+def render_rows(rows: List[Dict]) -> str:
+    if not rows:
+        return (
+            '<tr><td colspan="9" style="text-align:center;color:var(--muted);padding:24px;">'
+            'No pre-market report found yet for this market. Run the daily workflow to populate.'
+            '</td></tr>'
+        )
+    out = []
+    for idx, r in enumerate(rows, start=1):
         headline_esc = html.escape(r["top_headline"])
         sym_esc = html.escape(r["symbol"])
         name_esc = html.escape(r["company_name"])
         mkt = html.escape(r["market"])
         cat_esc = html.escape(r["top_category"])
-        return (
-            f'<tr data-market="{mkt}" data-rating="{html.escape(r["rating"].upper())}" '
+        out.append(
+            f'<tr class="stock-row" data-market="{mkt}" data-rating="{html.escape(r["rating"].upper())}" '
             f'data-search="{sym_esc.lower()} {name_esc.lower()} {mkt.lower()} {cat_esc.lower()}">'
             f'<td class="num">{idx}</td>'
-            f'<td><div class="sym">{sym_esc} <span class="mkt-tag mkt-{mkt.lower()}">{mkt}</span></div>'
-            f'<div class="sub">{name_esc}</div></td>'
+            f'<td><div class="sym">{sym_esc}</div><div class="sub">{name_esc}</div></td>'
             f'<td>{rating_badge(r["rating"])}</td>'
             f'<td class="num score-cell">{r["score"]:.1f}</td>'
             f'<td class="num">{fmt_price(r["last_close"], r["currency"])}</td>'
@@ -127,19 +128,42 @@ def build_html(payload: Dict) -> str:
             f'<td><span class="cat">{cat_esc}</span><div class="headline">{headline_esc}</div></td>'
             f"</tr>"
         )
+    return "\n".join(out)
 
-    top_rows_html = "\n".join(render_tr(i + 1, r) for i, r in enumerate(top_10))
-    all_rows_html = "\n".join(
-        render_tr(i + 1, r)
-        for i, r in enumerate(sorted(all_rows, key=lambda x: x["score"], reverse=True))
-    )
+
+def build_html(payload: Dict) -> str:
+    india_rows: List[Dict] = payload["india_rows"]
+    us_rows: List[Dict] = payload["us_rows"]
+    updated_at: str = payload["updated_utc"]
+    nse_date: str = payload["nse_report_date"] or "Not yet run"
+    us_date: str = payload["us_report_date"] or "Not yet run"
+
+    india_sb = sum(1 for r in india_rows if r["rating"].upper() == "STRONG BUY")
+    india_buy = sum(1 for r in india_rows if r["rating"].upper() == "BUY")
+    us_sb = sum(1 for r in us_rows if r["rating"].upper() == "STRONG BUY")
+    us_buy = sum(1 for r in us_rows if r["rating"].upper() == "BUY")
+
+    table_head = """
+          <thead>
+            <tr>
+              <th class="num">#</th>
+              <th>Stock</th>
+              <th>Rating</th>
+              <th class="num">Score</th>
+              <th class="num">Last Close</th>
+              <th class="num">Exp 1D</th>
+              <th class="num">P75 Upside</th>
+              <th class="num">Win Rate</th>
+              <th>Top Catalyst</th>
+            </tr>
+          </thead>"""
 
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Daily Strong Buy Stock Dashboard</title>
+  <title>Daily Strong Buy Dashboard — India &amp; US Stocks</title>
   <style>
     :root {{
       --bg: #0b1020;
@@ -148,6 +172,8 @@ def build_html(payload: Dict) -> str:
       --text: #eef2ff;
       --muted: #94a3b8;
       --accent: #38bdf8;
+      --india: #818cf8;
+      --us: #34d399;
       --pos: #22c55e;
       --neg: #f43f5e;
       --warn: #f59e0b;
@@ -171,7 +197,7 @@ def build_html(payload: Dict) -> str:
       justify-content: space-between;
       align-items: flex-end;
       gap: 12px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }}
     h1 {{
       margin: 0;
@@ -180,14 +206,14 @@ def build_html(payload: Dict) -> str:
     }}
     .subtitle {{
       color: var(--muted);
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       margin-top: 4px;
     }}
     .stats {{
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
       gap: 12px;
-      margin-bottom: 22px;
+      margin-bottom: 18px;
     }}
     .stat {{
       background: var(--card);
@@ -197,33 +223,31 @@ def build_html(payload: Dict) -> str:
     }}
     .stat-label {{
       color: var(--muted);
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       text-transform: uppercase;
       letter-spacing: 0.05em;
     }}
     .stat-val {{
-      font-size: 1.45rem;
+      font-size: 1.35rem;
       font-weight: 700;
       margin-top: 4px;
     }}
-    .section {{
-      background: var(--card);
-      border: 1px solid var(--card-border);
-      border-radius: 14px;
-      padding: 18px;
-      margin-bottom: 20px;
+    .stat-sub {{
+      color: var(--muted);
+      font-size: 0.78rem;
+      margin-top: 2px;
     }}
-    .section-head {{
+    .toolbar {{
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      margin-bottom: 12px;
-    }}
-    h2 {{
-      margin: 0;
-      font-size: 1.15rem;
+      margin-bottom: 18px;
+      padding: 12px 16px;
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
     }}
     .controls {{
       display: flex;
@@ -245,12 +269,44 @@ def build_html(payload: Dict) -> str:
       border-color: var(--accent);
       font-weight: 600;
     }}
-    input {{ min-width: 190px; }}
+    input {{ min-width: 210px; }}
+    .section {{
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 20px;
+    }}
+    .section-india {{ border-top: 3px solid var(--india); }}
+    .section-us {{ border-top: 3px solid var(--us); }}
+    .section-head {{
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }}
+    h2 {{
+      margin: 0;
+      font-size: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }}
+    .pill {{
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }}
+    .pill-india {{ background: rgba(129, 140, 248, 0.2); color: #c7d2fe; }}
+    .pill-us {{ background: rgba(52, 211, 153, 0.2); color: #bbf7d0; }}
     .table-wrap {{ overflow-x: auto; }}
     table {{
       width: 100%;
       border-collapse: collapse;
-      min-width: 860px;
+      min-width: 840px;
     }}
     th, td {{
       text-align: left;
@@ -261,7 +317,7 @@ def build_html(payload: Dict) -> str:
     }}
     th {{
       color: var(--muted);
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       text-transform: uppercase;
       letter-spacing: 0.04em;
     }}
@@ -284,16 +340,6 @@ def build_html(payload: Dict) -> str:
     .badge-buy {{ background: rgba(56, 189, 248, 0.18); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.4); }}
     .badge-hold {{ background: rgba(245, 158, 11, 0.18); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.35); }}
     .badge-avoid {{ background: rgba(244, 63, 94, 0.18); color: #fda4af; border: 1px solid rgba(244, 63, 94, 0.4); }}
-    .mkt-tag {{
-      font-size: 0.65rem;
-      padding: 1px 5px;
-      border-radius: 4px;
-      margin-left: 4px;
-      vertical-align: middle;
-      font-weight: 700;
-    }}
-    .mkt-nse {{ background: #312e81; color: #c7d2fe; }}
-    .mkt-us {{ background: #14532d; color: #bbf7d0; }}
     .cat {{
       display: inline-block;
       font-size: 0.7rem;
@@ -304,6 +350,14 @@ def build_html(payload: Dict) -> str:
       margin-bottom: 3px;
     }}
     .headline {{ color: #cbd5e1; font-size: 0.8rem; max-width: 340px; }}
+    .jump-links a {{
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 0.85rem;
+      margin-right: 12px;
+      font-weight: 600;
+    }}
+    .jump-links a:hover {{ text-decoration: underline; }}
     footer {{
       color: var(--muted);
       font-size: 0.78rem;
@@ -316,90 +370,71 @@ def build_html(payload: Dict) -> str:
   <div class="wrap">
     <header>
       <div>
-        <h1>Daily Strong Buy Stock Dashboard</h1>
-        <div class="subtitle">Automated pre-market news &amp; rule-based scoring for NSE (India) and US markets</div>
+        <h1>Daily Stock Dashboard</h1>
+        <div class="subtitle">Separate India (NSE) &amp; US (NYSE/NASDAQ) pre-market news scoring</div>
       </div>
       <div class="subtitle">Last built: {html.escape(updated_at)}</div>
     </header>
 
     <div class="stats">
       <div class="stat">
-        <div class="stat-label">Strong Buy Signals</div>
-        <div class="stat-val" style="color: var(--pos);">{len(strong_buys)}</div>
+        <div class="stat-label">India (NSE) Signals</div>
+        <div class="stat-val" style="color: var(--india);">{india_sb} Strong Buy · {india_buy} Buy</div>
+        <div class="stat-sub">Report: {html.escape(nse_date)} · {len(india_rows)} stocks</div>
       </div>
       <div class="stat">
-        <div class="stat-label">Buy Signals</div>
-        <div class="stat-val" style="color: var(--accent);">{len(buys)}</div>
-      </div>
-      <div class="stat">
-        <div class="stat-label">NSE Report Date</div>
-        <div class="stat-val" style="font-size: 1.15rem;">{html.escape(nse_date)}</div>
-      </div>
-      <div class="stat">
-        <div class="stat-label">US Report Date</div>
-        <div class="stat-val" style="font-size: 1.15rem;">{html.escape(us_date)}</div>
+        <div class="stat-label">US Signals</div>
+        <div class="stat-val" style="color: var(--us);">{us_sb} Strong Buy · {us_buy} Buy</div>
+        <div class="stat-sub">Report: {html.escape(us_date)} · {len(us_rows)} stocks</div>
       </div>
     </div>
 
-    <div class="section">
+    <div class="toolbar">
+      <div class="controls">
+        <button class="active" data-filter="ALL">All Ratings</button>
+        <button data-filter="STRONG BUY">Strong Buy</button>
+        <button data-filter="BUY">Buy</button>
+        <button data-filter="HOLD">Hold</button>
+        <button data-filter="AVOID">Avoid</button>
+      </div>
+      <div class="controls">
+        <span class="jump-links">
+          <a href="#india-section">↓ India (NSE)</a>
+          <a href="#us-section">↓ US Stocks</a>
+        </span>
+        <input type="search" id="searchBox" placeholder="Search symbol or company..." />
+      </div>
+    </div>
+
+    <section id="india-section" class="section section-india">
       <div class="section-head">
-        <h2>Top 10 Picks (Strong Buy &amp; Highest Score)</h2>
-        <span class="subtitle">{len(all_rows)} stocks scored across latest runs</span>
+        <h2>India Stocks <span class="pill pill-india">NSE · INR ₹</span></h2>
+        <span class="subtitle">Report date: {html.escape(nse_date)} · Ranked by rating &amp; score</span>
       </div>
       <div class="table-wrap">
         <table>
-          <thead>
-            <tr>
-              <th class="num">#</th>
-              <th>Stock</th>
-              <th>Rating</th>
-              <th class="num">Score</th>
-              <th class="num">Last Close</th>
-              <th class="num">Exp 1D</th>
-              <th class="num">P75 Upside</th>
-              <th class="num">Win Rate</th>
-              <th>Top Catalyst</th>
-            </tr>
-          </thead>
+          {table_head}
           <tbody>
-            {top_rows_html if top_rows_html else '<tr><td colspan="9" style="text-align:center;color:var(--muted);padding:24px;">No pre-market reports found yet. Run the GitHub Action or Phase 2 scripts.</td></tr>'}
+            {render_rows(india_rows)}
           </tbody>
         </table>
       </div>
-    </div>
+    </section>
 
-    <div class="section">
+    <section id="us-section" class="section section-us">
       <div class="section-head">
-        <h2>All Tracked Stocks</h2>
-        <div class="controls">
-          <button class="active" data-filter="ALL">All</button>
-          <button data-filter="STRONG BUY">Strong Buy</button>
-          <button data-filter="NSE">NSE</button>
-          <button data-filter="US">US</button>
-          <input type="search" id="searchBox" placeholder="Search symbol or company..." />
-        </div>
+        <h2>US Stocks <span class="pill pill-us">NYSE / NASDAQ · USD $</span></h2>
+        <span class="subtitle">Report date: {html.escape(us_date)} · Ranked by rating &amp; score</span>
       </div>
       <div class="table-wrap">
-        <table id="allTable">
-          <thead>
-            <tr>
-              <th class="num">#</th>
-              <th>Stock</th>
-              <th>Rating</th>
-              <th class="num">Score</th>
-              <th class="num">Last Close</th>
-              <th class="num">Exp 1D</th>
-              <th class="num">P75 Upside</th>
-              <th class="num">Win Rate</th>
-              <th>Top Catalyst</th>
-            </tr>
-          </thead>
+        <table>
+          {table_head}
           <tbody>
-            {all_rows_html}
+            {render_rows(us_rows)}
           </tbody>
         </table>
       </div>
-    </div>
+    </section>
 
     <footer>
       <em>This is for informational purposes only. For financial advice, consult a professional.</em>
@@ -409,18 +444,15 @@ def build_html(payload: Dict) -> str:
   <script>
     const buttons = document.querySelectorAll('.controls button[data-filter]');
     const searchBox = document.getElementById('searchBox');
-    const rows = document.querySelectorAll('#allTable tbody tr');
+    const rows = document.querySelectorAll('tr.stock-row');
     let activeFilter = 'ALL';
 
     function applyFilters() {{
       const q = (searchBox.value || '').trim().toLowerCase();
       rows.forEach((tr) => {{
-        const mkt = tr.getAttribute('data-market') || '';
         const rating = tr.getAttribute('data-rating') || '';
         const search = tr.getAttribute('data-search') || '';
-        let ok = true;
-        if (activeFilter === 'STRONG BUY') ok = rating === 'STRONG BUY';
-        else if (activeFilter === 'NSE' || activeFilter === 'US') ok = mkt === activeFilter;
+        let ok = activeFilter === 'ALL' ? true : rating === activeFilter;
         if (ok && q) ok = search.includes(q);
         tr.style.display = ok ? '' : 'none';
       }});
@@ -445,21 +477,22 @@ def main() -> None:
     nse_path = find_latest_report(Path("data"))
     us_path = find_latest_report(Path("data_us"))
 
-    nse_rows = load_market_rows(nse_path, "NSE", "₹", "last_close_inr")
+    india_rows = load_market_rows(nse_path, "NSE", "₹", "last_close_inr")
     us_rows = load_market_rows(us_path, "US", "$", "last_close_usd")
 
     payload = {
         "updated_utc": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
         "nse_report_date": nse_path.stem.replace("premarket_report_", "") if nse_path else None,
         "us_report_date": us_path.stem.replace("premarket_report_", "") if us_path else None,
-        "rows": nse_rows + us_rows,
+        "india_rows": india_rows,
+        "us_rows": us_rows,
     }
 
     docs_dir = Path("docs")
     docs_dir.mkdir(parents=True, exist_ok=True)
     (docs_dir / "latest.json").write_text(json.dumps(payload, indent=2), encoding="utf-8")
     (docs_dir / "index.html").write_text(build_html(payload), encoding="utf-8")
-    print(f"Built docs/index.html with {len(payload['rows'])} rows (NSE: {len(nse_rows)}, US: {len(us_rows)})")
+    print(f"Built docs/index.html — India (NSE): {len(india_rows)} rows, US: {len(us_rows)} rows")
 
 
 if __name__ == "__main__":

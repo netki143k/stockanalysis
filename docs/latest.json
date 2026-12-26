@@ -1,8 +1,8 @@
 {
-  "updated_utc": "2026-12-26 15:10 UTC",
+  "updated_utc": "2026-12-26 15:20 UTC",
   "nse_report_date": "2026-12-26",
   "us_report_date": "2026-12-26",
-  "rows": [
+  "india_rows": [
     {
       "market": "NSE",
       "currency": "\u20b9",
@@ -192,7 +192,9 @@
       "rating": "HOLD",
       "top_category": "General",
       "top_headline": "Worst Nifty losers of 2026: Infosys, HDFC Bank, 8 others that dragged the benchmark lower. See full list - The Economic Times"
-    },
+    }
+  ],
+  "us_rows": [
     {
       "market": "US",
       "currency": "$",
