@@ -143,6 +143,17 @@ jobs:
 
       - name: Report failed capture
         if: always() && (steps.score_india.outcome == 'failure' || steps.score_us.outcome == 'failure' || steps.india.outcome == 'failure' || steps.us.outcome == 'failure')
+        env:
+          SCORE_INDIA: ${{ steps.score_india.outcome }}
+          SCORE_US: ${{ steps.score_us.outcome }}
+          CAPTURE_INDIA: ${{ steps.india.outcome }}
+          CAPTURE_US: ${{ steps.us.outcome }}
         run: |
-          echo "::error::Scoring or capture failed. Open the failed Score or Capture step above for the specific cause."
+          echo "Score India: ${SCORE_INDIA:-skipped} | Score US: ${SCORE_US:-skipped}"
+          echo "Capture India: ${CAPTURE_INDIA:-skipped} | Capture US: ${CAPTURE_US:-skipped}"
+          for item in "Score India:$SCORE_INDIA" "Score US:$SCORE_US" "Capture India:$CAPTURE_INDIA" "Capture US:$CAPTURE_US"; do
+            if [ "${item##*:}" = "failure" ]; then
+              echo "::error::${item%%:*} failed. Open the ${item%%:*} step above for the original error."
+            fi
+          done
           exit 1
