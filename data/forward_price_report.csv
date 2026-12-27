@@ -1,0 +1,1 @@
+date,market,symbol,company_name,sector,currency,status,rating,score,captured_at,reference_close,predicted_pct,predicted_close,previous_close,session_open,actual_close,actual_close_change_pct,price_error,absolute_error_pct,top_headline,top_headline_url,filter_note,quality_reason
