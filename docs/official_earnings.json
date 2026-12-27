@@ -1,7 +1,155 @@
 {
-  "updated_utc": "2026-12-27 04:27 UTC",
+  "updated_utc": "2026-12-27 04:37 UTC",
   "recent_window_days": 14,
-  "india": {},
+  "india": {
+    "INDIGO.NS": {
+      "source": "NSE_FILINGS",
+      "form": "Press Release",
+      "filing_date": "2026-10-29",
+      "days_ago": 59,
+      "verified_recent": false
+    },
+    "TATACAP.NS": {
+      "source": "NSE_FILINGS",
+      "form": "Press Release",
+      "filing_date": "2026-10-27",
+      "days_ago": 61,
+      "verified_recent": false
+    },
+    "ADANIENSOL.NS": {
+      "source": "NSE_FILINGS",
+      "form": "General Updates",
+      "filing_date": "2026-10-23",
+      "days_ago": 65,
+      "verified_recent": false
+    },
+    "BEL.NS": {
+      "source": "NSE_FILINGS",
+      "form": "Copy of Newspaper Publication",
+      "filing_date": "2026-10-31",
+      "days_ago": 57,
+      "verified_recent": false
+    },
+    "TRENT.NS": {
+      "source": "NSE_FILINGS",
+      "form": "Copy of Newspaper Publication",
+      "filing_date": "2026-11-02",
+      "days_ago": 55,
+      "verified_recent": false
+    },
+    "TITAN.NS": {
+      "source": "NSE_FILINGS",
+      "form": "Copy of Newspaper Publication",
+      "filing_date": "2026-11-06",
+      "days_ago": 51,
+      "verified_recent": false
+    },
+    "ETERNAL.NS": {
+      "source": "NSE_FILINGS",
+      "form": "Outcome of Board Meeting",
+      "filing_date": "2026-10-21",
+      "days_ago": 67,
+      "verified_recent": false
+    },
+    "ADANIPOWER.NS": {
+      "source": "NSE_FILINGS",
+      "form": "Outcome of Board Meeting",
+      "filing_date": "2026-10-23",
+      "days_ago": 65,
+      "verified_recent": false
+    },
+    "ADANIGREEN.NS": {
+      "source": "NSE_FILINGS",
+      "form": "Analysts/Institutional Investor Meet/Con. Call Updates",
+      "filing_date": "2026-10-26",
+      "days_ago": 62,
+      "verified_recent": false
+    },
+    "POWERGRID.NS": {
+      "source": "NSE_FILINGS",
+      "form": "Outcome of Board Meeting",
+      "filing_date": "2026-11-30",
+      "days_ago": 27,
+      "verified_recent": false
+    },
+    "ADANIPORTS.NS": {
+      "source": "NSE_FILINGS",
+      "form": "Press Release",
+      "filing_date": "2026-10-28",
+      "days_ago": 60,
+      "verified_recent": false
+    },
+    "HYUNDAI.NS": {
+      "source": "NSE_FILINGS",
+      "form": "Outcome of Board Meeting",
+      "filing_date": "2026-12-23",
+      "days_ago": 4,
+      "verified_recent": true
+    },
+    "MAXHEALTH.NS": {
+      "source": "NSE_FILINGS",
+      "form": "Outcome of Board Meeting",
+      "filing_date": "2026-12-01",
+      "days_ago": 26,
+      "verified_recent": false
+    },
+    "NESTLEIND.NS": {
+      "source": "NSE_FILINGS",
+      "form": "Press Release",
+      "filing_date": "2026-10-15",
+      "days_ago": 73,
+      "verified_recent": false
+    },
+    "CUMMINSIND.NS": {
+      "source": "NSE_FILINGS",
+      "form": "Copy of Newspaper Publication",
+      "filing_date": "2026-11-06",
+      "days_ago": 51,
+      "verified_recent": false
+    },
+    "JIOFIN.NS": {
+      "source": "NSE_FILINGS",
+      "form": "Analysts/Institutional Investor Meet/Con. Call Updates",
+      "filing_date": "2026-10-22",
+      "days_ago": 66,
+      "verified_recent": false
+    },
+    "ASIANPAINT.NS": {
+      "source": "NSE_FILINGS",
+      "form": "Outcome of Board Meeting",
+      "filing_date": "2026-10-29",
+      "days_ago": 59,
+      "verified_recent": false
+    },
+    "BOSCHLTD.NS": {
+      "source": "NSE_FILINGS",
+      "form": "Updates",
+      "filing_date": "2026-11-20",
+      "days_ago": 37,
+      "verified_recent": false
+    },
+    "COALINDIA.NS": {
+      "source": "NSE_FILINGS",
+      "form": "Reply to Clarification- Financial results",
+      "filing_date": "2026-12-21",
+      "days_ago": 6,
+      "verified_recent": true
+    },
+    "AMBUJACEM.NS": {
+      "source": "NSE_FILINGS",
+      "form": "Analysts/Institutional Investor Meet/Con. Call Updates",
+      "filing_date": "2026-11-03",
+      "days_ago": 54,
+      "verified_recent": false
+    },
+    "IRFC.NS": {
+      "source": "NSE_FILINGS",
+      "form": "Outcome of Board Meeting",
+      "filing_date": "2026-11-18",
+      "days_ago": 39,
+      "verified_recent": false
+    }
+  },
   "us": {
     "APP": {
       "source": "SEC_EDGAR",
