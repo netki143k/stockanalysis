@@ -1,17 +1,28 @@
 import datetime as dt
 import tempfile
 import unittest
+from contextlib import redirect_stdout
+from io import StringIO
+from unittest.mock import patch
 from pathlib import Path
 
 import pandas as pd
 
 from stock_core.forward_validation import append_unique, capture_rows, session_outcome
 from walk_forward_validate import validate
+from forward_validate import capture
 
 UTC = dt.timezone.utc
 
 
 class ForwardValidationTests(unittest.TestCase):
+    def test_weekend_capture_reports_reason_without_writing(self):
+        output = StringIO()
+        with patch("forward_validate.capture_window_reason", return_value="weekend"), redirect_stdout(output):
+            self.assertFalse(capture("india"))
+        self.assertIn("weekend", output.getvalue())
+        self.assertIn("IST", output.getvalue())
+
     def test_capture_before_open_only_and_idempotent(self):
         day = dt.date(2026, 7, 6)
         records = [{"symbol": "AAPL", "score": 72, "rating": "BUY", "expected_move_pct": 1}]

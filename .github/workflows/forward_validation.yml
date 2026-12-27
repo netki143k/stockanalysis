@@ -44,21 +44,39 @@ jobs:
             echo "Capture skipped outside the market's weekday pre-open window." >> "$GITHUB_STEP_SUMMARY"
           fi
 
-      - name: Score and capture India
-        id: india
+      - name: Score India
+        id: score_india
         if: env.RUN_MODE == 'india' && steps.window.outputs.eligible == 'true'
         continue-on-error: true
-        run: |
-          python phase2_premarket_score.py --watchlist data/watchlist_top100.csv --out-dir "$RUNNER_TEMP/forward-report"
-          python forward_validate.py capture india --report-dir "$RUNNER_TEMP/forward-report"
+        run: python phase2_premarket_score.py --watchlist data/watchlist_top100.csv --out-dir "$RUNNER_TEMP/forward-report"
 
-      - name: Score and capture US
-        id: us
+      - name: Score US
+        id: score_us
         if: env.RUN_MODE == 'us' && steps.window.outputs.eligible == 'true'
         continue-on-error: true
+        run: python us_phase2_premarket_score.py --watchlist data_us/watchlist_top100.csv --out-dir "$RUNNER_TEMP/forward-report"
+
+      - name: Recheck pre-open window after scoring
+        id: postwindow
+        if: steps.score_india.outcome == 'success' || steps.score_us.outcome == 'success'
         run: |
-          python us_phase2_premarket_score.py --watchlist data_us/watchlist_top100.csv --out-dir "$RUNNER_TEMP/forward-report"
-          python forward_validate.py capture us --report-dir "$RUNNER_TEMP/forward-report"
+          eligible=$(python forward_validate.py check-window "$RUN_MODE")
+          echo "eligible=$eligible" >> "$GITHUB_OUTPUT"
+          if [ "$eligible" = "false" ]; then
+            echo "Scoring finished after the pre-open window. Capture skipped." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Capture India
+        id: india
+        if: steps.score_india.outcome == 'success' && steps.postwindow.outputs.eligible == 'true'
+        continue-on-error: true
+        run: python forward_validate.py capture india --report-dir "$RUNNER_TEMP/forward-report"
+
+      - name: Capture US
+        id: us
+        if: steps.score_us.outcome == 'success' && steps.postwindow.outputs.eligible == 'true'
+        continue-on-error: true
+        run: python forward_validate.py capture us --report-dir "$RUNNER_TEMP/forward-report"
 
       - name: Capture Gemini comparison before market open
         if: steps.india.outcome == 'success' || steps.us.outcome == 'success'
@@ -72,13 +90,14 @@ jobs:
         continue-on-error: true
         env:
           WINDOW: ${{ steps.window.outputs.eligible }}
+          POST_WINDOW: ${{ steps.postwindow.outputs.eligible }}
           INDIA_OUTCOME: ${{ steps.india.outcome }}
           US_OUTCOME: ${{ steps.us.outcome }}
         run: |
           outcome="$INDIA_OUTCOME"
           if [ "$RUN_MODE" = "us" ]; then outcome="$US_OUTCOME"; fi
           status=failure
-          if [ "$WINDOW" = "false" ]; then status=skipped_window
+          if [ "$WINDOW" = "false" ] || [ "$POST_WINDOW" = "false" ]; then status=skipped_window
           elif [ "$outcome" = "success" ]; then status=success
           fi
           python forward_validate.py record-health "$RUN_MODE" "$status" --run-id "${GITHUB_RUN_ID}:${GITHUB_RUN_ATTEMPT}"
@@ -123,7 +142,7 @@ jobs:
           fi
 
       - name: Report failed capture
-        if: always() && (steps.india.outcome == 'failure' || steps.us.outcome == 'failure')
+        if: always() && (steps.score_india.outcome == 'failure' || steps.score_us.outcome == 'failure' || steps.india.outcome == 'failure' || steps.us.outcome == 'failure')
         run: |
-          echo "::error::Scoring or pre-market capture failed. Check timing and data quality logs."
+          echo "::error::Scoring or capture failed. Open the failed Score or Capture step above for the specific cause."
           exit 1

@@ -30,11 +30,16 @@ def refresh_price_reports(now):
 def capture(market, report_dir=None):
     zone = ZoneInfo(MARKETS[market][0])
     now = dt.datetime.now(dt.timezone.utc)
+    reason = capture_window_reason(market, now)
+    if reason:
+        print(f"[{market}] Capture rejected: {reason}. Current time {format_ist(now)}. "
+              "Only same-day weekday predictions completed before the exchange opens can be graded.")
+        return False
     day = now.astimezone(zone).date()
     directory = Path("data" if market == "india" else "data_us")
     report = (Path(report_dir) if report_dir else directory) / f"premarket_report_{day}.csv"
     if not report.exists():
-        print(f"[{market}] Capture skipped: no report for {day}")
+        print(f"[{market}] Capture failed: expected report {report} was not produced.")
         return False
     with report.open(encoding="utf-8-sig", newline="") as stream:
         rows = capture_rows(market, day, csv.DictReader(stream),
@@ -48,10 +53,12 @@ def capture(market, report_dir=None):
     valid = sum(r["quality_status"] == "valid" for r in rows)
     print(f"[{market}] Recorded {count} new predictions; {valid}/{len(rows)} quality-valid")
     if not rows:
-        print(f"[{market}] Capture skipped: outside same-day pre-market window or empty report; time={format_ist(now)}")
+        print(f"[{market}] Capture failed: report has no usable symbol rows; time={format_ist(now)}")
     if valid < len(rows):
         reasons = sorted({r["quality_reason"] for r in rows if r["quality_reason"]})
         print(f"[{market}] Excluded from grading: {', '.join(reasons)}")
+    if rows and not valid:
+        print(f"[{market}] Capture failed: all rows were excluded. Check price, news and score availability.")
     return valid > 0
 
 

@@ -18,6 +18,7 @@ import argparse
 import concurrent.futures
 import datetime as dt
 import json
+import tempfile
 import time
 import urllib.parse
 from pathlib import Path
@@ -28,6 +29,61 @@ import numpy as np
 import pandas as pd
 import yfinance as yf
 from vaderSentiment.vaderSentiment import SentimentIntensityAnalyzer
+
+EVENT_COLUMNS = (
+    "symbol", "sector", "event_date", "prev_day_close", "day0_close", "category",
+    "sentiment", "sentiment_bucket", "ret_1d_pct", "ret_3d_pct", "abn_1d_pct", "headline",
+)
+
+
+def normalize_event_columns(frame: pd.DataFrame) -> pd.DataFrame:
+    """Accept historical Phase 1 files without losing their source columns."""
+    out = frame.copy()
+    for target, aliases in (("event_date", ("day0_date", "date")),
+                            ("headline", ("title",))):
+        if target not in out:
+            out[target] = pd.NA
+        for alias in aliases:
+            if alias in out:
+                out[target] = out[target].combine_first(out[alias])
+    return out
+
+
+def prepare_event_checkpoint(path: Path) -> List[str]:
+    """Align old and new CSV layouts before appending any rows."""
+    if not path.exists():
+        return list(EVENT_COLUMNS)
+    old = pd.read_csv(path)
+    normalized = normalize_event_columns(old)
+    columns = list(normalized.columns) + [c for c in EVENT_COLUMNS if c not in normalized]
+    normalized = normalized.reindex(columns=columns)
+    if not normalized.equals(old):
+        # Write beside the checkpoint and replace only after a complete write.
+        temporary = None
+        try:
+            with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", newline="",
+                                             dir=path.parent, suffix=".tmp", delete=False) as stream:
+                temporary = Path(stream.name)
+                normalized.to_csv(stream, index=False)
+            temporary.replace(path)
+        finally:
+            if temporary is not None and temporary.exists():
+                temporary.unlink()
+    return columns
+
+
+def save_event_chunk(path: Path, records: List[Dict], columns: List[str], write_header: bool) -> List[str]:
+    """Write rows in checkpoint order, including legacy date and title aliases."""
+    frame = normalize_event_columns(pd.DataFrame(records))
+    if write_header:
+        columns = list(dict.fromkeys([*EVENT_COLUMNS, *frame.columns]))
+    for alias, source in (("day0_date", "event_date"), ("title", "headline")):
+        if alias in columns and alias not in frame:
+            frame[alias] = frame[source]
+    frame.reindex(columns=columns).to_csv(
+        path, mode="w" if write_header else "a", header=write_header, index=False
+    )
+    return columns
 
 
 def build_windows(days: int, step_days: int = 90) -> List[Tuple[dt.date, dt.date]]:
@@ -136,6 +192,8 @@ def main() -> None:
         windows = build_windows(args.days, args.window_days)
         analyzer = SentimentIntensityAnalyzer()
         write_header = args.reset or not events_path.exists()
+        columns = list(EVENT_COLUMNS) if write_header else prepare_event_checkpoint(events_path)
+        wrote_events = False
 
         for cstart in range(0, len(pending), args.chunk_size):
             chunk = pending.iloc[cstart : cstart + args.chunk_size]
@@ -227,17 +285,21 @@ def main() -> None:
                     done_syms.add(sym)
 
             if chunk_events:
-                cdf = pd.DataFrame(chunk_events)
-                cdf.to_csv(events_path, mode="w" if write_header else "a", header=write_header, index=False)
+                columns = save_event_chunk(events_path, chunk_events, columns, write_header)
                 write_header = False
+                wrote_events = True
             ckpt_path.write_text(json.dumps(sorted(done_syms)), encoding="utf-8")
             print(f"Saved {len(chunk_events)} events this chunk (total done: {len(done_syms)}/{len(universe)})")
+
+        if args.reset and not wrote_events:
+            print("No historical events collected. Existing checkpoint retained.")
+            return
 
     if not events_path.exists():
         print("No historical events collected.")
         return
 
-    all_df = pd.read_csv(events_path)
+    all_df = normalize_event_columns(pd.read_csv(events_path))
     # Load existing rules first so NO existing rule is ever removed
     existing_map: Dict[Tuple[str, str], Dict] = {}
     preserved_patterns = {}
