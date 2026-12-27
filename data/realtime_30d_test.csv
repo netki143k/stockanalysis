@@ -1,380 +1,134 @@
 date,symbol,prev_day_close,day0_close,category,sentiment_bucket,score,rating,pred_1d_pct,actual_1d_pct,error_pct,headline
-2026-12-11,RELIANCE.NS,1278.8,1284.7,General,Mild Positive,52.9,HOLD,0.19,0.46,0.27,"Reliance Industries Share Price Gains as RIL Agrees to Pay ₹16,371 Crore to Settle KG Basin Gas Dispute - Kotak Neo"
-2026-12-08,RELIANCE.NS,1339.0,1327.1,General,Mild Positive,52.4,HOLD,0.19,-0.89,1.08,Reliance Industries shares: Why Goldman Sachs sees 33% upside despite 15% YTD crash; Mukesh Ambani-led RIL stock target - Livemint
-2026-12-04,RELIANCE.NS,1335.7,1341.6,General,Neutral,43.9,AVOID,-0.18,0.44,0.62,"Reliance Industries set for breakout in returns after a decade, Morgan Stanley says projecting 28% upside - CNBC TV18"
-2026-12-07,RELIANCE.NS,1341.6,1339.0,Earnings,Strong Positive,55.8,HOLD,0.25,-0.19,0.44,"Reliance Industries stock rating: Goldman eyes 32% rally as O2C, Jio earnings growth offset retail... - Moneycontrol.com"
-2026-12-18,RELIANCE.NS,1244.0,1246.0,General,Neutral,43.9,AVOID,-0.18,0.16,0.34,"RELIANCE Outlook for the Week (December 28, 2026 – January 01, 2027) - Equitypandit"
-2026-12-10,RELIANCE.NS,1324.9,1278.8,General,Mild Negative,31.3,AVOID,-1.11,-3.48,2.37,"Reliance slips 3%, trades lower for third day; down 8% thus far in December - Business Standard"
-2026-12-11,RELIANCE.NS,1278.8,1284.7,General,Mild Positive,52.1,HOLD,0.19,0.46,0.27,"Reliance shares slide over 3%, extend losses for 4th straight day - ET EnergyWorld"
-2026-12-14,RELIANCE.NS,1284.7,1283.7,General,Neutral,44.2,AVOID,-0.18,-0.08,0.1,"Reliance Industries shares drop 21% from Jan peak, but Motilal Oswal sees 18% upside as a key overhang cle - The Economic Times"
-2026-12-17,RELIANCE.NS,1240.0,1244.0,Order Win / Capex,Strong Positive,60.7,BUY,0.71,0.32,0.38,Reliance Industries stock falls 10% in a month; Will Venezuela oil deal revive investor interest? Buy? - Livemint
-2026-12-02,RELIANCE.NS,1369.1,1349.1,General,Mild Positive,56.0,HOLD,0.19,-1.46,1.65,"RIL Share Price Recovers From October Low as Reliance Promoters Buy 87.17 Lakh Shares Worth ₹1,200 Crore - Kotak Neo"
-2026-12-07,RELIANCE.NS,1341.6,1339.0,General,Mild Positive,52.5,HOLD,0.19,-0.19,0.39,"Reliance Industries share price can rise 32% led by O2C, Jio, Goldman Sachs projects - CNBC TV18"
-2026-12-04,RELIANCE.NS,1335.7,1341.6,Analyst Rating,Mild Positive,47.3,HOLD,-0.35,0.44,0.79,"Reliance Industries shares can breakout after a decade: Why Morgan Stanley gave Rs 1,706 target price - The Economic Times"
-2026-12-07,RELIANCE.NS,1341.6,1339.0,Earnings,Strong Positive,56.2,HOLD,0.25,-0.19,0.44,"Reliance Industries poised for multi-year earnings breakout, 18% CAGR growth seen: Morgan Stanley - ET EnergyWorld"
-2026-12-10,RELIANCE.NS,1324.9,1278.8,General,Mild Positive,51.0,HOLD,0.19,-3.48,3.67,"Why Reliance Industries shares plunged 3%? ₹64,800 crore wiped out in a day! What’s next for RIL shareholders? - Livemint"
-2026-12-17,RELIANCE.NS,1240.0,1244.0,General,Neutral,43.9,AVOID,-0.18,0.32,0.5,Reliance Industries Stock in Focus as Company Enters Venezuela Oil Production With ONGC Videsh and Repsol - Kotak Neo
-2026-12-15,RELIANCE.NS,1283.7,1271.0,General,Neutral,43.9,AVOID,-0.18,-0.99,0.81,"MFs offload ₹7,543 cr of HDFC, buy Mahanadi Coalfields, Reliance Industries - Business Standard"
-2026-12-08,RELIANCE.NS,1339.0,1327.1,General,Neutral,44.9,AVOID,-0.18,-0.89,0.71,"Reliance Industries shares fall 15% in 2026, but can they bounce back in 2027? Nomura lists key triggers f - The Economic Times"
-2026-12-09,RELIANCE.NS,1327.1,1324.9,General,Mild Positive,52.5,HOLD,0.19,-0.17,0.36,"Reliance Industries shares: Why Morgan Stanley, Goldman Sachs, Jefferies are bullish on Mukesh Ambani-led RIL stock? - Livemint"
-2026-12-07,RELIANCE.NS,1341.6,1339.0,General,Mild Positive,55.2,HOLD,0.19,-0.19,0.39,Reliance Industries shares remain volatile despite stock market rally | Down 15% in 2026 | What should investors do? - Livemint
-2026-11-30,RELIANCE.NS,1382.6,1383.4,Earnings,Neutral,42.9,AVOID,-0.47,0.06,0.53,Reliance Industries (NSEI:RELIANCE) Stock May Be Fully Priced On Earnings - Simply Wall St
-2026-11-25,RELIANCE.NS,1351.0,1373.9,General,Mild Positive,55.7,HOLD,0.19,1.7,1.5,Reliance Industries Promoters Buy Rs 194 Cr Worth Of Shares In Two Sessions - TradingView
-2026-11-30,RELIANCE.NS,1382.6,1383.4,General,Mild Positive,55.4,HOLD,0.19,0.06,0.13,Weekly Recap: Coal-to-gas investment pledge and positive RELIANCE outlook - TradingView
-2026-12-24,RELIANCE.NS,1235.0,1228.8,M&A / Partnership,Neutral,47.0,HOLD,0.16,-0.5,0.66,Promoter entities transfer 50.94% stake in Network18 to Reliance Industries - The Economic Times
-2026-12-24,RELIANCE.NS,1235.0,1228.8,Management Change,Mild Positive,43.9,AVOID,-0.7,-0.5,0.2,Reliance Industries Takes Direct Ownership of Network18 Following Promoter Share Transfer - marketscreener.com
-2026-12-23,RELIANCE.NS,1235.0,1235.0,General,Strong Negative,21.8,AVOID,-2.25,0.0,2.25,RIL shares set for worst returns in 15 years; triggers behind the fall & price targets - Business Today
-2026-12-24,RELIANCE.NS,1235.0,1228.8,General,Mild Negative,30.2,AVOID,-1.11,-0.5,0.61,Reliance Share Price Faces Its Steepest Annual Decline in 15 Years; Crude Oil and Retail Competition Weigh on Sentiment - Kotak Neo
-2026-12-22,RELIANCE.NS,1235.5,1235.0,General,Neutral,43.9,AVOID,-0.18,-0.04,0.14,"RELIANCE INDUSTRIES LTD Option Chain - Live RELIANCE INDUSTRIES LTD Option Chain Data, OI & Price - Upstox"
-2026-12-22,RELIANCE.NS,1235.5,1235.0,General,Neutral,43.9,AVOID,-0.18,-0.04,0.14,Nuvama sees 37% upside on RIL despite 3 segments lagging—What’s the trigger? - The Financial Express
-2026-12-23,RELIANCE.NS,1235.0,1235.0,General,Strong Positive,66.0,BUY,0.9,0.0,0.9,Reliance in 2027: Can green energy and artificial intelligence unlock the next big stock market rally? - The Economic Times
-2026-12-24,RELIANCE.NS,1235.0,1228.8,General,Neutral,43.9,AVOID,-0.18,-0.5,0.32,Reliance Industries (NSE:RELIANCE): How Did Network18 Become a Direct Subsidiary? - Kalkine India
-2026-12-23,RELIANCE.NS,1235.0,1235.0,General,Neutral,43.9,AVOID,-0.18,0.0,0.18,Reliance Industries Stock Price Forecast. Should You Buy RELIANCE.NS? - StockInvest.us
-2026-12-24,RELIANCE.NS,1235.0,1228.8,Order Win / Capex,Mild Positive,45.0,HOLD,-0.56,-0.5,0.06,Reliance Industries Buys 785.6 Million Shares In Network18 Media & Investments Via Bulk Deal On NSE At 22.65 Rupees/Share - Exchange Data - TradingView
-2026-12-23,RELIANCE.NS,1235.0,1235.0,General,Mild Positive,52.5,HOLD,0.19,0.0,0.19,Reliance Industries Share Price Prediction for Tomorrow: Key Levels for 23 Dec 2026 - Univest
-2026-12-23,RELIANCE.NS,1235.0,1235.0,General,Mild Positive,50.4,HOLD,0.19,0.0,0.19,"Reliance Industries , outperforms market - MarketWatch"
-2026-12-23,RELIANCE.NS,1235.0,1235.0,General,Mild Positive,54.1,HOLD,0.19,0.0,0.19,India Ratings Reaffirms Reliance Industries' Credit Ratings - marketscreener.com
-2026-12-21,RELIANCE.NS,1246.0,1235.5,General,Mild Positive,52.5,HOLD,0.19,-0.84,1.04,Reliance Industries Share Price Prediction for Monday: Key Levels for 21 Dec 2026 - Univest
-2026-12-23,RELIANCE.NS,1235.0,1235.0,General,Mild Positive,54.1,HOLD,0.19,0.0,0.19,Reliance Industries (NSE:RELIANCE): Why Did India Ratings Reaffirm Its AAA Credit Rating? - Kalkine India
-2026-12-22,RELIANCE.NS,1235.5,1235.0,General,Mild Positive,52.5,HOLD,0.19,-0.04,0.23,Reliance Industries share price prediction for tomorrow: 22 Dec - Univest
-2026-12-22,RELIANCE.NS,1235.5,1235.0,General,Mild Positive,50.9,HOLD,0.19,-0.04,0.23,"SBI Mutual Fund: ICICI, HDFC Bank and Reliance Industries among top 10 holdings in November - The Economic Times"
-2026-12-18,TCS.NS,2495.0,2540.0,General,Mild Positive,52.5,HOLD,0.19,1.8,1.61,"Tata Consultancy Services Ltd – Share Price, Fundamentals & Ratios - Multibagg AI"
-2026-12-18,TCS.NS,2495.0,2540.0,General,Neutral,43.9,AVOID,-0.18,1.8,1.98,TCS Outlook for the Week - Equitypandit
-2026-12-18,TCS.NS,2495.0,2540.0,Earnings,Strong Positive,57.4,HOLD,0.25,1.8,1.56,"Tata Consultancy Services Share Price, Stock Price Today - NSE/BSE Live - NDTV Profit"
-2026-12-18,TCS.NS,2495.0,2540.0,General,Neutral,44.4,AVOID,-0.18,1.8,1.98,TCS share in Tata Group's market cap hits 19-year low - The Economic Times
-2026-12-15,TCS.NS,2614.5,2630.0,General,Strong Positive,63.9,BUY,0.9,0.59,0.31,"TCS, Infosys or HCLTech: Which IT major is best placed for the AI boom? - CNBC TV18"
-2026-11-30,TCS.NS,2572.5,2600.2,General,Mild Positive,50.4,HOLD,0.19,1.08,0.88,"Tata Consultancy Services climbs Monday, outperforms competitors - MarketWatch"
-2026-12-07,TCS.NS,2546.0,2664.6,General,Mild Positive,54.7,HOLD,0.19,4.66,4.47,Weekly Recap: TCS among Nomura's top picks and FY28 margins seen easing - TradingView
-2026-12-07,TCS.NS,2546.0,2664.6,Earnings,Mild Positive,52.2,HOLD,-0.17,4.66,4.83,TCS (NSEI:TCS) Stock May Be Undervalued On Earnings Strength - Simply Wall St
-2026-12-14,TCS.NS,2646.6,2614.5,M&A / Partnership,Neutral,47.0,HOLD,0.16,-1.21,1.37,Legion Technologies and Tata Consultancy Services Form Global Partnership to Bring AI-Native Workforce Management to Enterprises - Yahoo Finance
-2026-12-10,TCS.NS,2693.0,2670.1,General,Mild Negative,31.3,AVOID,-1.11,-0.85,0.26,Explainer: Why is India's Tata Sons facing pressure to list? - Reuters
-2026-11-26,TCS.NS,2517.3,2640.3,General,Strong Positive,62.9,BUY,0.9,4.89,3.99,"TCS, Wipro, Infosys to HCL Tech shares: Why are Indian IT stocks skyrocketing despite Trump's tariffs threat? Explained - Livemint"
-2026-11-25,TCS.NS,2460.0,2517.3,General,Strong Positive,67.8,BUY,0.9,2.33,1.43,"Infosys, Mphasis and TCS Shares Rally as Nifty IT Gains Over 2%; Why Are IT Stocks Rising Today? - Kotak Neo"
-2026-12-02,TCS.NS,2625.1,2522.3,General,Mild Positive,56.1,HOLD,0.19,-3.92,4.11,TCS Share Falls 4%; IT Stocks Slide as Nifty IT Declines 1.6% Amid Broader Market Sell-Off - Equitypandit
-2026-12-07,TCS.NS,2546.0,2664.6,Earnings,Strong Positive,58.0,HOLD,0.25,4.66,4.41,"Tata Consultancy Services Ltd.: ₹4,150 Buyback, AI Revenue Tops 10% | Market News & Analysis - Multibagg AI"
-2026-11-27,TCS.NS,2640.3,2572.5,General,Neutral,43.9,AVOID,-0.18,-2.57,2.39,"Tata Consultancy Services slips Friday, underperforms market - MarketWatch"
-2026-12-16,TCS.NS,2630.0,2562.1,Earnings,Neutral,42.9,AVOID,-0.47,-2.58,2.11,TCS (NSEI:TCS) Stock May Look Reasonable As Earnings Hold Up - Simply Wall St
-2026-11-26,TCS.NS,2517.3,2640.3,General,Strong Positive,61.4,BUY,0.9,4.89,3.99,"Tata Sons Board Meeting on November 30 Puts Tata Group Stocks in Focus; TCS, Tata Steel Gain Over 2% While Trent and Indian Hotels Decline - Kotak Neo"
-2026-12-21,TCS.NS,2540.0,2513.7,General,Mild Positive,50.4,HOLD,0.19,-1.03,1.23,"Tata Consultancy Services rises Friday, outperforms competitors - MarketWatch"
-2026-12-08,TCS.NS,2664.6,2667.1,General,Mild Negative,29.4,AVOID,-1.11,0.09,1.21,TCS selected as the first systems integrator to bring Mistral’s Crash Dynamics model to global auto-makers - Tata Consultancy Services
-2026-12-14,TCS.NS,2646.6,2614.5,General,Mild Positive,54.4,HOLD,0.19,-1.21,1.41,TCS launches 10th Gemini Experience Center globally and first in UK&I and Europe to help accelerate agentic AI transformation - Tata Consultancy Services
-2026-12-14,TCS.NS,2646.6,2614.5,General,Neutral,43.9,AVOID,-0.18,-1.21,1.03,"Tata Consultancy Services Ltd (TCS) Financials: Income Statement, Balance Sheet and Cash Flow - TechGraph"
-2026-12-21,TCS.NS,2540.0,2513.7,Order Win / Capex,Strong Positive,60.2,BUY,0.71,-1.03,1.74,Tejas Networks wins Rs 1537 crore order from Tata Consultancy Services for BSNL 4G - scanx.trade
-2026-12-24,TCS.NS,2500.0,2474.9,General,Neutral,43.9,AVOID,-0.18,-1.0,0.82,Tata Consultancy Services (NSEI:TCS) - Stock Analysis - Simply Wall St
-2026-12-24,TCS.NS,2500.0,2474.9,General,Mild Negative,32.5,AVOID,-1.11,-1.0,0.11,Tata Consultancy Services Limited Market Cap – NSE:TCS - TradingView
-2026-12-24,TCS.NS,2500.0,2474.9,Earnings,Neutral,42.9,AVOID,-0.47,-1.0,0.53,Tata Consultancy Services Q3 Results: Board review scheduled for January 12 - scanx.trade
-2026-12-24,TCS.NS,2500.0,2474.9,General,Mild Negative,31.3,AVOID,-1.11,-1.0,0.11,"12,965 Call Contracts Traded on Tata Consultancy Services Ltd. as Stock Edges Lower Ahead of Expiry - MarketsMojo"
-2026-12-23,TCS.NS,2533.0,2500.0,Earnings,Mild Positive,52.1,HOLD,-0.17,-1.3,1.14,"Stocks Radar: Tata Consultancy Services, Cipla, Mahindra & Mahindra And More - NDTV Profit"
-2026-12-23,TCS.NS,2533.0,2500.0,General,Neutral,42.2,AVOID,-0.18,-1.3,1.12,TCS (NSEI:TCS) Stock Looks Undervalued On Its 27% Three Year Fall - Simply Wall St
-2026-12-24,TCS.NS,2500.0,2474.9,General,Neutral,42.2,AVOID,-0.18,-1.0,0.82,"Tata Consultancy Services falls Wednesday, underperforms competitors - MarketWatch"
-2026-12-24,TCS.NS,2500.0,2474.9,Earnings,Strong Positive,60.1,BUY,0.25,-1.0,1.25,"TCS Q3 Results: Date, Dividend News, Earnings Call, Share Price History And More - NDTV Profit"
-2026-12-24,TCS.NS,2500.0,2474.9,Earnings,Neutral,45.1,HOLD,-0.47,-1.0,0.53,TCS announces record date for 3rd interim dividend; Q3 results scheduled for January 12 - The Economic Times
-2026-12-23,TCS.NS,2533.0,2500.0,General,Mild Positive,50.4,HOLD,0.19,-1.3,1.5,"Tata Consultancy Services advances Tuesday, outperforms competitors - MarketWatch"
-2026-12-23,TCS.NS,2533.0,2500.0,General,Mild Negative,32.5,AVOID,-1.11,-1.3,0.19,Tata Consultancy Services Limited (TCS.NS) interactive stock chart – Yahoo Finance - Yahoo Finance Singapore
-2026-12-23,TCS.NS,2533.0,2500.0,General,Neutral,41.7,AVOID,-0.18,-1.3,1.12,5042 Call Contracts Traded on Tata Consultancy Services Ltd. as Stock Holds Near Rs 2600 Strike - MarketsMojo
-2026-12-24,TCS.NS,2500.0,2474.9,General,Mild Positive,55.4,HOLD,0.19,-1.0,1.2,"Top stocks to watch today: TCS, BEL, Eicher Motors shares in focus on Thursday, Dec 24 | Full list here - Livemint"
-2026-12-22,TCS.NS,2513.7,2533.0,General,Neutral,43.9,AVOID,-0.18,0.77,0.95,"IT stocks mayhem! Infosys, Wipro, LTM tumble up to 31% in 2026. Check full list before year-end - The Economic Times"
-2026-12-24,TCS.NS,2500.0,2474.9,General,Neutral,43.9,AVOID,-0.18,-1.0,0.82,"Stocks in news: TCS, Eicher Motors, TVS Motor, BEL and Chalet Hotels - The Economic Times"
-2026-12-23,TCS.NS,2533.0,2500.0,General,Neutral,43.9,AVOID,-0.18,-1.3,1.12,Tata Consultancy Services Stock Price Forecast. Should You Buy TCS.NS? - StockInvest.us
-2026-12-23,TCS.NS,2533.0,2500.0,General,Neutral,43.9,AVOID,-0.18,-1.3,1.12,"Rs 2,500 Puts — Just Below Current Price — Draw 4,790 Contracts on Tata Consultancy Services Ltd. - MarketsMojo"
-2026-12-24,TCS.NS,2500.0,2474.9,General,Mild Positive,52.5,HOLD,0.19,-1.0,1.2,"Tata Consultancy Services shares decline 1.30% to close at Rs 2,500.00 - 재경일보"
-2026-12-09,HDFCBANK.NS,870.9,866.5,Management Change,Mild Negative,24.9,AVOID,-1.59,-0.51,1.08,HDFC Bank Stock Price Slips as Senior Executive Rakesh Singh Resigns After 15 Years Amid Leadership Changes - Kotak Neo
-2026-11-27,HDFCBANK.NS,862.0,857.25,General,Mild Positive,55.2,HOLD,0.19,-0.55,0.74,What’s behind the pause in HDFC Bank’s share price rally? - BusinessLine
-2026-11-26,HDFCBANK.NS,846.2,862.0,General,Mild Negative,32.1,AVOID,-1.11,1.87,2.98,"HDFC Bank Rebound From Its October Low Has Added Nearly 30%. Can It Reach Rs 1,017 Again? - NiftyTrader"
-2026-11-25,HDFCBANK.NS,817.8,846.2,General,Strong Positive,61.9,BUY,0.9,3.47,2.57,"ICICI Bank, HDFC Bank, Reliance, and Airtel lead Nifty to 45% rally - India Infoline"
-2026-11-26,HDFCBANK.NS,846.2,862.0,General,Mild Negative,31.7,AVOID,-1.11,1.87,2.98,HDFC Bank vaults 30% from Oct low; surpasses Airtel in market cap ranking - Business Standard
-2026-11-30,HDFCBANK.NS,857.25,874.3,Macro / RBI / Policy,Mild Positive,49.6,HOLD,-0.28,1.99,2.27,HDFC Bank Share Rise 2% Ahead of RBI Monetary Policy Decision - Equitypandit
-2026-12-17,HDFCBANK.NS,879.0,877.5,General,Mild Positive,50.0,HOLD,0.19,-0.17,0.36,The year ICICI Bank threatened HDFC Bank's decade-long supreme reign. Where to bet in 2027? - The Economic Times
-2026-11-25,HDFCBANK.NS,817.8,846.2,General,Neutral,46.1,HOLD,-0.18,3.47,3.65,HDFC Bank jumps 18% as Bank Nifty hits a record. Has it recovered its 2026 losses? - Upstox
-2026-12-10,HDFCBANK.NS,866.5,854.0,General,Mild Positive,50.0,HOLD,0.19,-1.44,1.64,Macquarie target does not imply much upside for HDFC Bank shares but there lies an opportunity - CNBC TV18
-2026-11-27,HDFCBANK.NS,862.0,857.25,General,Mild Positive,52.5,HOLD,0.19,-0.55,0.74,"HDFC Bank Share Price Rallies Nearly 25% in November, Reclaims India's Second-Largest Market Cap Spot - Kotak Neo"
-2026-12-11,HDFCBANK.NS,854.0,867.65,General,Mild Positive,52.5,HOLD,0.19,1.6,1.41,HDFC Bank shares flat as stock hovers near ₹854 - BusinessLine
-2026-11-25,HDFCBANK.NS,817.8,846.2,Earnings,Strong Positive,64.0,BUY,0.25,3.47,3.23,Top Nifty Bank gainer today: HDFC Bank shares jump 4% as index soars 2%— Should you buy or book profit? Experts advice - Livemint
-2026-11-25,HDFCBANK.NS,817.8,846.2,General,Strong Positive,69.7,BUY,0.9,3.47,2.57,"Bank Nifty Jumps Over 1,100 Points Today as HDFC Bank and ICICI Bank Shares Rally Over 3%; Private Banks Lead Gains - Kotak Neo"
-2026-12-03,HDFCBANK.NS,858.15,862.0,Macro / RBI / Policy,Strong Positive,68.4,BUY,1.25,0.45,0.8,HDFC Bank shares gain 0.22% as Bank Nifty struggles ahead of RBI policy - BusinessLine
-2026-12-11,HDFCBANK.NS,854.0,867.65,General,Strong Positive,63.2,BUY,0.9,1.6,0.7,"Bank Nifty Rises Over 1% Above 64,500 as Axis Bank, HDFC Bank and Kotak Mahindra Bank Lead Gains on 11 December - Kotak Neo"
-2026-11-26,HDFCBANK.NS,846.2,862.0,Management Change,Strong Positive,50.8,HOLD,-0.75,1.87,2.62,HDFC Bank shares rise 2.5% as board approves key Director re-appointment - BusinessLine
-2026-12-07,HDFCBANK.NS,862.1,869.0,General,Mild Positive,55.4,HOLD,0.19,0.8,0.61,ICICI Bank Shares Rank Among Top 10 MSCI Emerging Markets Index Constituents Alongside HDFC Bank - Kotak Neo
-2026-12-18,HDFCBANK.NS,877.5,876.45,General,Mild Positive,52.5,HOLD,0.19,-0.12,0.31,"HDFC Bank shares slip, stock hovers near ₹874 - BusinessLine"
-2026-12-10,HDFCBANK.NS,866.5,854.0,General,Mild Positive,52.5,HOLD,0.19,-1.44,1.64,HDFC Bank shares in focus as Macquarie flags management churn - BusinessLine
-2026-11-25,HDFCBANK.NS,817.8,846.2,General,Mild Positive,55.6,HOLD,0.19,3.47,3.28,HDFC Bank shares surge 4% as banking stocks stage sharp recovery - BusinessLine
-2026-12-02,HDFCBANK.NS,868.05,858.15,Management Change,Neutral,41.2,AVOID,-0.43,-1.14,0.71,"HDFC Bank shares fall 2%, trade near day’s low; CFO change, RBI policy in focus - BusinessLine"
-2026-11-30,HDFCBANK.NS,857.25,874.3,Macro / RBI / Policy,Strong Positive,68.8,BUY,1.25,1.99,0.74,HDFC Bank shares: Buy or sell? Up 26% in one month; Bank Nifty major jumps 1.5% ahead of RBI MPC meeting - Livemint
-2026-12-09,HDFCBANK.NS,870.9,866.5,General,Strong Positive,62.0,BUY,0.9,-0.51,1.4,HDFC Bank shares slips 1% as early gains fade - BusinessLine
-2026-11-30,HDFCBANK.NS,857.25,874.3,Macro / RBI / Policy,Strong Positive,66.6,BUY,1.25,1.99,0.74,HDFC Bank shares climbs 1.1% as Bank Nifty rebounds ahead of RBI policy - BusinessLine
-2026-12-24,HDFCBANK.NS,865.0,859.8,General,Mild Positive,52.5,HOLD,0.19,-0.6,0.79,HDFC Bank Share Price - Live NSE: HDFCBANK Stock Price & Chart - Upstox
-2026-12-24,HDFCBANK.NS,865.0,859.8,General,Strong Positive,61.4,BUY,0.9,-0.6,1.5,"HDFC Bank Ltd Share Price Today,, HDFCBANK Share Price NSE, BSE - Business Today"
-2026-12-24,HDFCBANK.NS,865.0,859.8,General,Mild Positive,50.9,HOLD,0.19,-0.6,0.79,"Emkay’s top stock picks for 2027: HDFC Bank, Adani Ports, 9 others with up to 37% upside potential - Add to cart - The Economic Times"
-2026-12-22,HDFCBANK.NS,868.45,864.7,Earnings,Mild Positive,51.0,HOLD,-0.17,-0.43,0.26,"HDFC Bank Q3 Results: Earnings Date, Dividend Updates, Conference Call and Historical Share Prices - Kotak Neo"
-2026-12-22,HDFCBANK.NS,868.45,864.7,Earnings,Strong Positive,60.1,BUY,0.25,-0.43,0.68,"HDFC Bank Q3 Results: Date, Dividend News, Earnings Call, Share Price History And More - NDTV Profit"
-2026-12-23,HDFCBANK.NS,864.7,865.0,Earnings,Mild Negative,31.1,AVOID,-1.33,0.04,1.37,HDFC Bank Limited Schedules Board Meeting for Financial Results and Announces Trading Window Closure - Nasdaq
-2026-12-22,HDFCBANK.NS,868.45,864.7,General,Mild Positive,50.5,HOLD,0.19,-0.43,0.62,HDFC Bank shares slip as sellers dominate - BusinessLine
-2026-12-23,HDFCBANK.NS,864.7,865.0,Management Change,Strong Positive,49.6,HOLD,-0.75,0.04,0.79,"HDFC Bank, Kotak to YES Bank: What CEO churn, ownership changes mean for bank stocks - The Financial Express"
-2026-12-22,HDFCBANK.NS,868.45,864.7,Earnings,Mild Positive,51.0,HOLD,-0.17,-0.43,0.26,"HDFC Bank Q3 results date 2026: Check earnings schedule, share price history, dividend news, more; up 17% in 3 months - Livemint"
-2026-12-23,HDFCBANK.NS,864.7,865.0,General,Mild Negative,32.5,AVOID,-1.11,0.04,1.15,HDFC Bank Limited Market Cap – NSE:HDFCBANK - TradingView
-2026-12-23,HDFCBANK.NS,864.7,865.0,General,Mild Positive,53.3,HOLD,0.19,0.04,0.16,Nifty Bank Falls Nearly 200 Points on Wednesday; SBI Stock Price Edges Lower While Axis Bank Gains - Kotak Neo
-2026-12-23,HDFCBANK.NS,864.7,865.0,Earnings,Strong Positive,59.6,HOLD,0.25,0.04,0.21,"HDFC Bank, SBI, Eicher Motors, Eternal, Paytm: Emkay's Top Stock Picks For 2027 As It Sees 15% Nifty Upside | Check Full List - NDTV Profit"
-2026-12-22,HDFCBANK.NS,868.45,864.7,Earnings,Mild Positive,48.8,HOLD,-0.17,-0.43,0.26,"HDFC Bank Q3 FY27 earnings schedule out: Check date, share price trend and other details - Upstox"
-2026-12-24,HDFCBANK.NS,865.0,859.8,General,Neutral,43.9,AVOID,-0.18,-0.6,0.42,"HDFC BANK LTD Option Chain - Live HDFC BANK LTD Option Chain Data, OI & Price - Upstox"
-2026-12-22,HDFCBANK.NS,868.45,864.7,Earnings,Mild Negative,30.2,AVOID,-1.33,-0.43,0.9,HDFC Bank to announce Q3 results on this date. Should you buy the stock after a 13% drop in 2026? - The Economic Times
-2026-12-24,HDFCBANK.NS,865.0,859.8,General,Mild Positive,52.5,HOLD,0.19,-0.6,0.79,HDFC Life Insurance Share Price - Live NSE: HDFCLIFE Stock Price & Chart - Upstox
-2026-12-24,HDFCBANK.NS,865.0,859.8,General,Mild Positive,53.3,HOLD,0.19,-0.6,0.79,"Karur Vysya Bank Stock Splits: Check Stock Splits History, Ratio, Face Value & Split Date - Kotak Neo"
-2026-12-24,HDFCBANK.NS,865.0,859.8,Management Change,Neutral,42.5,AVOID,-0.43,-0.6,0.17,HDFC Bank starts e-voting for Lily Vadera re-appointment; ends Nov 20 - scanx.trade
-2026-12-22,HDFCBANK.NS,868.45,864.7,General,Mild Positive,52.5,HOLD,0.19,-0.43,0.62,"HDFC Bank Ltd – Share Price, Fundamentals & Ratios - Multibagg AI"
-2026-12-21,HDFCBANK.NS,876.45,868.45,General,Mild Positive,53.5,HOLD,0.19,-0.91,1.11,"HDFC Bank, Nestle India, Godawari Power, Rentomojo and more: Nirmal Bang shares New Year 2027 picks; check targets - Livemint"
-2026-12-24,HDFCBANK.NS,865.0,859.8,Dividend / Buyback,Neutral,45.1,HOLD,-0.63,-0.6,0.03,"IDFC First Bank Dividend: Check Dividend History, Record, Ex-Dividend & Announcement Date - Kotak Neo"
-2026-11-25,ICICIBANK.NS,1585.5,1640.0,General,Strong Positive,69.7,BUY,0.9,3.44,2.54,"Bank Nifty Jumps Over 1,100 Points Today as HDFC Bank and ICICI Bank Shares Rally Over 3%; Private Banks Lead Gains - Kotak Neo"
-2026-11-25,ICICIBANK.NS,1585.5,1640.0,General,Neutral,43.9,AVOID,-0.18,3.44,3.62,"ICICI Bank rallies 4%, hits all-time high; market cap nears ₹12 trillion - Business Standard"
-2026-12-21,ICICIBANK.NS,1636.3,1624.4,General,Mild Negative,32.5,AVOID,-1.11,-0.73,0.38,"ICICI Bank Limited (IBN) stock price, news, quote and history - Yahoo Finance Australia"
-2026-12-18,ICICIBANK.NS,1659.5,1636.3,General,Neutral,43.9,AVOID,-0.18,-1.4,1.22,ICICIBANK Outlook for the Week - Equitypandit
-2026-12-17,ICICIBANK.NS,1633.3,1659.5,General,Mild Positive,50.0,HOLD,0.19,1.6,1.41,The year ICICI Bank threatened HDFC Bank's decade-long supreme reign. Where to bet in 2027? - The Economic Times
-2026-11-25,ICICIBANK.NS,1585.5,1640.0,General,Strong Positive,61.9,BUY,0.9,3.44,2.54,"ICICI Bank, HDFC Bank, Reliance, and Airtel lead Nifty to 45% rally - India Infoline"
-2026-11-25,ICICIBANK.NS,1585.5,1640.0,General,Mild Positive,55.4,HOLD,0.19,3.44,3.24,ICICI Bank shares at record high — Here's why JPMorgan rates it its top pick - CNBC TV18
-2026-12-02,ICICIBANK.NS,1646.0,1650.0,General,Neutral,43.9,AVOID,-0.18,0.24,0.42,"If You Invested $100 In ICICI Bank Stock 15 Years Ago, You Would Have This Much Today - Benzinga"
-2026-12-10,ICICIBANK.NS,1665.3,1660.0,General,Mild Positive,52.5,HOLD,0.19,-0.32,0.51,"HDFC Bank, ICICI Bank face heavy MF trimming; Vodafone Idea leads share reduction - TradingView"
-2026-11-25,ICICIBANK.NS,1585.5,1640.0,General,Strong Positive,69.6,BUY,0.9,3.44,2.54,"NIFTY Bank soars over 2% as ICICI Bank shares hit 52-week high; HDFC Bank, Axis Bank lead gains - Upstox"
-2026-12-01,ICICIBANK.NS,1685.1,1646.0,General,Neutral,43.9,AVOID,-0.18,-2.32,2.14,"ICICI Bank to Kotak, HDFC Bank: Goldman Sachs sees up to 32% upside in 6 bank stocks - The Financial Express"
-2026-12-07,ICICIBANK.NS,1663.0,1652.2,General,Mild Positive,55.4,HOLD,0.19,-0.65,0.84,ICICI Bank Shares Rank Among Top 10 MSCI Emerging Markets Index Constituents Alongside HDFC Bank - Kotak Neo
-2026-12-08,ICICIBANK.NS,1652.2,1666.5,General,Neutral,43.9,AVOID,-0.18,0.87,1.05,"Bank stocks shine: ICICI Bank hits new peak; BoI, Maha Bank at 52-wk highs - Business Standard"
-2026-12-11,ICICIBANK.NS,1660.0,1674.0,General,Neutral,43.9,AVOID,-0.18,0.84,1.02,"HDFC Bank, ICICI to Axis Bank: Morgan Stanley sees 12%-30% upside in 4 private bank - The Financial Express"
-2026-11-30,ICICIBANK.NS,1593.4,1685.1,General,Neutral,43.9,AVOID,-0.18,5.75,5.93,"Gold, ICICI Bank, India exposure: Chris Wood's market playbook - Business Standard"
-2026-11-25,ICICIBANK.NS,1585.5,1640.0,General,Mild Positive,55.2,HOLD,0.19,3.44,3.24,"HDFC Bank, ICICI Bank shares trade at a discount to global peers despite rally: Jefferies - The Economic Times"
-2026-12-11,ICICIBANK.NS,1660.0,1674.0,General,Strong Negative,21.7,AVOID,-2.25,0.84,3.09,ICICI Bank Limited announced the pricing of USD 60 million Senior Unsecured Floating Rate Notes - Nasdaq
-2026-11-30,ICICIBANK.NS,1593.4,1685.1,General,Mild Negative,30.2,AVOID,-1.11,5.75,6.87,"Top gainers and losers, Nov 30: ICICI Bank rallies 6%, Eternal, NTPC jump 5%, Tata Consumer Products falls 4%; check list - Upstox"
-2026-12-21,ICICIBANK.NS,1636.3,1624.4,General,Neutral,45.3,HOLD,-0.18,-0.73,0.55,ICICI Bank Limited announced the approval for re-classification of Prudential Corporation Holdings Limited - Nasdaq
-2026-11-30,ICICIBANK.NS,1593.4,1685.1,Macro / RBI / Policy,Mild Positive,51.5,HOLD,-0.28,5.75,6.03,"ICICI Bank, Axis Bank lead Bank Nifty higher ahead of RBI, Fed Policy meetings - BusinessLine"
-2026-11-25,ICICIBANK.NS,1585.5,1640.0,General,Neutral,43.9,AVOID,-0.18,3.44,3.62,"ICICI Bank schedules investor meet with Macquarie for Dec 1, 2026 - scanx.trade"
-2026-11-30,ICICIBANK.NS,1593.4,1685.1,General,Neutral,43.9,AVOID,-0.18,5.75,5.93,ICICI Bank to Physicswallah: JM Financial names 15 stocks with 50%–100% 3-year upside - The Financial Express
-2026-12-15,ICICIBANK.NS,1678.4,1667.5,General,Mild Negative,32.5,AVOID,-1.11,-0.65,0.46,ICICI Bank Limited Reports Credit Rating Assignment for Senior Unsecured Floating Rate Notes - Nasdaq
-2026-12-08,ICICIBANK.NS,1652.2,1666.5,General,Neutral,43.9,AVOID,-0.18,0.87,1.05,"The Zacks Analyst Blog Highlights ICICI Bank, ParkerHannifin and Quanta Services - Nasdaq"
-2026-12-24,ICICIBANK.NS,1632.1,1630.0,Earnings,Mild Positive,51.0,HOLD,-0.17,-0.13,0.04,"ICICI Bank Q3 Results Date: When will the board meet? Check key details on dividend, earnings, share price history - Livemint"
-2026-12-23,ICICIBANK.NS,1620.0,1632.1,Earnings,Strong Positive,60.1,BUY,0.25,0.75,0.5,"ICICI Bank Q3 Results: Date, Dividend News, Earnings Call, Share Price History And More - NDTV Profit"
-2026-12-24,ICICIBANK.NS,1632.1,1630.0,Earnings,Mild Negative,31.1,AVOID,-1.33,-0.13,1.21,"ICICI Bank Limited Schedules Board Meeting for January 16, 2027 to Approve Financial Results - Nasdaq"
-2026-12-23,ICICIBANK.NS,1620.0,1632.1,General,Mild Negative,32.5,AVOID,-1.11,0.75,1.86,ICICI Bank Limited Market Cap – NSE:ICICIBANK - TradingView
-2026-12-24,ICICIBANK.NS,1632.1,1630.0,General,Strong Negative,19.3,AVOID,-2.25,-0.13,2.12,"Top Losers Today - NSE Top Losers Stocks Live, BSE Top Losers Shares Today - The Economic Times"
-2026-12-23,ICICIBANK.NS,1620.0,1632.1,General,Mild Positive,50.4,HOLD,0.19,0.75,0.55,"ICICI Bank slides Tuesday, still outperforms market - MarketWatch"
-2026-12-23,ICICIBANK.NS,1620.0,1632.1,General,Neutral,41.7,AVOID,-0.18,0.75,0.93,ICICI Bank faces ₹17.16 crore GST demand from West Bengal tax authorities - Business Standard
-2026-12-23,ICICIBANK.NS,1620.0,1632.1,General,Mild Positive,53.3,HOLD,0.19,0.75,0.55,Nifty Bank Falls Nearly 200 Points on Wednesday; SBI Stock Price Edges Lower While Axis Bank Gains - Kotak Neo
-2026-12-23,ICICIBANK.NS,1620.0,1632.1,General,Mild Negative,32.5,AVOID,-1.11,0.75,1.86,"ICICI Bank Limited Filed Semi-Annual Report for the Six-Month Period Ended September 30, 2026 - Nasdaq"
-2026-12-22,ICICIBANK.NS,1624.4,1620.0,General,Strong Negative,21.7,AVOID,-2.25,-0.27,1.98,ICICI Bank Limited completed the issuance of USD 60 million Senior Unsecured Floating Rate Notes - Nasdaq
-2026-12-22,ICICIBANK.NS,1624.4,1620.0,General,Mild Positive,50.9,HOLD,0.19,-0.27,0.46,"India offers a hedge against US market volatility; ICICI Bank, BEL among top picks: Matt Orton - CNBC TV18"
-2026-12-23,ICICIBANK.NS,1620.0,1632.1,General,Mild Positive,52.5,HOLD,0.19,0.75,0.55,ICICI Bank share price prediction for tomorrow: 23 Dec Levels - Univest
-2026-12-24,ICICIBANK.NS,1632.1,1630.0,General,Strong Positive,61.4,BUY,0.9,-0.13,1.03,"Bandhan Bank Ltd Share Price Today,, BANDHANBNK Share Price NSE, BSE - Business Today"
-2026-12-24,ICICIBANK.NS,1632.1,1630.0,General,Strong Positive,61.4,BUY,0.9,-0.13,1.03,"HDFC Bank Ltd Share Price Today,, HDFCBANK Share Price NSE, BSE - Business Today"
-2026-12-01,INFY.NS,1184.4,1176.7,General,Mild Positive,55.3,HOLD,0.19,-0.65,0.84,"Nifty IT Falls Over 1% as Tech Mahindra, Persistent Systems and Infosys Slide Despite Global AI Rally - Kotak Neo"
-2026-11-26,INFY.NS,1130.0,1183.0,General,Mild Positive,52.5,HOLD,0.19,4.69,4.5,Why Infosys Share Price is Rising - Equitymaster
-2026-12-11,INFY.NS,1228.0,1204.0,General,Mild Negative,29.8,AVOID,-1.11,-1.95,0.84,"H-1B wage shock hits IT stocks, Infosys in focus - BusinessLine"
-2026-12-07,INFY.NS,1171.3,1221.9,General,Mild Positive,50.9,HOLD,0.19,4.32,4.13,"Stock market today: NIFTY50 and SENSEX open in green; Infosys, TCS, Tech Mahindra among top gainers - Upstox"
-2026-12-11,INFY.NS,1228.0,1204.0,General,Mild Positive,50.8,HOLD,0.19,-1.95,2.15,Infosys Share Price Falls Over 1.5% as New US H-1B Visa Wage Rules Weigh on IT Stocks - Kotak Neo
-2026-11-25,INFY.NS,1103.4,1130.0,General,Strong Positive,63.3,BUY,0.9,2.41,1.51,"NSE rises 5.5% to enter India's top 10 most valuable companies list; overtakes L&T, LIC, Infosys - Moneycontrol.com"
-2026-11-26,INFY.NS,1130.0,1183.0,General,Mild Negative,31.3,AVOID,-1.11,4.69,5.8,Rupee recovery spells margin pressure for IT; Infosys stands out: Jefferies - Business Standard
-2026-12-11,INFY.NS,1228.0,1204.0,General,Strong Negative,22.1,AVOID,-2.25,-1.95,0.29,"Infosys, TCS, other IT stocks fall up to 2% as H-1B minimum salary hike offsets rising AI worries. What to - The Economic Times"
-2026-12-17,INFY.NS,1127.8,1095.2,General,Mild Positive,54.6,HOLD,0.19,-2.89,3.08,"Infosys, TCS, LTM shares: Why are IT stocks falling? 3 reasons behind Nifty IT's 8% sell-off in 6 sessions; Explained - Livemint"
-2026-12-11,INFY.NS,1228.0,1204.0,Dividend / Buyback,Mild Positive,35.3,AVOID,-1.73,-1.95,0.23,"TCS, Infosys, ITC and SBI Among Top Dividend-Paying Stocks in 2026 as Total Payouts Cross ₹5.5 Lakh Crore - Kotak Neo"
-2026-12-16,INFY.NS,1164.1,1127.8,General,Mild Positive,56.1,HOLD,0.19,-3.12,3.31,Infosys Share Price Falls Over 3% as Nifty IT Stocks Slide. What Is Driving the Sell-Off? - Kotak Neo
-2026-12-08,INFY.NS,1221.9,1228.9,General,Strong Positive,64.6,BUY,0.9,0.57,0.33,Infosys Share Price Gains Nearly 7% in Three Sessions as IT Stocks Rally Ahead of US Fed Decision - Kotak Neo
-2026-12-15,INFY.NS,1189.2,1164.1,General,Mild Positive,50.8,HOLD,0.19,-2.11,2.3,Infosys Share Price Falls Over 2% Intraday While Wipro and TCS Lead Recovery in IT Stocks - Kotak Neo
-2026-12-18,INFY.NS,1095.2,1098.9,Earnings,Strong Positive,60.8,BUY,0.25,0.34,0.09,"Infosys Share Price, TCS Share Price Rise as Nifty IT Gains After Accenture Results; HAL Share Price Under Pressure - Kotak Neo"
-2026-11-25,INFY.NS,1103.4,1130.0,General,Strong Positive,67.8,BUY,0.9,2.41,1.51,"Infosys, Mphasis and TCS Shares Rally as Nifty IT Gains Over 2%; Why Are IT Stocks Rising Today? - Kotak Neo"
-2026-12-02,INFY.NS,1176.7,1156.0,General,Strong Positive,63.6,BUY,0.9,-1.76,2.66,"Nifty IT Index Falls Nearly 3% Despite Global AI Rally; TCS, Infosys and Tech Mahindra Shares Decline - Kotak Neo"
-2026-11-26,INFY.NS,1130.0,1183.0,Order Win / Capex,Mild Positive,46.5,HOLD,-0.56,4.69,5.25,Zaggle Prepaid Signs Five-Year Infosys Deal for Employee Expense Management and Benefits Platform - Kotak Neo
-2026-11-27,INFY.NS,1183.0,1151.3,General,Neutral,42.2,AVOID,-0.18,-2.68,2.5,"Why IT stocks are down today? TCS, Infosys, Wipro lead losses as Sensex, Nifty fall | Time to buy for returns ahead? - Livemint"
-2026-11-27,INFY.NS,1183.0,1151.3,Earnings,Mild Positive,47.1,HOLD,-0.17,-2.68,2.51,"IT Stocks Slide as TCS, Infosys Drop 2% on Profit Booking - Equitypandit"
-2026-12-07,INFY.NS,1171.3,1221.9,Earnings,Strong Positive,61.5,BUY,0.25,4.32,4.07,"Indian IT Rally Didn't Stop At NSE. Infosys, Wipro ADRs Jump Up To 4% Amid AI Selloff - NDTV Profit"
-2026-12-08,INFY.NS,1221.9,1228.9,General,Strong Positive,62.7,BUY,0.9,0.57,0.33,"Infosys Share Price: IT major gains 2%, Reasons Explained - India Infoline"
-2026-11-25,INFY.NS,1103.4,1130.0,General,Strong Positive,67.1,BUY,0.9,2.41,1.51,"Infosys, Mphasis, TCS: IT stocks rally over 4% intraday, NIFTY IT gains 2.6%; what’s powering today’s momentum? - Upstox"
-2026-12-15,INFY.NS,1189.2,1164.1,Earnings,Mild Positive,51.3,HOLD,-0.17,-2.11,1.94,"Stock Picks Today: Infosys, UltraTech Cement, Axis Bank, HDFC Life And More On Brokerages' Radar - NDTV Profit"
-2026-12-24,INFY.NS,1106.0,1083.5,General,Mild Positive,50.8,HOLD,0.19,-2.03,2.23,Infosys shares fall 2% amid broad IT sell-off; here’s the latest update investors should know - Upstox
-2026-12-24,INFY.NS,1106.0,1083.5,General,Mild Negative,32.5,AVOID,-1.11,-2.03,0.92,Infosys Limited Market Cap – NSE:INFY - TradingView
-2026-12-23,INFY.NS,1118.1,1106.0,General,Neutral,43.9,AVOID,-0.18,-1.08,0.9,"Three stock picks for December 23 as Mehul Kothari flags Titan, Infosys and Avanti Feeds - rajasthan.economictimes.indiatimes.com"
-2026-12-22,INFY.NS,1115.0,1118.1,General,Strong Positive,64.6,BUY,0.9,0.28,0.62,Nifty IT Remains Nearly Flat on Monday Amid IT Spending Concerns; TCS Share Price Falls While Infosys and HCLTech Gain - Kotak Neo
-2026-12-24,INFY.NS,1106.0,1083.5,General,Neutral,43.9,AVOID,-0.18,-2.03,1.85,Trained but unallocated: Infosys employees face prolonged bench periods - BusinessLine
-2026-12-24,INFY.NS,1106.0,1083.5,M&A / Partnership,Mild Positive,53.4,HOLD,0.17,-2.03,2.2,Merger News: Infosys subsidiary Optimum Achieve Holdings approves amalgamation of these 3 companies | Details of firms - Livemint
-2026-12-24,INFY.NS,1106.0,1083.5,Earnings,Mild Positive,47.0,HOLD,-0.17,-2.03,1.87,"Infosys shares fall over 2%, down for second consecutive session. What are analysts saying ahead of Q3? - The Economic Times"
-2026-12-24,INFY.NS,1106.0,1083.5,Earnings,Strong Positive,55.4,HOLD,0.25,-2.03,2.28,"Q3 Results Preview: TCS, Infosys, HCLTech, TechM: What does Motilal Oswal expects in Q3 amid rupee appreciation? - Livemint"
-2026-12-24,INFY.NS,1106.0,1083.5,General,Mild Negative,31.3,AVOID,-1.11,-2.03,0.92,Infosys Limited (INFY) Stock Forecasts - Yahoo! Finance Canada
-2026-12-24,INFY.NS,1106.0,1083.5,General,Mild Positive,50.8,HOLD,0.19,-2.03,2.23,Infosys Share Price Falls 2.02%: Price Action and Valuation - Univest
-2026-12-24,INFY.NS,1106.0,1083.5,General,Mild Negative,32.5,AVOID,-1.11,-2.03,0.92,"Infosys Limited (IOY.VI) stock price, news, quote and history - Yahoo Finance UK"
-2026-12-22,INFY.NS,1115.0,1118.1,General,Mild Negative,30.4,AVOID,-1.11,0.28,1.39,"IT stocks crash again! Mphasis, Coforge, Wipro, Infosys, TCS fall as Nifty IT sheds 7.5% in 9 sessions | Key reasons why - Livemint"
-2026-12-23,INFY.NS,1118.1,1106.0,General,Mild Positive,52.5,HOLD,0.19,-1.08,1.27,Infosys share price prediction for tomorrow: 23 Dec 2026 Levels - Univest
-2026-12-22,INFY.NS,1115.0,1118.1,General,Mild Positive,54.1,HOLD,0.19,0.28,0.09,Key facts: Infosys FY28 sector growth seen above FY27; office minimum rises to 60 hours - TradingView
-2026-12-10,SBIN.NS,1132.5,1130.5,General,Strong Positive,62.0,BUY,0.9,-0.18,1.08,PSU Bank Stocks End Mixed as Central Bank of India Gains Nearly 6% While PNB and SBI Shares Slip - Kotak Neo
-2026-11-25,SBIN.NS,1132.65,1138.15,General,Strong Positive,61.9,BUY,0.9,0.49,0.41,"ICICI Bank, HDFC Bank, Reliance, and Airtel lead Nifty to 45% rally - India Infoline"
-2026-11-30,SBIN.NS,1123.9,1164.5,General,Neutral,43.9,AVOID,-0.18,3.61,3.79,State Bank of India holds investor interaction with six funds on Nov 30 - scanx.trade
-2026-12-03,SBIN.NS,1133.5,1116.0,General,Neutral,42.2,AVOID,-0.18,-1.54,1.36,"State Bank of India falls Thursday, underperforms competitors - MarketWatch"
-2026-11-26,SBIN.NS,1138.15,1136.65,M&A / Partnership,Neutral,48.3,HOLD,0.16,-0.13,0.29,CORPWATCH: India clears SBI Mutual Fund for near-10% South Indian Bank stake - Yahoo Finance
-2026-11-25,SBIN.NS,1132.65,1138.15,General,Strong Positive,63.4,BUY,0.9,0.49,0.41,Axis Bank leads debit card growth at 13% in Oct ‘26; HDFC Bank retains credit card lead - bfsi.economictimes.indiatimes.com
-2026-12-10,SBIN.NS,1132.5,1130.5,General,Neutral,41.7,AVOID,-0.18,-0.18,0.0,SBI website hacked by pro-Pakistan hackers? State Bank of India responds with 'verify and share' message - The Economic Times
-2026-12-01,SBIN.NS,1164.5,1135.7,General,Neutral,43.9,AVOID,-0.18,-2.47,2.29,The Indian rupee goes on a roller coaster - marketscreener.com
-2026-12-03,SBIN.NS,1133.5,1116.0,Macro / RBI / Policy,Mild Negative,37.7,AVOID,-0.05,-1.54,1.49,"PNB, SBI Share Prices Under Pressure as PSU Bank Stocks Extend Losses Ahead of RBI Monetary Policy Decision - Kotak Neo"
-2026-12-03,SBIN.NS,1133.5,1116.0,General,Neutral,43.9,AVOID,-0.18,-1.54,1.36,State Bank Of India (NSEI:SBIN) Stock Could Be 28% Overvalued On Excess Returns - Simply Wall St
-2026-12-18,SBIN.NS,1082.8,1112.0,General,Strong Positive,64.1,BUY,0.9,2.7,1.8,"PSU Bank stocks rally on proposed FDI limit hike to 49%; Bank of India, PNB, SBI gain up to 4%; buy, sell, hold? Advice - Livemint"
-2026-12-18,SBIN.NS,1082.8,1112.0,General,Neutral,43.9,AVOID,-0.18,2.7,2.88,PSU Bank Reforms: Proposed 49% Foreign Investment Limit Could Open India's State-Owned Lenders to More Global Capital - Kotak Neo
-2026-12-17,SBIN.NS,1074.0,1082.8,General,Mild Positive,54.6,HOLD,0.19,0.82,0.63,"Nifty PSU Bank Recovers After Falling 5% in Five Sessions; SBI, Bank of India, Union Bank Shares Rise - Kotak Neo"
-2026-11-26,SBIN.NS,1138.15,1136.65,General,Mild Positive,52.5,HOLD,0.19,-0.13,0.32,PNB Shares in Focus on November 26 After Bank Signs MoU With Deutsche Bank for Acquisition Financing - Kotak Neo
 2026-12-04,SBIN.NS,1116.0,1126.9,Macro / RBI / Policy,Strong Positive,71.4,BUY,1.25,0.98,0.27,"Yes Bank, PNB Share Price Gain as Bank Nifty Rises Over 800 Points After RBI Hikes Repo Rate to 6% - Kotak Neo"
-2026-12-15,SBIN.NS,1127.1,1119.4,General,Mild Positive,52.5,HOLD,0.19,-0.68,0.88,"Vodafone Idea Share Price Rises Over 3% in Early Trade After SBI Issues Loan Sanction Letter for ₹35,000 Crore Funding Package - Kotak Neo"
-2026-12-16,SBIN.NS,1119.4,1074.0,General,Mild Positive,54.4,HOLD,0.19,-4.06,4.25,"Nifty PSU Bank index slide 3%; BOI, UBI, BOB, Central Bank down up to 5% - Business Standard"
-2026-12-08,SBIN.NS,1129.8,1123.0,General,Neutral,43.9,AVOID,-0.18,-0.6,0.42,"Bank stocks shine: ICICI Bank hits new peak; BoI, Maha Bank at 52-wk highs - Business Standard"
-2026-11-30,SBIN.NS,1123.9,1164.5,Macro / RBI / Policy,Neutral,48.7,HOLD,0.57,3.61,3.05,SBI raises December RBI rate hike forecast to 50 bps from 25 bps earlier - Business Standard
-2026-12-10,SBIN.NS,1132.5,1130.5,General,Strong Positive,63.2,BUY,0.9,-0.18,1.08,"Nifty PSU Bank index gains 1%; Central Bank, IOB, Union Bank zoom up to 6% - Business Standard"
-2026-12-24,SBIN.NS,1091.8,1092.0,General,Mild Positive,52.5,HOLD,0.19,0.02,0.17,SBI Share Price - Live NSE: SBIN Stock Price & Chart - Upstox
-2026-12-23,SBIN.NS,1086.2,1091.8,General,Mild Positive,53.3,HOLD,0.19,0.52,0.32,Nifty Bank Falls Nearly 200 Points on Wednesday; SBI Stock Price Edges Lower While Axis Bank Gains - Kotak Neo
-2026-12-24,SBIN.NS,1091.8,1092.0,General,Neutral,43.9,AVOID,-0.18,0.02,0.2,State Bank of India Market Cap – NSE:SBIN - TradingView
-2026-12-24,SBIN.NS,1091.8,1092.0,General,Mild Positive,52.9,HOLD,0.19,0.02,0.17,"India new issue-State Bank of India accepts bids for 10-year infrastructure bonds, bankers say - marketscreener.com"
-2026-12-24,SBIN.NS,1091.8,1092.0,General,Strong Positive,61.4,BUY,0.9,0.02,0.88,"Bank of India Share Price Today,, BANKINDIA Share Price NSE, BSE - Business Today"
-2026-12-24,SBIN.NS,1091.8,1092.0,General,Strong Positive,61.4,BUY,0.9,0.02,0.88,"49% FDI Bill in focus: Why only SBI, Canara & BoB may stand to gain among PSU banks - The Financial Express"
-2026-12-21,SBIN.NS,1112.0,1083.0,General,Mild Positive,52.7,HOLD,0.19,-2.61,2.8,"Nifty PSU Bank Falls Over 3% as Bank of Maharashtra, SBI, PNB and Other State-Owned Lenders Decline - Kotak Neo"
-2026-12-23,SBIN.NS,1086.2,1091.8,General,Neutral,43.9,AVOID,-0.18,0.52,0.7,"India new issue-State Bank of India to issue 10-year bonds, bankers say - marketscreener.com"
-2026-12-24,SBIN.NS,1091.8,1092.0,General,Mild Positive,50.4,HOLD,0.19,0.02,0.17,"State Bank of India climbs Wednesday, outperforms competitors - MarketWatch"
-2026-12-24,SBIN.NS,1091.8,1092.0,General,Neutral,43.9,AVOID,-0.18,0.02,0.2,Banking Corporate Governance Reform Bill 2026 Seeks to Raise PSU Bank FDI Limit to 49% Alongside Board Changes - Kotak Neo
-2026-12-24,SBIN.NS,1091.8,1092.0,General,Mild Positive,52.5,HOLD,0.19,0.02,0.17,UCOBANK Share Price Today - UCO Bank on NSE/BSE - scanx.trade
-2026-12-24,SBIN.NS,1091.8,1092.0,General,Mild Positive,52.5,HOLD,0.19,0.02,0.17,INDIANB Share Price Today - Indian Bank on NSE/BSE - scanx.trade
-2026-12-22,SBIN.NS,1083.0,1086.2,General,Neutral,43.9,AVOID,-0.18,0.29,0.47,"State Bank of India slides Monday, underperforms competitors - MarketWatch"
-2026-12-24,SBIN.NS,1091.8,1092.0,General,Mild Positive,52.5,HOLD,0.19,0.02,0.17,SBI Life Insurance Share Price - Live NSE: SBILIFE Stock Price & Chart - Upstox
-2026-12-23,SBIN.NS,1086.2,1091.8,General,Mild Positive,50.4,HOLD,0.19,0.52,0.32,"State Bank of India rallies Tuesday, outperforms competitors - MarketWatch"
-2026-12-16,LT.NS,4261.0,4290.0,General,Mild Positive,55.9,HOLD,0.19,0.68,0.49,Larsen & Toubro gains 2%; stock nears record high after 20% rally in 2 mths - Business Standard
-2026-12-18,LT.NS,4290.0,4324.8,General,Neutral,43.9,AVOID,-0.18,0.81,0.99,"LT Outlook for the Week (December 28, 2026 – January 01, 2027) - Equitypandit"
-2026-12-01,LT.NS,4200.0,4132.4,General,Mild Positive,52.5,HOLD,0.19,-1.61,1.8,"Larsen & Toubro Share Price Target at Rs 4,700: Motilal Oswal Financial Services - TopNews"
-2026-11-25,LT.NS,4099.9,4156.0,General,Neutral,43.9,AVOID,-0.18,1.37,1.55,Larsen & Toubro to host Macquarie FII meet on December 1 - scanx.trade
-2026-11-30,LT.NS,4108.5,4200.0,General,Neutral,43.9,AVOID,-0.18,2.23,2.41,"Buy Larsen & Toubro Ltd For Target Rs.4,700 by Motilal Oswal Financial Services Ltd - Investment Guru India"
-2026-12-10,LT.NS,4137.5,4113.0,General,Mild Positive,50.4,HOLD,0.19,-0.59,0.78,"Larsen & Toubro slides Thursday, still outperforms market - MarketWatch"
-2026-11-30,LT.NS,4108.5,4200.0,General,Neutral,43.9,AVOID,-0.18,2.23,2.41,Broker’s call: L&T (Buy) - BusinessLine
-2026-11-25,LT.NS,4099.9,4156.0,General,Neutral,43.9,AVOID,-0.18,1.37,1.55,Stock Radar: L&T stock breaks out from multi-month descending resistance trendline; time to buy? - The Economic Times
-2026-12-18,LT.NS,4290.0,4324.8,General,Mild Positive,52.5,HOLD,0.19,0.81,0.62,Larsen & Toubro Share Price: price action near yearly high - Univest
-2026-11-25,LT.NS,4099.9,4156.0,Order Win / Capex,Neutral,46.6,HOLD,0.04,1.37,1.33,"L&T bags up to Rs 2,500 crore order for battery storage project in Gujarat - The Financial Express"
-2026-12-01,LT.NS,4200.0,4132.4,General,Neutral,43.9,AVOID,-0.18,-1.61,1.43,"Trade Spotlight: How should you trade Larsen and Toubro, Hindustan Aeronautics, Mankind Pharma, Sobha,... - Moneycontrol.com"
-2026-11-25,LT.NS,4099.9,4156.0,General,Strong Positive,64.7,BUY,0.9,1.37,0.47,"L&T jumps over 2% on ₹2,500 crore battery storage project win in Gujarat - Business Standard"
-2026-12-02,LT.NS,4132.4,4110.0,General,Neutral,43.9,AVOID,-0.18,-0.54,0.36,Larsen & Toubro to host investor meet at Kattupalli Shipyard on Dec 7 - scanx.trade
-2026-12-15,LT.NS,4175.5,4261.0,M&A / Partnership,Mild Positive,51.5,HOLD,0.17,2.05,1.88,L&T Share Price Rises Over 1% After Nvidia Acquires 14% Stake in AI Subsidiary for ₹218.6 Crore - Kotak Neo
-2026-12-15,LT.NS,4175.5,4261.0,M&A / Partnership,Mild Positive,51.5,HOLD,0.17,2.05,1.88,Larsen & Toubro shares in focus as Nvidia acquires 14% stake in AI infra subsidiary for Rs 218.6 crore - The Economic Times
-2026-12-15,LT.NS,4175.5,4261.0,M&A / Partnership,Neutral,47.0,HOLD,0.16,2.05,1.89,Larsen & Toubro completes disposal of entire stake in L&T Metro Rail Hyderabad - scanx.trade
-2026-12-16,LT.NS,4261.0,4290.0,General,Mild Positive,55.1,HOLD,0.19,0.68,0.49,"Ather Energy, Laurus Labs, L&T top stock ideas by Motilal Oswal; here's why - Business Standard"
-2026-12-21,LT.NS,4324.8,4290.0,Earnings,Neutral,42.9,AVOID,-0.47,-0.81,0.33,Larsen & Toubro uploads Q1FY27 earnings call transcript - scanx.trade
-2026-11-30,LT.NS,4108.5,4200.0,General,Strong Positive,64.1,BUY,0.9,2.23,1.33,"L&T wins mega orders worth up to ₹15,000 crore from GRSE; shares trade lower - Upstox"
-2026-12-15,LT.NS,4175.5,4261.0,General,Mild Positive,52.5,HOLD,0.19,2.05,1.86,LT Share Price Rise Today: Fundamentals and Sector View - Univest
-2026-12-10,LT.NS,4137.5,4113.0,M&A / Partnership,Mild Negative,35.6,AVOID,-0.64,-0.59,0.04,Larsen & Toubro Limited gets NCLT waiver for unit merger - Multibagg AI
-2026-12-08,LT.NS,4150.0,4160.0,Order Win / Capex,Neutral,46.6,HOLD,0.04,0.24,0.2,Larsen & Toubro Unit Bags Two Residential Construction Projects - marketscreener.com
-2026-12-01,LT.NS,4200.0,4132.4,Order Win / Capex,Neutral,46.6,HOLD,0.04,-1.61,1.65,"L&T bags ₹10,000-15,000 cr orders from GRSE for two Navy next-gen corvettes - Business Standard"
-2026-12-24,LT.NS,4285.4,4220.0,General,Mild Positive,52.5,HOLD,0.19,-1.53,1.72,Larsen & Toubro Share Price - Live NSE: LT Stock Price & Chart - Upstox
-2026-12-23,LT.NS,4259.0,4285.4,M&A / Partnership,Neutral,47.0,HOLD,0.16,0.62,0.46,Larsen & Toubro to Acquire 100% Ownership of Two Power Equipment JVs for ₹661.50 Crore by March 2027 - Kotak Neo
-2026-12-23,LT.NS,4259.0,4285.4,General,Mild Negative,32.5,AVOID,-1.11,0.62,1.73,Larsen & Toubro Limited Market Cap – NSE:LT - TradingView
-2026-12-22,LT.NS,4290.0,4259.0,General,Neutral,43.9,AVOID,-0.18,-0.72,0.54,Larsen & Toubro (NSEI:LT) Stock Forecast & Analyst Predictions - Simply Wall St
-2026-12-22,LT.NS,4290.0,4259.0,M&A / Partnership,Mild Positive,53.0,HOLD,0.17,-0.72,0.89,"Larsen & Toubro Limited executed a Share Purchase Agreement to acquire remaining 49% stake in L&T-MHI Power Boilers Private Limited from Mitsubishi Heavy Industries, Ltd. for INR 5.6 billion. - www.marketscreener.com"
-2026-12-24,LT.NS,4285.4,4220.0,General,Strong Positive,65.5,BUY,0.9,-1.53,2.43,Larsen & Toubro Ltd Sees Significant Open Interest Surge Amid Narrow Price Range - MarketsMojo
-2026-12-23,LT.NS,4259.0,4285.4,General,Neutral,43.9,AVOID,-0.18,0.62,0.8,L&T to buy out Mitsubishi partners in two power equipment JVs for ₹661.5 crore - ET EnergyWorld
-2026-12-23,LT.NS,4259.0,4285.4,General,Mild Positive,50.4,HOLD,0.19,0.62,0.43,"Larsen & Toubro slips Tuesday, outperforms competitors - MarketWatch"
-2026-12-21,LT.NS,4324.8,4290.0,General,Mild Negative,32.5,AVOID,-1.11,-0.81,0.31,Larsen & Toubro Limited to absorb power arm after divestments - Multibagg AI
-2026-12-23,LT.NS,4259.0,4285.4,General,Neutral,43.9,AVOID,-0.18,0.62,0.8,"Stocks in news: NSE, BSE, L&T, Vedanta Aluminium, Jio Financial, Maruti Suzuki, Can Fin Homes and BLS Inte - The Economic Times"
-2026-12-23,LT.NS,4259.0,4285.4,Earnings,Strong Positive,56.2,HOLD,0.25,0.62,0.37,"Stock Picks Today: L&T, Dr. Reddy's, City Union Bank, BrainBees Solutions, JSW Cement And More On Brokerages' Radar - NDTV Profit"
-2026-12-23,LT.NS,4259.0,4285.4,M&A / Partnership,Neutral,47.0,HOLD,0.16,0.62,0.46,Larsen & Toubro Acquires Remaining 49% Stake in Mitsubishi JVs for ₹662 Crore - Sahi
-2026-12-23,LT.NS,4259.0,4285.4,General,Neutral,43.9,AVOID,-0.18,0.62,0.8,Larsen & Toubro to buy Mitsubishi stakes in two power-equipment ventures - Goa Chronicle
-2026-12-24,LT.NS,4285.4,4220.0,General,Neutral,43.9,AVOID,-0.18,-1.53,1.35,Larsen & Toubro (NSE:LT): What Is the NCLT Amalgamation Scheme With L&T Power Development? - Kalkine India
-2026-12-23,LT.NS,4259.0,4285.4,General,Neutral,43.9,AVOID,-0.18,0.62,0.8,"ITC, Adani Power, L&T among 8 stocks FIIs bought in November, says BofA - The Financial Express"
-2026-12-23,LT.NS,4259.0,4285.4,M&A / Partnership,Neutral,47.0,HOLD,0.16,0.62,0.46,Larsen & Toubro to acquire full ownership of power boiler and turbine JV firms for ₹662 crore - CNBC TV18
-2026-12-23,LT.NS,4259.0,4285.4,General,Strong Positive,69.2,BUY,0.9,0.62,0.28,Larsen & Toubro Ltd Sees Significant Open Interest Surge Signalling Renewed Market Confidence - MarketsMojo
-2026-12-23,LT.NS,4259.0,4285.4,General,Strong Positive,65.5,BUY,0.9,0.62,0.28,Larsen & Toubro Ltd Sees Significant Open Interest Surge Amidst Market Positioning Shift - MarketsMojo
-2026-12-23,LT.NS,4259.0,4285.4,General,Mild Positive,55.4,HOLD,0.19,0.62,0.43,"Top stocks to watch today: Jio Financial, Vedanta Aluminium, BSE shares in focus on Wednesday, Dec 23 | Full list here - Livemint"
-2026-12-23,LT.NS,4259.0,4285.4,M&A / Partnership,Neutral,47.0,HOLD,0.16,0.62,0.46,Larsen & Toubro (NSE:LT) Acquires Full Stake in Two Power JVs - Kalkine India
-2026-12-22,LT.NS,4290.0,4259.0,General,Neutral,43.9,AVOID,-0.18,-0.72,0.54,"IT stocks mayhem! Infosys, Wipro, LTM tumble up to 31% in 2026. Check full list before year-end - The Economic Times"
-2026-12-23,LT.NS,4259.0,4285.4,General,Neutral,43.9,AVOID,-0.18,0.62,0.8,"Stocks to Watch for December 23: Vedanta Aluminium, NSE, BSE, BLS International and more - CNBC TV18"
-2026-12-22,BAJFINANCE.NS,1085.0,1067.7,General,Mild Positive,52.5,HOLD,0.19,-1.59,1.79,Bajaj Finance Ltd. Share Price Today - Bajaj Finance Ltd. Stock Price Live NSE/BSE - CNBC TV18
-2026-12-23,BAJFINANCE.NS,1067.7,1087.0,General,Mild Negative,32.5,AVOID,-1.11,1.81,2.92,Bajaj Finance Limited Market Cap – NSE:BAJFINANCE - TradingView
-2026-12-23,BAJFINANCE.NS,1067.7,1087.0,Earnings,Strong Positive,58.4,HOLD,0.25,1.81,1.56,"Stocks Radar: Bajaj Finance, Indian Overseas Bank, Motherson Sumi, Varun Beverages, Yes Bank - NDTV Profit"
-2026-12-24,BAJFINANCE.NS,1087.0,1075.0,General,Neutral,43.9,AVOID,-0.18,-1.1,0.92,Bajaj Finance - Eternal among 3 stocks flashing White Marubozu pattern - The Economic Times
-2026-12-23,BAJFINANCE.NS,1067.7,1087.0,General,Neutral,43.9,AVOID,-0.18,1.81,1.99,"ITC, Adani Power, L&T among 8 stocks FIIs bought in November, says BofA - The Financial Express"
-2026-12-23,BAJFINANCE.NS,1067.7,1087.0,General,Strong Positive,65.5,BUY,0.9,1.81,0.91,Bajaj Finance Ltd Sees Significant Open Interest Surge Indicating Shifts in Market Positioning - MarketsMojo
-2026-12-24,BAJFINANCE.NS,1087.0,1075.0,General,Neutral,43.9,AVOID,-0.18,-1.1,0.92,Bajaj Finance closed 1.81% higher on the Indian stock market - 재경일보
-2026-12-24,BAJFINANCE.NS,1087.0,1075.0,General,Mild Positive,52.5,HOLD,0.19,-1.1,1.3,Bajaj Finserv Share Price - Live NSE: BAJAJFINSV Stock Price & Chart - Upstox
-2026-12-24,BAJFINANCE.NS,1087.0,1075.0,General,Mild Negative,31.7,AVOID,-1.11,-1.1,0.01,"Sensex Today Trades Lower | Nifty Below 25,450 | HDFC Bank & Bajaj Finance Top Losers - Equitymaster"
-2026-12-23,BAJFINANCE.NS,1067.7,1087.0,General,Strong Negative,22.1,AVOID,-2.25,1.81,4.05,"Bajaj Finance closed lower in the Indian stock market, falling by over 1 percent - 재경일보"
-2026-12-23,BAJFINANCE.NS,1067.7,1087.0,General,Mild Negative,31.7,AVOID,-1.11,1.81,2.92,"Sensex Today Ends 446 Points Lower | Nifty Below 25,500 | Bajaj Finance & Bharti Airtel Top Losers - Equitymaster"
-2026-12-22,BAJFINANCE.NS,1085.0,1067.7,General,Mild Positive,50.9,HOLD,0.19,-1.59,1.79,"SBI Mutual Fund: ICICI, HDFC Bank and Reliance Industries among top 10 holdings in November - The Economic Times"
-2026-12-22,BAJFINANCE.NS,1085.0,1067.7,General,Neutral,43.9,AVOID,-0.18,-1.59,1.41,Bajaj Finance Ltd Technical Momentum Shifts Signal Bullish Outlook Amid Market Volatility - MarketsMojo
-2026-12-24,BAJFINANCE.NS,1087.0,1075.0,General,Mild Negative,33.8,AVOID,-1.11,-1.1,0.01,Bajaj Finance shares rise nearly 2% defying broader market weakness - 재경일보
-2026-12-24,BAJFINANCE.NS,1087.0,1075.0,General,Neutral,44.4,AVOID,-0.18,-1.1,0.92,"Nifty Below 25,450; HDFC Bank & Bajaj Finance Top Losers - TalkMarkets - Howl.link"
-2026-12-24,BAJFINANCE.NS,1087.0,1075.0,Earnings,Neutral,42.9,AVOID,-0.47,-1.1,0.63,"Half Yearly Results, Half yearly Earnings for Sillverton Industrie - The Economic Times"
-2026-12-21,BAJFINANCE.NS,1088.0,1085.0,Earnings,Mild Positive,46.3,HOLD,-0.17,-0.28,0.11,Khoobsurat Ltd Profit and Loss Reports - The Economic Times
-2026-12-23,BAJFINANCE.NS,1067.7,1087.0,Earnings,Neutral,42.9,AVOID,-0.47,1.81,2.28,"Lancer Container Lines Nine Monthly Results, Nine Monthly Earnings for Lancer Container Lines - The Economic Times"
-2026-12-23,BAJFINANCE.NS,1067.7,1087.0,Earnings,Neutral,42.9,AVOID,-0.47,1.81,2.28,"Vijay Solvex Yearly results, Financial Summary - The Economic Times"
-2026-12-22,BAJFINANCE.NS,1085.0,1067.7,Earnings,Neutral,42.9,AVOID,-0.47,-1.59,1.12,"Mafatlal Ind Yearly results, Financial Summary - The Economic Times"
-2026-12-22,BAJFINANCE.NS,1085.0,1067.7,Earnings,Neutral,42.9,AVOID,-0.47,-1.59,1.12,"Sri KPR Ind Yearly results, Financial Summary - The Economic Times"
-2026-11-27,SHRIRAMFIN.NS,961.85,923.5,General,Mild Positive,55.9,HOLD,0.19,-3.99,4.18,Shriram Finance Share Fall 4% over Slow Growth Outlook - Equitypandit
-2026-11-30,SHRIRAMFIN.NS,923.5,939.4,Earnings,Mild Positive,51.3,HOLD,-0.17,1.72,1.89,Weekly Recap: Q2 profit rises 59% and Shriram Finance joins Sensex - TradingView
-2026-11-27,SHRIRAMFIN.NS,961.85,923.5,General,Mild Negative,28.1,AVOID,-1.11,-3.99,2.88,"Top gainers and losers, Nov 27: Shriram Finance falls 4%, Bajaj Auto, HCLTech down 3%, BEL up 2%; check full list - Upstox"
+2026-11-30,HDFCBANK.NS,857.25,874.3,Macro / RBI / Policy,Strong Positive,68.8,BUY,1.25,1.99,0.74,HDFC Bank shares: Buy or sell? Up 26% in one month; Bank Nifty major jumps 1.5% ahead of RBI MPC meeting - Livemint
+2026-11-25,HDFCBANK.NS,817.8,846.2,General,Strong Positive,68.7,BUY,0.75,3.47,2.73,"Bank Nifty Jumps Over 1,100 Points Today as HDFC Bank and ICICI Bank Shares Rally Over 3%; Private Banks Lead Gains - Kotak Neo"
+2026-11-25,ICICIBANK.NS,1585.5,1640.0,General,Strong Positive,68.7,BUY,0.75,3.44,2.69,"Bank Nifty Jumps Over 1,100 Points Today as HDFC Bank and ICICI Bank Shares Rally Over 3%; Private Banks Lead Gains - Kotak Neo"
+2026-12-03,HDFCBANK.NS,858.15,862.0,Macro / RBI / Policy,Strong Positive,68.4,BUY,1.25,0.45,0.8,HDFC Bank shares gain 0.22% as Bank Nifty struggles ahead of RBI policy - BusinessLine
+2026-12-23,LT.NS,4259.0,4285.4,General,Strong Positive,68.2,BUY,0.75,0.62,0.13,Larsen & Toubro Ltd Sees Significant Open Interest Surge Signalling Renewed Market Confidence - MarketsMojo
+2026-11-25,TCS.NS,2460.0,2517.3,General,Strong Positive,66.8,BUY,0.75,2.33,1.58,"Infosys, Mphasis and TCS Shares Rally as Nifty IT Gains Over 2%; Why Are IT Stocks Rising Today? - Kotak Neo"
+2026-11-25,INFY.NS,1103.4,1130.0,General,Strong Positive,66.8,BUY,0.75,2.41,1.67,"Infosys, Mphasis and TCS Shares Rally as Nifty IT Gains Over 2%; Why Are IT Stocks Rising Today? - Kotak Neo"
+2026-12-23,RELIANCE.NS,1235.0,1235.0,General,Strong Positive,65.0,BUY,0.75,0.0,0.75,Reliance in 2027: Can green energy and artificial intelligence unlock the next big stock market rally? - The Economic Times
+2026-12-22,SHRIRAMFIN.NS,883.9,866.9,General,Strong Positive,65.0,BUY,0.75,-1.92,2.67,Shriram Finance Celebrates Its Inclusion in the BSE 30-Stock SENSEX - Press Trust of India
 2026-12-18,SHRIRAMFIN.NS,871.6,889.0,Dividend / Buyback,Strong Positive,64.9,BUY,0.41,2.0,1.58,"Shriram Finance Bonus Shares: Check Bonus History, Ratio Announcement, Record Record & Bonus Date - Kotak Neo"
-2026-12-21,SHRIRAMFIN.NS,889.0,883.9,General,Neutral,43.9,AVOID,-0.18,-0.57,0.39,Sensex rejig: Shriram Finance replaces Trent today on 30-stock index. Should you buy? - The Economic Times
+2026-12-24,POLYCAB.NS,7145.0,7085.0,General,Strong Positive,64.9,BUY,0.75,-0.84,1.59,NIFTY 100 Indices - NIFTY 100 Share/Stock Price LIVE Today - Livemint
+2026-12-24,LT.NS,4285.4,4220.0,General,Strong Positive,64.5,BUY,0.75,-1.53,2.27,Larsen & Toubro Ltd Sees Significant Open Interest Surge Amid Narrow Price Range - MarketsMojo
+2026-12-23,BAJFINANCE.NS,1067.7,1087.0,General,Strong Positive,64.5,BUY,0.75,1.81,1.06,Bajaj Finance Ltd Sees Significant Open Interest Surge Indicating Shifts in Market Positioning - MarketsMojo
+2026-12-08,INFY.NS,1221.9,1228.9,General,Strong Positive,63.6,BUY,0.75,0.57,0.17,Infosys Share Price Gains Nearly 7% in Three Sessions as IT Stocks Rally Ahead of US Fed Decision - Kotak Neo
+2026-12-22,INFY.NS,1115.0,1118.1,General,Strong Positive,63.6,BUY,0.75,0.28,0.47,Nifty IT Remains Nearly Flat on Monday Amid IT Spending Concerns; TCS Share Price Falls While Infosys and HCLTech Gain - Kotak Neo
+2026-11-25,LT.NS,4099.9,4156.0,General,Strong Positive,63.6,BUY,0.75,1.37,0.62,"L&T jumps over 2% on ₹2,500 crore battery storage project win in Gujarat - Business Standard"
+2026-11-30,LT.NS,4108.5,4200.0,General,Strong Positive,63.1,BUY,0.75,2.23,1.48,"L&T wins mega orders worth up to ₹15,000 crore from GRSE; shares trade lower - Upstox"
+2026-12-18,SBIN.NS,1082.8,1112.0,General,Strong Positive,63.0,BUY,0.75,2.7,1.95,"PSU Bank stocks rally on proposed FDI limit hike to 49%; Bank of India, PNB, SBI gain up to 4%; buy, sell, hold? Advice - Livemint"
+2026-12-15,TCS.NS,2614.5,2630.0,General,Strong Positive,62.9,BUY,0.75,0.59,0.15,"TCS, Infosys or HCLTech: Which IT major is best placed for the AI boom? - CNBC TV18"
+2026-12-02,INFY.NS,1176.7,1156.0,General,Strong Positive,62.6,BUY,0.75,-1.76,2.5,"Nifty IT Index Falls Nearly 3% Despite Global AI Rally; TCS, Infosys and Tech Mahindra Shares Decline - Kotak Neo"
+2026-11-25,SBIN.NS,1132.65,1138.15,General,Strong Positive,62.3,BUY,0.75,0.49,0.26,Axis Bank leads debit card growth at 13% in Oct ‘26; HDFC Bank retains credit card lead - bfsi.economictimes.indiatimes.com
+2026-12-11,HDFCBANK.NS,854.0,867.65,General,Strong Positive,62.1,BUY,0.75,1.6,0.85,"Bank Nifty Rises Over 1% Above 64,500 as Axis Bank, HDFC Bank and Kotak Mahindra Bank Lead Gains on 11 December - Kotak Neo"
+2026-12-10,SBIN.NS,1132.5,1130.5,General,Strong Positive,62.1,BUY,0.75,-0.18,0.92,"Nifty PSU Bank index gains 1%; Central Bank, IOB, Union Bank zoom up to 6% - Business Standard"
+2026-11-26,TCS.NS,2517.3,2640.3,General,Strong Positive,61.9,BUY,0.75,4.89,4.14,"TCS, Wipro, Infosys to HCL Tech shares: Why are Indian IT stocks skyrocketing despite Trump's tariffs threat? Explained - Livemint"
+2026-12-09,HDFCBANK.NS,870.9,866.5,General,Strong Positive,60.9,BUY,0.75,-0.51,1.25,HDFC Bank shares slips 1% as early gains fade - BusinessLine
+2026-12-17,RELIANCE.NS,1240.0,1244.0,Order Win / Capex,Strong Positive,60.7,BUY,0.71,0.32,0.38,Reliance Industries stock falls 10% in a month; Will Venezuela oil deal revive investor interest? Buy? - Livemint
+2026-12-24,HDFCBANK.NS,865.0,859.8,General,Strong Positive,60.4,BUY,0.75,-0.6,1.35,"HDFC Bank Ltd Share Price Today,, HDFCBANK Share Price NSE, BSE - Business Today"
+2026-12-24,ICICIBANK.NS,1632.1,1630.0,General,Strong Positive,60.4,BUY,0.75,-0.13,0.87,"Bandhan Bank Ltd Share Price Today,, BANDHANBNK Share Price NSE, BSE - Business Today"
+2026-12-24,SBIN.NS,1091.8,1092.0,General,Strong Positive,60.4,BUY,0.75,0.02,0.73,"Bank of India Share Price Today,, BANKINDIA Share Price NSE, BSE - Business Today"
+2026-12-07,INFY.NS,1171.3,1221.9,Earnings,Strong Positive,60.3,BUY,-0.01,4.32,4.33,"Indian IT Rally Didn't Stop At NSE. Infosys, Wipro ADRs Jump Up To 4% Amid AI Selloff - NDTV Profit"
+2026-12-21,TCS.NS,2540.0,2513.7,Order Win / Capex,Strong Positive,60.2,BUY,0.71,-1.03,1.74,Tejas Networks wins Rs 1537 crore order from Tata Consultancy Services for BSNL 4G - scanx.trade
+2026-12-18,INFY.NS,1095.2,1098.9,Earnings,Strong Positive,59.6,HOLD,-0.01,0.34,0.35,"Infosys Share Price, TCS Share Price Rise as Nifty IT Gains After Accenture Results; HAL Share Price Under Pressure - Kotak Neo"
+2026-12-24,TCS.NS,2500.0,2474.9,Earnings,Strong Positive,58.9,HOLD,-0.01,-1.0,1.0,"TCS Q3 Results: Date, Dividend News, Earnings Call, Share Price History And More - NDTV Profit"
+2026-12-22,HDFCBANK.NS,868.45,864.7,Earnings,Strong Positive,58.9,HOLD,-0.01,-0.43,0.42,"HDFC Bank Q3 Results: Date, Dividend News, Earnings Call, Share Price History And More - NDTV Profit"
+2026-12-23,ICICIBANK.NS,1620.0,1632.1,Earnings,Strong Positive,58.9,HOLD,-0.01,0.75,0.75,"ICICI Bank Q3 Results: Date, Dividend News, Earnings Call, Share Price History And More - NDTV Profit"
+2026-12-23,HDFCBANK.NS,864.7,865.0,Earnings,Strong Positive,58.4,HOLD,-0.01,0.04,0.04,"HDFC Bank, SBI, Eicher Motors, Eternal, Paytm: Emkay's Top Stock Picks For 2027 As It Sees 15% Nifty Upside | Check Full List - NDTV Profit"
+2026-12-07,TCS.NS,2546.0,2664.6,Earnings,Strong Positive,56.8,HOLD,-0.01,4.66,4.67,"Tata Consultancy Services Ltd.: ₹4,150 Buyback, AI Revenue Tops 10% | Market News & Analysis - Multibagg AI"
+2026-12-18,TCS.NS,2495.0,2540.0,Earnings,Strong Positive,56.2,HOLD,-0.01,1.8,1.81,"Tata Consultancy Services Share Price, Stock Price Today - NSE/BSE Live - NDTV Profit"
+2026-12-23,POLYCAB.NS,7260.5,7145.0,Earnings,Strong Positive,56.2,HOLD,-0.01,-1.59,1.58,"Polycab India Share Price, Stock Price Today - NSE/BSE Live - NDTV Profit"
+2026-12-02,RELIANCE.NS,1369.1,1349.1,General,Mild Positive,56.1,HOLD,0.2,-1.46,1.66,"RIL Share Price Recovers From October Low as Reliance Promoters Buy 87.17 Lakh Shares Worth ₹1,200 Crore - Kotak Neo"
+2026-12-02,TCS.NS,2625.1,2522.3,General,Mild Positive,56.1,HOLD,0.2,-3.92,4.11,TCS Share Falls 4%; IT Stocks Slide as Nifty IT Declines 1.6% Amid Broader Market Sell-Off - Equitypandit
+2026-12-16,INFY.NS,1164.1,1127.8,General,Mild Positive,56.1,HOLD,0.2,-3.12,3.32,Infosys Share Price Falls Over 3% as Nifty IT Stocks Slide. What Is Driving the Sell-Off? - Kotak Neo
+2026-12-16,LT.NS,4261.0,4290.0,General,Mild Positive,56.0,HOLD,0.2,0.68,0.48,Larsen & Toubro gains 2%; stock nears record high after 20% rally in 2 mths - Business Standard
+2026-12-01,POLYCAB.NS,7591.0,7579.0,Earnings,Strong Positive,56.0,HOLD,-0.01,-0.16,0.15,"Stock Picks Today: Axis Bank, Adani Energy, Polycab India, Hyundai Motor And More On Brokerages' Radar - NDTV Profit"
+2026-11-27,SHRIRAMFIN.NS,961.85,923.5,General,Mild Positive,55.9,HOLD,0.2,-3.99,4.18,Shriram Finance Share Fall 4% over Slow Growth Outlook - Equitypandit
+2026-11-25,RELIANCE.NS,1351.0,1373.9,General,Mild Positive,55.8,HOLD,0.2,1.7,1.5,Reliance Industries Promoters Buy Rs 194 Cr Worth Of Shares In Two Sessions - TradingView
+2026-12-08,POLYCAB.NS,7309.0,7648.0,Earnings,Strong Positive,55.6,HOLD,-0.01,4.64,4.65,"RR Kabel, KEI, Polycab Rally Up To 7% As Dealers Return To Bulk Buying - NDTV Profit"
+2026-11-30,RELIANCE.NS,1382.6,1383.4,General,Mild Positive,55.4,HOLD,0.2,0.06,0.14,Weekly Recap: Coal-to-gas investment pledge and positive RELIANCE outlook - TradingView
+2026-12-07,HDFCBANK.NS,862.1,869.0,General,Mild Positive,55.4,HOLD,0.2,0.8,0.6,ICICI Bank Shares Rank Among Top 10 MSCI Emerging Markets Index Constituents Alongside HDFC Bank - Kotak Neo
+2026-12-07,ICICIBANK.NS,1663.0,1652.2,General,Mild Positive,55.4,HOLD,0.2,-0.65,0.85,ICICI Bank Shares Rank Among Top 10 MSCI Emerging Markets Index Constituents Alongside HDFC Bank - Kotak Neo
+2026-12-01,INFY.NS,1184.4,1176.7,General,Mild Positive,55.3,HOLD,0.2,-0.65,0.85,"Nifty IT Falls Over 1% as Tech Mahindra, Persistent Systems and Infosys Slide Despite Global AI Rally - Kotak Neo"
+2026-12-07,RELIANCE.NS,1341.6,1339.0,General,Mild Positive,55.2,HOLD,0.2,-0.19,0.39,Reliance Industries shares remain volatile despite stock market rally | Down 15% in 2026 | What should investors do? - Livemint
+2026-11-27,HDFCBANK.NS,862.0,857.25,General,Mild Positive,55.2,HOLD,0.2,-0.55,0.75,What’s behind the pause in HDFC Bank’s share price rally? - BusinessLine
+2026-12-17,INFY.NS,1127.8,1095.2,General,Mild Positive,54.6,HOLD,0.2,-2.89,3.09,"Infosys, TCS, LTM shares: Why are IT stocks falling? 3 reasons behind Nifty IT's 8% sell-off in 6 sessions; Explained - Livemint"
+2026-12-17,SBIN.NS,1074.0,1082.8,General,Mild Positive,54.6,HOLD,0.2,0.82,0.62,"Nifty PSU Bank Recovers After Falling 5% in Five Sessions; SBI, Bank of India, Union Bank Shares Rise - Kotak Neo"
+2026-12-14,TCS.NS,2646.6,2614.5,General,Mild Positive,54.4,HOLD,0.2,-1.21,1.41,TCS launches 10th Gemini Experience Center globally and first in UK&I and Europe to help accelerate agentic AI transformation - Tata Consultancy Services
+2026-12-16,SBIN.NS,1119.4,1074.0,General,Mild Positive,54.4,HOLD,0.2,-4.06,4.25,"Nifty PSU Bank index slide 3%; BOI, UBI, BOB, Central Bank down up to 5% - Business Standard"
+2026-12-24,INFY.NS,1106.0,1083.5,Earnings,Strong Positive,54.2,HOLD,-0.01,-2.03,2.03,"Q3 Results Preview: TCS, Infosys, HCLTech, TechM: What does Motilal Oswal expects in Q3 amid rupee appreciation? - Livemint"
+2026-11-30,ICICIBANK.NS,1593.4,1685.1,Macro / RBI / Policy,Mild Positive,54.1,HOLD,0.15,5.75,5.6,"ICICI Bank, Axis Bank lead Bank Nifty higher ahead of RBI, Fed Policy meetings - BusinessLine"
+2026-12-23,TCS.NS,2533.0,2500.0,Earnings,Mild Positive,53.8,HOLD,0.05,-1.3,1.35,"Stocks Radar: Tata Consultancy Services, Cipla, Mahindra & Mahindra And More - NDTV Profit"
+2026-12-17,SHRIRAMFIN.NS,887.9,871.6,General,Mild Positive,53.7,HOLD,0.2,-1.84,2.03,"Shriram Finance to Replace Trent in Sensex, May Attract ₹1,900 Crore in Index-Linked Inflows for Investors - Kotak Neo"
+2026-12-21,HDFCBANK.NS,876.45,868.45,General,Mild Positive,53.6,HOLD,0.2,-0.91,1.11,"HDFC Bank, Nestle India, Godawari Power, Rentomojo and more: Nirmal Bang shares New Year 2027 picks; check targets - Livemint"
+2026-12-23,SBIN.NS,1086.2,1091.8,General,Mild Positive,53.4,HOLD,0.2,0.52,0.32,Nifty Bank Falls Nearly 200 Points on Wednesday; SBI Stock Price Edges Lower While Axis Bank Gains - Kotak Neo
+2026-12-21,SHRIRAMFIN.NS,889.0,883.9,General,Mild Positive,53.4,HOLD,0.2,-0.57,0.77,"Sensex rejig: Trent gains 3%, Shriram Finance slips post changes - Business Standard"
+2026-12-11,RELIANCE.NS,1278.8,1284.7,General,Mild Positive,53.0,HOLD,0.2,0.46,0.26,"Reliance Industries Share Price Gains as RIL Agrees to Pay ₹16,371 Crore to Settle KG Basin Gas Dispute - Kotak Neo"
+2026-12-22,POLYCAB.NS,7350.0,7260.5,General,Mild Positive,53.0,HOLD,0.2,-1.22,1.42,"Polycab, LG India to Voltas: Jefferies’ 8 industrial picks as commodity prices cool - The Financial Express"
+2026-12-15,INFY.NS,1189.2,1164.1,Earnings,Mild Positive,52.9,HOLD,0.05,-2.11,2.16,"Stock Picks Today: Infosys, UltraTech Cement, Axis Bank, HDFC Life And More On Brokerages' Radar - NDTV Profit"
+2026-11-30,SHRIRAMFIN.NS,923.5,939.4,Earnings,Mild Positive,52.9,HOLD,0.05,1.72,1.67,Weekly Recap: Q2 profit rises 59% and Shriram Finance joins Sensex - TradingView
+2026-12-21,SBIN.NS,1112.0,1083.0,General,Mild Positive,52.7,HOLD,0.2,-2.61,2.81,"Nifty PSU Bank Falls Over 3% as Bank of Maharashtra, SBI, PNB and Other State-Owned Lenders Decline - Kotak Neo"
+2026-12-09,RELIANCE.NS,1327.1,1324.9,General,Mild Positive,52.6,HOLD,0.2,-0.17,0.36,"Reliance Industries shares: Why Morgan Stanley, Goldman Sachs, Jefferies are bullish on Mukesh Ambani-led RIL stock? - Livemint"
+2026-12-21,RELIANCE.NS,1246.0,1235.5,General,Mild Positive,52.6,HOLD,0.2,-0.84,1.04,Reliance Industries Share Price Prediction for Monday: Key Levels for 21 Dec 2026 - Univest
+2026-12-22,RELIANCE.NS,1235.5,1235.0,General,Mild Positive,52.6,HOLD,0.2,-0.04,0.24,Reliance Industries share price prediction for tomorrow: 22 Dec - Univest
+2026-12-18,HDFCBANK.NS,877.5,876.45,General,Mild Positive,52.6,HOLD,0.2,-0.12,0.32,"HDFC Bank shares slip, stock hovers near ₹874 - BusinessLine"
+2026-12-10,HDFCBANK.NS,866.5,854.0,General,Mild Positive,52.6,HOLD,0.2,-1.44,1.64,HDFC Bank shares in focus as Macquarie flags management churn - BusinessLine
+2026-12-10,ICICIBANK.NS,1665.3,1660.0,General,Mild Positive,52.6,HOLD,0.2,-0.32,0.52,"HDFC Bank, ICICI Bank face heavy MF trimming; Vodafone Idea leads share reduction - TradingView"
+2026-11-26,INFY.NS,1130.0,1183.0,General,Mild Positive,52.6,HOLD,0.2,4.69,4.49,Why Infosys Share Price is Rising - Equitymaster
+2026-12-23,INFY.NS,1118.1,1106.0,General,Mild Positive,52.6,HOLD,0.2,-1.08,1.28,Infosys share price prediction for tomorrow: 23 Dec 2026 Levels - Univest
+2026-11-26,SBIN.NS,1138.15,1136.65,General,Mild Positive,52.6,HOLD,0.2,-0.13,0.33,PNB Shares in Focus on November 26 After Bank Signs MoU With Deutsche Bank for Acquisition Financing - Kotak Neo
+2026-12-15,SBIN.NS,1127.1,1119.4,General,Mild Positive,52.6,HOLD,0.2,-0.68,0.88,"Vodafone Idea Share Price Rises Over 3% in Early Trade After SBI Issues Loan Sanction Letter for ₹35,000 Crore Funding Package - Kotak Neo"
+2026-12-01,LT.NS,4200.0,4132.4,General,Mild Positive,52.6,HOLD,0.2,-1.61,1.81,"Larsen & Toubro Share Price Target at Rs 4,700: Motilal Oswal Financial Services - TopNews"
+2026-12-18,LT.NS,4290.0,4324.8,General,Mild Positive,52.6,HOLD,0.2,0.81,0.61,Larsen & Toubro Share Price: price action near yearly high - Univest
+2026-12-15,LT.NS,4175.5,4261.0,General,Mild Positive,52.6,HOLD,0.2,2.05,1.85,LT Share Price Rise Today: Fundamentals and Sector View - Univest
+2026-12-22,BAJFINANCE.NS,1085.0,1067.7,General,Mild Positive,52.6,HOLD,0.2,-1.59,1.79,Bajaj Finance Ltd. Share Price Today - Bajaj Finance Ltd. Stock Price Live NSE/BSE - CNBC TV18
+2026-12-24,BAJFINANCE.NS,1087.0,1075.0,General,Mild Positive,52.6,HOLD,0.2,-1.1,1.3,Bajaj Finserv Share Price - Live NSE: BAJAJFINSV Stock Price & Chart - Upstox
+2026-12-24,SHRIRAMFIN.NS,874.3,872.3,General,Mild Positive,52.6,HOLD,0.2,-0.23,0.43,Shriram Finance Share Price - Live NSE: SHRIRAMFIN Stock Price & Chart - Upstox
+2026-12-23,SHRIRAMFIN.NS,866.9,874.3,General,Mild Positive,52.6,HOLD,0.2,0.85,0.66,Shriram Finance shares slip nearly 2% to close at Rs 866.90 - 재경일보
+2026-12-08,RELIANCE.NS,1339.0,1327.1,General,Mild Positive,52.4,HOLD,0.2,-0.89,1.09,Reliance Industries shares: Why Goldman Sachs sees 33% upside despite 15% YTD crash; Mukesh Ambani-led RIL stock target - Livemint
+2026-12-22,LT.NS,4290.0,4259.0,M&A / Partnership,Mild Positive,51.2,HOLD,0.07,-0.72,0.79,"Larsen & Toubro Limited executed a Share Purchase Agreement to acquire remaining 49% stake in L&T-MHI Power Boilers Private Limited from Mitsubishi Heavy Industries, Ltd. for INR 5.6 billion. - www.marketscreener.com"
+2026-12-10,RELIANCE.NS,1324.9,1278.8,General,Mild Positive,51.0,HOLD,0.2,-3.48,3.68,"Why Reliance Industries shares plunged 3%? ₹64,800 crore wiped out in a day! What’s next for RIL shareholders? - Livemint"
+2026-12-22,ICICIBANK.NS,1624.4,1620.0,General,Mild Positive,50.9,HOLD,0.2,-0.27,0.47,"India offers a hedge against US market volatility; ICICI Bank, BEL among top picks: Matt Orton - CNBC TV18"
+2026-12-11,INFY.NS,1228.0,1204.0,General,Mild Positive,50.8,HOLD,0.2,-1.95,2.15,Infosys Share Price Falls Over 1.5% as New US H-1B Visa Wage Rules Weigh on IT Stocks - Kotak Neo
+2026-12-04,POLYCAB.NS,7513.0,7349.0,General,Mild Positive,50.8,HOLD,0.2,-2.18,2.38,Polycab India Share Price Fall: Price Action and Valuation - Univest
+2026-11-27,POLYCAB.NS,7350.0,7429.0,General,Mild Positive,50.8,HOLD,0.2,1.07,0.88,"Polycab India Share Price Falls 31%, Analyst Target Higher - Univest"
+2026-11-30,TCS.NS,2572.5,2600.2,General,Mild Positive,50.5,HOLD,0.2,1.08,0.88,"Tata Consultancy Services climbs Monday, outperforms competitors - MarketWatch"
+2026-12-10,LT.NS,4137.5,4113.0,General,Mild Positive,50.5,HOLD,0.2,-0.59,0.79,"Larsen & Toubro slides Thursday, still outperforms market - MarketWatch"
+2026-12-17,HDFCBANK.NS,879.0,877.5,General,Mild Positive,50.1,HOLD,0.2,-0.17,0.37,The year ICICI Bank threatened HDFC Bank's decade-long supreme reign. Where to bet in 2027? - The Economic Times
+2026-12-17,ICICIBANK.NS,1633.3,1659.5,General,Mild Positive,50.1,HOLD,0.2,1.6,1.41,The year ICICI Bank threatened HDFC Bank's decade-long supreme reign. Where to bet in 2027? - The Economic Times
+2026-11-27,INFY.NS,1183.0,1151.3,Earnings,Mild Positive,48.8,HOLD,0.05,-2.68,2.73,"IT Stocks Slide as TCS, Infosys Drop 2% on Profit Booking - Equitypandit"
+2026-11-30,SBIN.NS,1123.9,1164.5,Macro / RBI / Policy,Neutral,48.7,HOLD,0.57,3.61,3.05,SBI raises December RBI rate hike forecast to 50 bps from 25 bps earlier - Business Standard
 2026-12-03,SHRIRAMFIN.NS,920.9,916.35,Macro / RBI / Policy,Neutral,48.7,HOLD,0.57,-0.49,1.06,"Have FD with Bajaj Finance, Shriram Finance or other NBFCs? 3 RBI rule changes you should know - Livemint"
-2026-12-18,SHRIRAMFIN.NS,871.6,889.0,General,Neutral,43.9,AVOID,-0.18,2.0,2.18,"SHRIRAMFIN Outlook for the Week (December 28, 2026 – January 01, 2027) - Equitypandit"
-2026-12-01,SHRIRAMFIN.NS,939.4,920.6,General,Mild Negative,29.1,AVOID,-1.11,-2.0,0.89,Shriram Finance turns picky on loans to new borrowers in drought-hit states to limit stress build-up - Livemint
-2026-12-18,SHRIRAMFIN.NS,871.6,889.0,General,Mild Positive,51.3,HOLD,0.19,2.0,1.8,"Sensex rejig: Shriram Finance may see inflows worth Rs 1,900 crore after replacing Trent. What should inve - The Economic Times"
-2026-12-17,SHRIRAMFIN.NS,887.9,871.6,General,Mild Positive,53.7,HOLD,0.19,-1.84,2.03,"Shriram Finance to Replace Trent in Sensex, May Attract ₹1,900 Crore in Index-Linked Inflows for Investors - Kotak Neo"
-2026-12-21,SHRIRAMFIN.NS,889.0,883.9,General,Mild Negative,32.5,AVOID,-1.11,-0.57,0.54,GIC Private Limited Reduces Shareholding in Shriram Finance Through Open Market Sale - scanx.trade
-2026-12-01,SHRIRAMFIN.NS,939.4,920.6,General,Neutral,43.9,AVOID,-0.18,-2.0,1.82,"Shriram Finance shareholders approve ₹35,000 crore debenture issuance limit - scanx.trade"
-2026-12-21,SHRIRAMFIN.NS,889.0,883.9,General,Neutral,43.9,AVOID,-0.18,-0.57,0.39,Shriram Finance to host investor meet in Singapore on Nov 18 - scanx.trade
-2026-12-24,SHRIRAMFIN.NS,874.3,872.3,General,Mild Positive,52.5,HOLD,0.19,-0.23,0.42,Shriram Finance Share Price - Live NSE: SHRIRAMFIN Stock Price & Chart - Upstox
-2026-12-22,SHRIRAMFIN.NS,883.9,866.9,General,Strong Positive,66.1,BUY,0.9,-1.92,2.82,Shriram Finance Celebrates Its Inclusion in the BSE 30-Stock SENSEX - Press Trust of India
-2026-12-23,SHRIRAMFIN.NS,866.9,874.3,General,Mild Negative,32.5,AVOID,-1.11,0.85,1.97,Shriram Finance Limited Market Cap – NSE:SHRIRAMFIN - TradingView
-2026-12-21,SHRIRAMFIN.NS,889.0,883.9,General,Mild Positive,53.3,HOLD,0.19,-0.57,0.77,"Sensex rejig: Trent gains 3%, Shriram Finance slips post changes - Business Standard"
-2026-12-23,SHRIRAMFIN.NS,866.9,874.3,General,Neutral,43.9,AVOID,-0.18,0.85,1.03,"India new issue-Shriram Finance to issue 5-year bonds, bankers say - marketscreener.com"
-2026-12-24,SHRIRAMFIN.NS,874.3,872.3,General,Neutral,42.7,AVOID,-0.18,-0.23,0.05,"BT Opening Bell: Sensex falls 200 pts, Nifty below 25,450; IndiGo, PowerGrid, Shriram Finance, BEL top losers - Business Today"
-2026-12-24,SHRIRAMFIN.NS,874.3,872.3,Earnings,Neutral,43.4,AVOID,-0.47,-0.23,0.24,"Shriram Finance Share Price Analysis 2027: Q2, Levels, Risks - Univest"
-2026-12-22,SHRIRAMFIN.NS,883.9,866.9,General,Strong Negative,22.3,AVOID,-2.25,-1.92,0.32,Shriram Finance Ltd Hits Intraday Low Amid Price Pressure on 22 Dec 2026 - MarketsMojo
-2026-12-24,SHRIRAMFIN.NS,874.3,872.3,Earnings,Neutral,42.9,AVOID,-0.47,-0.23,0.24,"Midwest Gold Nine Monthly Results, Nine Monthly Earnings for Midwest Gold - The Economic Times"
-2026-12-22,SHRIRAMFIN.NS,883.9,866.9,Order Win / Capex,Mild Negative,38.3,AVOID,-0.76,-1.92,1.16,Shriram Finance Limited (NSE:SHRIRAMFIN) Gets Rajasthan GST Order for FY2022-23 - Kalkine India
-2026-12-22,SHRIRAMFIN.NS,883.9,866.9,General,Neutral,43.9,AVOID,-0.18,-1.92,1.74,Shriram Finance enters Sensex club - TradingView
-2026-12-21,SHRIRAMFIN.NS,889.0,883.9,General,Neutral,43.9,AVOID,-0.18,-0.57,0.39,Shriram Finance SHRIRAMFIN Reg 74(5) Demat Certificate December 2026 - Kalkine India
-2026-12-23,SHRIRAMFIN.NS,866.9,874.3,General,Mild Positive,52.5,HOLD,0.19,0.85,0.66,Shriram Finance shares slip nearly 2% to close at Rs 866.90 - 재경일보
-2026-12-24,SHRIRAMFIN.NS,874.3,872.3,Earnings,Neutral,42.9,AVOID,-0.47,-0.23,0.24,"Sillverton Industrie Yearly results, Financial Summary - The Economic Times"
-2026-12-24,SHRIRAMFIN.NS,874.3,872.3,Earnings,Neutral,42.9,AVOID,-0.47,-0.23,0.24,"Half Yearly Results, Half yearly Earnings for Sillverton Industrie - The Economic Times"
-2026-12-24,SHRIRAMFIN.NS,874.3,872.3,Earnings,Neutral,42.9,AVOID,-0.47,-0.23,0.24,"Sillverton Industrie Nine Monthly Results, Nine Monthly Earnings for Sillverton Industrie - The Economic Times"
-2026-12-22,SHRIRAMFIN.NS,883.9,866.9,General,Mild Negative,32.5,AVOID,-1.11,-1.92,0.81,Shriram Finance joins BSE Sensex as stock closes slightly lower - NewsBytes
-2026-12-24,SHRIRAMFIN.NS,874.3,872.3,Order Win / Capex,Neutral,46.6,HOLD,0.04,-0.23,0.27,Shriram Finance stock: MUFG closes 20% stake deal in India - AD HOC NEWS
-2026-12-22,SHRIRAMFIN.NS,883.9,866.9,General,Neutral,43.9,AVOID,-0.18,-1.92,1.74,Shriram Finance stock joins BSE Sensex after index reshuffle - AD HOC NEWS
-2026-12-22,SHRIRAMFIN.NS,883.9,866.9,General,Mild Negative,28.1,AVOID,-1.11,-1.92,0.81,"Top gainers and losers, Nov 13: Shriram Finance, Tata Motors PV fall 3%; Eicher Motors, Bharti Airtel rise over 1% - Dailyhunt"
-2026-12-18,POLYCAB.NS,7431.5,7337.0,General,Neutral,43.9,AVOID,-0.18,-1.27,1.09,"POLYCAB Outlook for the Week (December 28, 2026 – January 01, 2027) - Equitypandit"
-2026-12-18,POLYCAB.NS,7431.5,7337.0,General,Neutral,43.9,AVOID,-0.18,-1.27,1.09,Polycab India (NSEI:POLYCAB) Stock Forecast & Analyst Predictions - Simply Wall St
-2026-12-01,POLYCAB.NS,7591.0,7579.0,Earnings,Strong Positive,57.2,HOLD,0.25,-0.16,0.41,"Stock Picks Today: Axis Bank, Adani Energy, Polycab India, Hyundai Motor And More On Brokerages' Radar - NDTV Profit"
-2026-12-09,POLYCAB.NS,7648.0,7539.5,General,Neutral,43.9,AVOID,-0.18,-1.42,1.24,Polycab India among four stocks showing RSI Trending Up - The Economic Times
-2026-12-04,POLYCAB.NS,7513.0,7349.0,General,Mild Positive,50.8,HOLD,0.19,-2.18,2.38,Polycab India Share Price Fall: Price Action and Valuation - Univest
-2026-12-10,POLYCAB.NS,7539.5,7450.0,General,Mild Negative,33.4,AVOID,-1.11,-1.19,0.08,"Polycab to Finolex: Jefferies sees 46% upside in 1 stock amid copper slump, Ultravolt push - The Financial Express"
+2026-11-26,HDFCBANK.NS,846.2,862.0,Management Change,Strong Positive,48.5,HOLD,-0.99,1.87,2.85,HDFC Bank shares rise 2.5% as board approves key Director re-appointment - BusinessLine
+2026-12-21,BAJFINANCE.NS,1088.0,1085.0,Earnings,Mild Positive,47.9,HOLD,0.05,-0.28,0.33,Khoobsurat Ltd Profit and Loss Reports - The Economic Times
+2026-12-04,RELIANCE.NS,1335.7,1341.6,Analyst Rating,Mild Positive,47.3,HOLD,-0.35,0.44,0.79,"Reliance Industries shares can breakout after a decade: Why Morgan Stanley gave Rs 1,706 target price - The Economic Times"
+2026-12-08,LT.NS,4150.0,4160.0,Order Win / Capex,Neutral,47.0,HOLD,0.07,0.24,0.18,Larsen & Toubro Unit Bags Two Residential Construction Projects - marketscreener.com
+2026-12-24,RELIANCE.NS,1235.0,1228.8,M&A / Partnership,Neutral,46.1,HOLD,0.11,-0.5,0.62,Promoter entities transfer 50.94% stake in Network18 to Reliance Industries - The Economic Times
+2026-12-21,ICICIBANK.NS,1636.3,1624.4,General,Neutral,45.6,HOLD,-0.15,-0.73,0.58,ICICI Bank Limited announced the approval for re-classification of Prudential Corporation Holdings Limited - Nasdaq
+2026-12-14,RELIANCE.NS,1284.7,1283.7,General,Neutral,44.5,AVOID,-0.15,-0.08,0.07,"Reliance Industries shares drop 21% from Jan peak, but Motilal Oswal sees 18% upside as a key overhang cle - The Economic Times"
+2026-12-18,RELIANCE.NS,1244.0,1246.0,General,Neutral,44.2,AVOID,-0.15,0.16,0.31,"RELIANCE Outlook for the Week (December 28, 2026 – January 01, 2027) - Equitypandit"
+2026-12-15,RELIANCE.NS,1283.7,1271.0,General,Neutral,44.2,AVOID,-0.15,-0.99,0.84,"MFs offload ₹7,543 cr of HDFC, buy Mahanadi Coalfields, Reliance Industries - Business Standard"
+2026-11-27,TCS.NS,2640.3,2572.5,General,Neutral,44.2,AVOID,-0.15,-2.57,2.42,"Tata Consultancy Services slips Friday, underperforms market - MarketWatch"
+2026-12-22,TCS.NS,2513.7,2533.0,General,Neutral,44.2,AVOID,-0.15,0.77,0.92,"IT stocks mayhem! Infosys, Wipro, LTM tumble up to 31% in 2026. Check full list before year-end - The Economic Times"
+2026-12-18,ICICIBANK.NS,1659.5,1636.3,General,Neutral,44.2,AVOID,-0.15,-1.4,1.25,ICICIBANK Outlook for the Week - Equitypandit
+2026-12-02,ICICIBANK.NS,1646.0,1650.0,General,Neutral,44.2,AVOID,-0.15,0.24,0.39,"If You Invested $100 In ICICI Bank Stock 15 Years Ago, You Would Have This Much Today - Benzinga"
+2026-12-01,ICICIBANK.NS,1685.1,1646.0,General,Neutral,44.2,AVOID,-0.15,-2.32,2.17,"ICICI Bank to Kotak, HDFC Bank: Goldman Sachs sees up to 32% upside in 6 bank stocks - The Financial Express"
+2026-12-08,ICICIBANK.NS,1652.2,1666.5,General,Neutral,44.2,AVOID,-0.15,0.87,1.02,"Bank stocks shine: ICICI Bank hits new peak; BoI, Maha Bank at 52-wk highs - Business Standard"
+2026-12-11,ICICIBANK.NS,1660.0,1674.0,General,Neutral,44.2,AVOID,-0.15,0.84,0.99,"HDFC Bank, ICICI to Axis Bank: Morgan Stanley sees 12%-30% upside in 4 private bank - The Financial Express"
+2026-12-01,SBIN.NS,1164.5,1135.7,General,Neutral,44.2,AVOID,-0.15,-2.47,2.32,The Indian rupee goes on a roller coaster - marketscreener.com
+2026-12-03,SBIN.NS,1133.5,1116.0,General,Neutral,44.2,AVOID,-0.15,-1.54,1.39,State Bank Of India (NSEI:SBIN) Stock Could Be 28% Overvalued On Excess Returns - Simply Wall St
+2026-12-08,SBIN.NS,1129.8,1123.0,General,Neutral,44.2,AVOID,-0.15,-0.6,0.45,"Bank stocks shine: ICICI Bank hits new peak; BoI, Maha Bank at 52-wk highs - Business Standard"
+2026-12-22,SBIN.NS,1083.0,1086.2,General,Neutral,44.2,AVOID,-0.15,0.29,0.45,"State Bank of India slides Monday, underperforms competitors - MarketWatch"
+2026-12-02,LT.NS,4132.4,4110.0,General,Neutral,44.2,AVOID,-0.15,-0.54,0.39,Larsen & Toubro to host investor meet at Kattupalli Shipyard on Dec 7 - scanx.trade
+2026-12-01,SHRIRAMFIN.NS,939.4,920.6,General,Neutral,44.2,AVOID,-0.15,-2.0,1.85,"Shriram Finance shareholders approve ₹35,000 crore debenture issuance limit - scanx.trade"
+2026-12-18,POLYCAB.NS,7431.5,7337.0,General,Neutral,44.2,AVOID,-0.15,-1.27,1.12,"POLYCAB Outlook for the Week (December 28, 2026 – January 01, 2027) - Equitypandit"
+2026-12-09,POLYCAB.NS,7648.0,7539.5,General,Neutral,44.2,AVOID,-0.15,-1.42,1.27,Polycab India among four stocks showing RSI Trending Up - The Economic Times
+2026-12-16,TCS.NS,2630.0,2562.1,Earnings,Neutral,44.1,AVOID,-0.28,-2.58,2.31,TCS (NSEI:TCS) Stock May Look Reasonable As Earnings Hold Up - Simply Wall St
+2026-12-21,LT.NS,4324.8,4290.0,Earnings,Neutral,44.1,AVOID,-0.28,-0.81,0.53,Larsen & Toubro uploads Q1FY27 earnings call transcript - scanx.trade
+2026-12-02,HDFCBANK.NS,868.05,858.15,Management Change,Neutral,39.7,AVOID,-0.59,-1.14,0.55,"HDFC Bank shares fall 2%, trade near day’s low; CFO change, RBI policy in focus - BusinessLine"
 2026-12-02,POLYCAB.NS,7579.0,7545.0,Regulatory / Legal / SEBI,Mild Positive,35.8,AVOID,-1.15,-0.45,0.7,Polycab India IEPF Share Transfer Notice December 2026 - Kalkine India
-2026-12-08,POLYCAB.NS,7309.0,7648.0,General,Mild Positive,55.2,HOLD,0.19,4.64,4.45,"Polycab, KEI, RR Kabel shares rally up to 9%; Copper price rebound spurs wires and cable stocks - CNBC TV18"
-2026-12-18,POLYCAB.NS,7431.5,7337.0,General,Neutral,43.9,AVOID,-0.18,-1.27,1.09,Polycab India to host investor meets with five firms in late December - scanx.trade
-2026-12-08,POLYCAB.NS,7309.0,7648.0,General,Mild Positive,52.5,HOLD,0.19,4.64,4.45,Polycab India Share Price today: price action and valuation - Univest
-2026-12-01,POLYCAB.NS,7591.0,7579.0,Earnings,Neutral,41.2,AVOID,-0.47,-0.16,0.31,"Polycab India - Reliance, Adani Power among 10 stocks with sharpest fall in promoter holdings in Q2. Own any? - The Economic Times"
-2026-12-08,POLYCAB.NS,7309.0,7648.0,Earnings,Strong Positive,56.8,HOLD,0.25,4.64,4.39,"RR Kabel, KEI, Polycab Rally Up To 7% As Dealers Return To Bulk Buying - NDTV Profit"
-2026-12-04,POLYCAB.NS,7513.0,7349.0,General,Neutral,43.9,AVOID,-0.18,-2.18,2.0,"Polycab India to hold analyst meets with Hillfort, Citadel, others in Dec - scanx.trade"
-2026-11-27,POLYCAB.NS,7350.0,7429.0,General,Mild Positive,50.8,HOLD,0.19,1.07,0.88,"Polycab India Share Price Falls 31%, Analyst Target Higher - Univest"
-2026-12-18,POLYCAB.NS,7431.5,7337.0,General,Neutral,43.9,AVOID,-0.18,-1.27,1.09,"How Reliance Retail, Polycab, Vadilal and NSE are putting AI to work - Exchange4Media"
-2026-12-08,POLYCAB.NS,7309.0,7648.0,General,Neutral,43.9,AVOID,-0.18,4.64,4.82,Polycab India Schedules One-on-One Investor Meeting With Hillfort Capital On December 11 - Sahi
-2026-12-23,POLYCAB.NS,7260.5,7145.0,Earnings,Strong Positive,57.4,HOLD,0.25,-1.59,1.84,"Polycab India Share Price, Stock Price Today - NSE/BSE Live - NDTV Profit"
-2026-12-23,POLYCAB.NS,7260.5,7145.0,General,Neutral,43.9,AVOID,-0.18,-1.59,1.41,Polycab India Ltd. Market Cap – NSE:POLYCAB - TradingView
-2026-12-22,POLYCAB.NS,7350.0,7260.5,General,Mild Positive,52.1,HOLD,0.19,-1.22,1.41,"Astral, Hitachi Energy to Polycab: JPMorgan sees 8% to 33% upside in 7 industrial stocks - The Financial Express"
-2026-12-23,POLYCAB.NS,7260.5,7145.0,General,Neutral,43.9,AVOID,-0.18,-1.59,1.41,AI is hungry for power: Can India's power and electrical equipment stocks deliver big returns in 2027? - The Economic Times
-2026-12-22,POLYCAB.NS,7350.0,7260.5,General,Mild Positive,52.9,HOLD,0.19,-1.22,1.41,"Polycab, LG India to Voltas: Jefferies’ 8 industrial picks as commodity prices cool - The Financial Express"
-2026-12-24,POLYCAB.NS,7145.0,7085.0,General,Strong Positive,65.9,BUY,0.9,-0.84,1.74,NIFTY 100 Indices - NIFTY 100 Share/Stock Price LIVE Today - Livemint
-2026-12-23,POLYCAB.NS,7260.5,7145.0,General,Mild Negative,29.8,AVOID,-1.11,-1.59,0.48,"Zee Business. . STOCK OF THE DAY 
-
-Buy SRF Futures:
-SL 2470 Tgt 2560, 2590, 2630
-Stock fell 45 yesterday
-
-Buy City Union Bank Futures:
-SL 190 Tgt 197, 199, 201
-Stock recovered sharply from low levels yesterday
-
-Buy Union Bank Of India Futures:
-SL 190 Tgt 196, 198, 200
-Slightly risky trading call
-
-#StockOfTheDay #SRF #CityUnionBank #UnionBankOfIndia #AnilSinghvi - Facebook"
-2026-12-24,POLYCAB.NS,7145.0,7085.0,General,Mild Positive,52.5,HOLD,0.19,-0.84,1.03,Plaza Wires Ltd. Share Price Today: Market Cap Rs 188 Cr - Univest
-2026-12-24,POLYCAB.NS,7145.0,7085.0,General,Mild Positive,52.5,HOLD,0.19,-0.84,1.03,"Nifty200 Momentum 30 Index Price Today, Nifty200 Momentum 30 share price, Nifty200 Momentum 30 Live Charts - Business Today"
-2026-12-24,POLYCAB.NS,7145.0,7085.0,Earnings,Neutral,42.9,AVOID,-0.47,-0.84,0.37,"Zetwerk Manufactur Yearly results, Financial Summary - The Economic Times"
-2026-12-24,POLYCAB.NS,7145.0,7085.0,General,Mild Positive,54.4,HOLD,0.19,-0.84,1.03,"Nifty Mid Select Today: 0.03% Rise to 14,300.50 - Univest"
-2026-12-24,POLYCAB.NS,7145.0,7085.0,General,Mild Positive,52.5,HOLD,0.19,-0.84,1.03,ORIENT CABLES (INDIA) LTD Share Price - Upstox
-2026-12-24,POLYCAB.NS,7145.0,7085.0,General,Mild Positive,52.5,HOLD,0.19,-0.84,1.03,QUADRANT FUTURE TEK LTD Share Price - Upstox
-2026-12-24,POLYCAB.NS,7145.0,7085.0,General,Mild Positive,52.5,HOLD,0.19,-0.84,1.03,Shadowfax Technologies Share Price - Upstox
-2026-12-24,POLYCAB.NS,7145.0,7085.0,General,Mild Positive,52.5,HOLD,0.19,-0.84,1.03,Sterlite Technologies Share Price - Live NSE: STLTECH Stock Price & Chart - Upstox
-2026-12-23,POLYCAB.NS,7260.5,7145.0,General,Neutral,43.9,AVOID,-0.18,-1.59,1.41,"Correction is integral to the market, learn to navigate it: 5 mid-cap stocks with upside potential of up t - The Economic Times"
+2026-12-10,POLYCAB.NS,7539.5,7450.0,General,Mild Negative,34.7,AVOID,-0.88,-1.19,0.31,"Polycab to Finolex: Jefferies sees 46% upside in 1 stock amid copper slump, Ultravolt push - The Financial Express"
+2026-12-15,ICICIBANK.NS,1678.4,1667.5,General,Mild Negative,33.9,AVOID,-0.88,-0.65,0.23,ICICI Bank Limited Reports Credit Rating Assignment for Senior Unsecured Floating Rate Notes - Nasdaq
+2026-12-10,TCS.NS,2693.0,2670.1,General,Mild Negative,32.6,AVOID,-0.88,-0.85,0.03,Explainer: Why is India's Tata Sons facing pressure to list? - Reuters
+2026-12-08,TCS.NS,2664.6,2667.1,General,Mild Negative,30.8,AVOID,-0.88,0.09,0.97,TCS selected as the first systems integrator to bring Mistral’s Crash Dynamics model to global auto-makers - Tata Consultancy Services

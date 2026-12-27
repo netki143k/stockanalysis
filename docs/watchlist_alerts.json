@@ -1,11 +1,11 @@
 {
-  "updated_utc": "2026-12-26 20:18 UTC",
+  "updated_utc": "2026-12-27 04:27 UTC",
   "alerts": [
     {
       "symbol": "RELIANCE.NS",
       "market": "NSE",
-      "rating": "AVOID",
-      "composite_score_0_100": 51.6,
+      "rating": "HOLD",
+      "composite_score_0_100": 51.7,
       "next_earnings": "2027-01-15",
       "earnings_within_14d": false,
       "dividend_yield_pct": 0.49,
@@ -16,7 +16,6 @@
         "Oversold"
       ],
       "flags": [
-        "Rating AVOID",
         "Div: 6.00 (2026-06-05)"
       ]
     },
@@ -24,7 +23,7 @@
       "symbol": "ICICIBANK.NS",
       "market": "NSE",
       "rating": "HOLD",
-      "composite_score_0_100": 65.2,
+      "composite_score_0_100": 65.4,
       "next_earnings": "2027-01-14",
       "earnings_within_14d": false,
       "dividend_yield_pct": 0.74,
@@ -42,7 +41,7 @@
       "symbol": "AAPL",
       "market": "US",
       "rating": "HOLD",
-      "composite_score_0_100": 70.0,
+      "composite_score_0_100": 68.7,
       "next_earnings": "2027-01-28",
       "earnings_within_14d": false,
       "dividend_yield_pct": 0.31,
@@ -58,7 +57,7 @@
       "symbol": "NVDA",
       "market": "US",
       "rating": "HOLD",
-      "composite_score_0_100": 63.8,
+      "composite_score_0_100": 64.2,
       "next_earnings": "2027-02-24",
       "earnings_within_14d": false,
       "dividend_yield_pct": 0.71,

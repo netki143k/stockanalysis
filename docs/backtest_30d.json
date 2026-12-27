@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-26 20:19 UTC",
+  "updated_utc": "2026-12-27 04:28 UTC",
   "india": {
     "market": "India (NSE)",
     "status": "OK",
@@ -11,28 +11,28 @@
     "baseline_avg_1d_pct": -0.08,
     "benchmark_avg_1d_pct": -0.01,
     "round_trip_cost_pct": 0.2,
-    "buy_net_win_rate_pct": 63.9,
-    "buy_net_avg_1d_pct": 0.63,
-    "buy_cum_return_pct": 12.54,
+    "buy_net_win_rate_pct": 65.6,
+    "buy_net_avg_1d_pct": 0.75,
+    "buy_cum_return_pct": 13.22,
     "bench_cum_return_pct": -0.27,
     "verdicts": {
       "BUY": {
-        "count": 36,
-        "hit_rate_pct": 66.7,
-        "avg_actual_1d_pct": 0.83,
-        "avg_pred_1d_pct": 0.81
+        "count": 32,
+        "hit_rate_pct": 68.8,
+        "avg_actual_1d_pct": 0.95,
+        "avg_pred_1d_pct": 0.76
       },
       "WAIT": {
-        "count": 71,
-        "hit_rate_pct": 49.3,
-        "avg_actual_1d_pct": -0.27,
-        "avg_pred_1d_pct": 0.15
+        "count": 75,
+        "hit_rate_pct": 52.0,
+        "avg_actual_1d_pct": -0.26,
+        "avg_pred_1d_pct": 0.14
       },
       "AVOID": {
         "count": 26,
         "hit_rate_pct": 73.1,
         "avg_actual_1d_pct": -0.83,
-        "avg_pred_1d_pct": -0.39
+        "avg_pred_1d_pct": -0.33
       }
     },
     "best_buy": {
@@ -184,43 +184,43 @@
       },
       {
         "date": "2026-12-18",
-        "buy_day_pct": 1.48,
+        "buy_day_pct": 2.15,
         "bench_day_pct": 0.27,
-        "buy_equity": 115.3,
+        "buy_equity": 116.06,
         "bench_equity": 101.5,
-        "buy_count": 3
+        "buy_count": 2
       },
       {
         "date": "2026-12-21",
         "buy_day_pct": -1.23,
         "bench_day_pct": -0.65,
-        "buy_equity": 113.88,
+        "buy_equity": 114.63,
         "bench_equity": 100.84,
         "buy_count": 1
       },
       {
         "date": "2026-12-22",
-        "buy_day_pct": -0.89,
+        "buy_day_pct": -1.02,
         "bench_day_pct": -0.38,
-        "buy_equity": 112.87,
+        "buy_equity": 113.46,
         "bench_equity": 100.46,
-        "buy_count": 3
+        "buy_count": 2
       },
       {
         "date": "2026-12-23",
-        "buy_day_pct": 0.59,
+        "buy_day_pct": 0.61,
         "bench_day_pct": 0.24,
-        "buy_equity": 113.54,
+        "buy_equity": 114.16,
         "bench_equity": 100.7,
-        "buy_count": 4
+        "buy_count": 3
       },
       {
         "date": "2026-12-24",
-        "buy_day_pct": -0.88,
+        "buy_day_pct": -0.82,
         "bench_day_pct": -0.96,
-        "buy_equity": 112.54,
+        "buy_equity": 113.22,
         "bench_equity": 99.73,
-        "buy_count": 6
+        "buy_count": 5
       }
     ],
     "trades": [
@@ -229,7 +229,7 @@
         "symbol": "POLYCAB.NS",
         "verdict": "BUY",
         "actual_1d_pct": -0.84,
-        "pred_1d_pct": 0.9,
+        "pred_1d_pct": 0.75,
         "outcome": "LOSS",
         "headline": "NIFTY 100 Indices - NIFTY 100 Share/Stock Price LIVE Today - Livemint"
       },
@@ -238,7 +238,7 @@
         "symbol": "LT.NS",
         "verdict": "BUY",
         "actual_1d_pct": -1.53,
-        "pred_1d_pct": 0.9,
+        "pred_1d_pct": 0.75,
         "outcome": "LOSS",
         "headline": "Larsen & Toubro Ltd Sees Significant Open Interest Surge Amid Narrow Price Range - MarketsMojo"
       },
@@ -247,7 +247,7 @@
         "symbol": "HDFCBANK.NS",
         "verdict": "BUY",
         "actual_1d_pct": -0.6,
-        "pred_1d_pct": 0.9,
+        "pred_1d_pct": 0.75,
         "outcome": "LOSS",
         "headline": "HDFC Bank Ltd Share Price Today,, HDFCBANK Share Price NSE, BSE - Business Today"
       },
@@ -256,7 +256,7 @@
         "symbol": "ICICIBANK.NS",
         "verdict": "BUY",
         "actual_1d_pct": -0.13,
-        "pred_1d_pct": 0.9,
+        "pred_1d_pct": 0.75,
         "outcome": "LOSS",
         "headline": "Bandhan Bank Ltd Share Price Today,, BANDHANBNK Share Price NSE, BSE - Business Today"
       },
@@ -265,17 +265,17 @@
         "symbol": "SBIN.NS",
         "verdict": "BUY",
         "actual_1d_pct": 0.02,
-        "pred_1d_pct": 0.9,
+        "pred_1d_pct": 0.75,
         "outcome": "WIN",
         "headline": "Bank of India Share Price Today,, BANKINDIA Share Price NSE, BSE - Business Today"
       },
       {
         "date": "2026-12-24",
         "symbol": "TCS.NS",
-        "verdict": "BUY",
+        "verdict": "WAIT",
         "actual_1d_pct": -1.0,
-        "pred_1d_pct": 0.25,
-        "outcome": "LOSS",
+        "pred_1d_pct": -0.01,
+        "outcome": "OK",
         "headline": "TCS Q3 Results: Date, Dividend News, Earnings Call, Share Price History And More - NDTV Profit"
       },
       {
@@ -283,7 +283,7 @@
         "symbol": "INFY.NS",
         "verdict": "WAIT",
         "actual_1d_pct": -2.03,
-        "pred_1d_pct": 0.25,
+        "pred_1d_pct": -0.01,
         "outcome": "OK",
         "headline": "Q3 Results Preview: TCS, Infosys, HCLTech, TechM: What does Motilal Oswal expects in Q3 amid rupee appreciation? - Livem"
       },
@@ -292,7 +292,7 @@
         "symbol": "BAJFINANCE.NS",
         "verdict": "WAIT",
         "actual_1d_pct": -1.1,
-        "pred_1d_pct": 0.19,
+        "pred_1d_pct": 0.2,
         "outcome": "OK",
         "headline": "Bajaj Finserv Share Price - Live NSE: BAJAJFINSV Stock Price & Chart - Upstox"
       },
@@ -301,7 +301,7 @@
         "symbol": "SHRIRAMFIN.NS",
         "verdict": "WAIT",
         "actual_1d_pct": -0.23,
-        "pred_1d_pct": 0.19,
+        "pred_1d_pct": 0.2,
         "outcome": "OK",
         "headline": "Shriram Finance Share Price - Live NSE: SHRIRAMFIN Stock Price & Chart - Upstox"
       },
@@ -310,7 +310,7 @@
         "symbol": "RELIANCE.NS",
         "verdict": "WAIT",
         "actual_1d_pct": -0.5,
-        "pred_1d_pct": 0.16,
+        "pred_1d_pct": 0.11,
         "outcome": "OK",
         "headline": "Promoter entities transfer 50.94% stake in Network18 to Reliance Industries - The Economic Times"
       },
@@ -319,7 +319,7 @@
         "symbol": "LT.NS",
         "verdict": "BUY",
         "actual_1d_pct": 0.62,
-        "pred_1d_pct": 0.9,
+        "pred_1d_pct": 0.75,
         "outcome": "WIN",
         "headline": "Larsen & Toubro Ltd Sees Significant Open Interest Surge Signalling Renewed Market Confidence - MarketsMojo"
       },
@@ -328,7 +328,7 @@
         "symbol": "RELIANCE.NS",
         "verdict": "BUY",
         "actual_1d_pct": 0.0,
-        "pred_1d_pct": 0.9,
+        "pred_1d_pct": 0.75,
         "outcome": "LOSS",
         "headline": "Reliance in 2027: Can green energy and artificial intelligence unlock the next big stock market rally? - The Economic Ti"
       },
@@ -337,17 +337,17 @@
         "symbol": "BAJFINANCE.NS",
         "verdict": "BUY",
         "actual_1d_pct": 1.81,
-        "pred_1d_pct": 0.9,
+        "pred_1d_pct": 0.75,
         "outcome": "WIN",
         "headline": "Bajaj Finance Ltd Sees Significant Open Interest Surge Indicating Shifts in Market Positioning - MarketsMojo"
       },
       {
         "date": "2026-12-23",
         "symbol": "ICICIBANK.NS",
-        "verdict": "BUY",
+        "verdict": "WAIT",
         "actual_1d_pct": 0.75,
-        "pred_1d_pct": 0.25,
-        "outcome": "WIN",
+        "pred_1d_pct": -0.01,
+        "outcome": "OK",
         "headline": "ICICI Bank Q3 Results: Date, Dividend News, Earnings Call, Share Price History And More - NDTV Profit"
       },
       {
@@ -355,7 +355,7 @@
         "symbol": "HDFCBANK.NS",
         "verdict": "WAIT",
         "actual_1d_pct": 0.04,
-        "pred_1d_pct": 0.25,
+        "pred_1d_pct": -0.01,
         "outcome": "OK",
         "headline": "HDFC Bank, SBI, Eicher Motors, Eternal, Paytm: Emkay's Top Stock Picks For 2027 As It Sees 15% Nifty Upside | Check Full"
       },
@@ -364,16 +364,25 @@
         "symbol": "POLYCAB.NS",
         "verdict": "WAIT",
         "actual_1d_pct": -1.59,
-        "pred_1d_pct": 0.25,
+        "pred_1d_pct": -0.01,
         "outcome": "OK",
         "headline": "Polycab India Share Price, Stock Price Today - NSE/BSE Live - NDTV Profit"
+      },
+      {
+        "date": "2026-12-23",
+        "symbol": "TCS.NS",
+        "verdict": "WAIT",
+        "actual_1d_pct": -1.3,
+        "pred_1d_pct": 0.05,
+        "outcome": "OK",
+        "headline": "Stocks Radar: Tata Consultancy Services, Cipla, Mahindra & Mahindra And More - NDTV Profit"
       },
       {
         "date": "2026-12-23",
         "symbol": "SBIN.NS",
         "verdict": "WAIT",
         "actual_1d_pct": 0.52,
-        "pred_1d_pct": 0.19,
+        "pred_1d_pct": 0.2,
         "outcome": "OK",
         "headline": "Nifty Bank Falls Nearly 200 Points on Wednesday; SBI Stock Price Edges Lower While Axis Bank Gains - Kotak Neo"
       },
@@ -382,7 +391,7 @@
         "symbol": "INFY.NS",
         "verdict": "WAIT",
         "actual_1d_pct": -1.08,
-        "pred_1d_pct": 0.19,
+        "pred_1d_pct": 0.2,
         "outcome": "OK",
         "headline": "Infosys share price prediction for tomorrow: 23 Dec 2026 Levels - Univest"
       },
@@ -391,25 +400,16 @@
         "symbol": "SHRIRAMFIN.NS",
         "verdict": "WAIT",
         "actual_1d_pct": 0.85,
-        "pred_1d_pct": 0.19,
+        "pred_1d_pct": 0.2,
         "outcome": "OK",
         "headline": "Shriram Finance shares slip nearly 2% to close at Rs 866.90 - \uc7ac\uacbd\uc77c\ubcf4"
-      },
-      {
-        "date": "2026-12-23",
-        "symbol": "TCS.NS",
-        "verdict": "WAIT",
-        "actual_1d_pct": -1.3,
-        "pred_1d_pct": -0.17,
-        "outcome": "OK",
-        "headline": "Stocks Radar: Tata Consultancy Services, Cipla, Mahindra & Mahindra And More - NDTV Profit"
       },
       {
         "date": "2026-12-22",
         "symbol": "TCS.NS",
         "verdict": "AVOID",
         "actual_1d_pct": 0.77,
-        "pred_1d_pct": -0.18,
+        "pred_1d_pct": -0.15,
         "outcome": "LOSS",
         "headline": "IT stocks mayhem! Infosys, Wipro, LTM tumble up to 31% in 2026. Check full list before year-end - The Economic Times"
       },
@@ -418,7 +418,7 @@
         "symbol": "SBIN.NS",
         "verdict": "AVOID",
         "actual_1d_pct": 0.29,
-        "pred_1d_pct": -0.18,
+        "pred_1d_pct": -0.15,
         "outcome": "LOSS",
         "headline": "State Bank of India slides Monday, underperforms competitors - MarketWatch"
       },
@@ -427,7 +427,7 @@
         "symbol": "SHRIRAMFIN.NS",
         "verdict": "BUY",
         "actual_1d_pct": -1.92,
-        "pred_1d_pct": 0.9,
+        "pred_1d_pct": 0.75,
         "outcome": "LOSS",
         "headline": "Shriram Finance Celebrates Its Inclusion in the BSE 30-Stock SENSEX - Press Trust of India"
       },
@@ -436,34 +436,25 @@
         "symbol": "INFY.NS",
         "verdict": "BUY",
         "actual_1d_pct": 0.28,
-        "pred_1d_pct": 0.9,
+        "pred_1d_pct": 0.75,
         "outcome": "WIN",
         "headline": "Nifty IT Remains Nearly Flat on Monday Amid IT Spending Concerns; TCS Share Price Falls While Infosys and HCLTech Gain -"
       },
       {
         "date": "2026-12-22",
         "symbol": "HDFCBANK.NS",
-        "verdict": "BUY",
-        "actual_1d_pct": -0.43,
-        "pred_1d_pct": 0.25,
-        "outcome": "LOSS",
-        "headline": "HDFC Bank Q3 Results: Date, Dividend News, Earnings Call, Share Price History And More - NDTV Profit"
-      },
-      {
-        "date": "2026-12-22",
-        "symbol": "LT.NS",
         "verdict": "WAIT",
-        "actual_1d_pct": -0.72,
-        "pred_1d_pct": 0.17,
+        "actual_1d_pct": -0.43,
+        "pred_1d_pct": -0.01,
         "outcome": "OK",
-        "headline": "Larsen & Toubro Limited executed a Share Purchase Agreement to acquire remaining 49% stake in L&T-MHI Power Boilers Priv"
+        "headline": "HDFC Bank Q3 Results: Date, Dividend News, Earnings Call, Share Price History And More - NDTV Profit"
       },
       {
         "date": "2026-12-22",
         "symbol": "POLYCAB.NS",
         "verdict": "WAIT",
         "actual_1d_pct": -1.22,
-        "pred_1d_pct": 0.19,
+        "pred_1d_pct": 0.2,
         "outcome": "OK",
         "headline": "Polycab, LG India to Voltas: Jefferies\u2019 8 industrial picks as commodity prices cool - The Financial Express"
       },
@@ -472,7 +463,7 @@
         "symbol": "RELIANCE.NS",
         "verdict": "WAIT",
         "actual_1d_pct": -0.04,
-        "pred_1d_pct": 0.19,
+        "pred_1d_pct": 0.2,
         "outcome": "OK",
         "headline": "Reliance Industries share price prediction for tomorrow: 22 Dec - Univest"
       },
@@ -481,16 +472,25 @@
         "symbol": "BAJFINANCE.NS",
         "verdict": "WAIT",
         "actual_1d_pct": -1.59,
-        "pred_1d_pct": 0.19,
+        "pred_1d_pct": 0.2,
         "outcome": "OK",
         "headline": "Bajaj Finance Ltd. Share Price Today - Bajaj Finance Ltd. Stock Price Live NSE/BSE - CNBC TV18"
+      },
+      {
+        "date": "2026-12-22",
+        "symbol": "LT.NS",
+        "verdict": "WAIT",
+        "actual_1d_pct": -0.72,
+        "pred_1d_pct": 0.07,
+        "outcome": "OK",
+        "headline": "Larsen & Toubro Limited executed a Share Purchase Agreement to acquire remaining 49% stake in L&T-MHI Power Boilers Priv"
       },
       {
         "date": "2026-12-22",
         "symbol": "ICICIBANK.NS",
         "verdict": "WAIT",
         "actual_1d_pct": -0.27,
-        "pred_1d_pct": 0.19,
+        "pred_1d_pct": 0.2,
         "outcome": "OK",
         "headline": "India offers a hedge against US market volatility; ICICI Bank, BEL among top picks: Matt Orton - CNBC TV18"
       },
@@ -499,7 +499,7 @@
         "symbol": "LT.NS",
         "verdict": "AVOID",
         "actual_1d_pct": -0.81,
-        "pred_1d_pct": -0.47,
+        "pred_1d_pct": -0.28,
         "outcome": "WIN",
         "headline": "Larsen & Toubro uploads Q1FY27 earnings call transcript - scanx.trade"
       },
@@ -517,7 +517,7 @@
         "symbol": "HDFCBANK.NS",
         "verdict": "WAIT",
         "actual_1d_pct": -0.91,
-        "pred_1d_pct": 0.19,
+        "pred_1d_pct": 0.2,
         "outcome": "OK",
         "headline": "HDFC Bank, Nestle India, Godawari Power, Rentomojo and more: Nirmal Bang shares New Year 2027 picks; check targets - Liv"
       },
@@ -526,7 +526,7 @@
         "symbol": "SHRIRAMFIN.NS",
         "verdict": "WAIT",
         "actual_1d_pct": -0.57,
-        "pred_1d_pct": 0.19,
+        "pred_1d_pct": 0.2,
         "outcome": "OK",
         "headline": "Sensex rejig: Trent gains 3%, Shriram Finance slips post changes - Business Standard"
       },
@@ -535,7 +535,7 @@
         "symbol": "SBIN.NS",
         "verdict": "WAIT",
         "actual_1d_pct": -2.61,
-        "pred_1d_pct": 0.19,
+        "pred_1d_pct": 0.2,
         "outcome": "OK",
         "headline": "Nifty PSU Bank Falls Over 3% as Bank of Maharashtra, SBI, PNB and Other State-Owned Lenders Decline - Kotak Neo"
       },
@@ -544,7 +544,7 @@
         "symbol": "RELIANCE.NS",
         "verdict": "WAIT",
         "actual_1d_pct": -0.84,
-        "pred_1d_pct": 0.19,
+        "pred_1d_pct": 0.2,
         "outcome": "OK",
         "headline": "Reliance Industries Share Price Prediction for Monday: Key Levels for 21 Dec 2026 - Univest"
       },
@@ -553,7 +553,7 @@
         "symbol": "BAJFINANCE.NS",
         "verdict": "WAIT",
         "actual_1d_pct": -0.28,
-        "pred_1d_pct": -0.17,
+        "pred_1d_pct": 0.05,
         "outcome": "OK",
         "headline": "Khoobsurat Ltd Profit and Loss Reports - The Economic Times"
       },
@@ -562,7 +562,7 @@
         "symbol": "ICICIBANK.NS",
         "verdict": "WAIT",
         "actual_1d_pct": -0.73,
-        "pred_1d_pct": -0.18,
+        "pred_1d_pct": -0.15,
         "outcome": "OK",
         "headline": "ICICI Bank Limited announced the approval for re-classification of Prudential Corporation Holdings Limited - Nasdaq"
       },
@@ -571,7 +571,7 @@
         "symbol": "RELIANCE.NS",
         "verdict": "AVOID",
         "actual_1d_pct": 0.16,
-        "pred_1d_pct": -0.18,
+        "pred_1d_pct": -0.15,
         "outcome": "LOSS",
         "headline": "RELIANCE Outlook for the Week (December 28, 2026 \u2013 January 01, 2027) - Equitypandit"
       },
@@ -580,7 +580,7 @@
         "symbol": "ICICIBANK.NS",
         "verdict": "AVOID",
         "actual_1d_pct": -1.4,
-        "pred_1d_pct": -0.18,
+        "pred_1d_pct": -0.15,
         "outcome": "WIN",
         "headline": "ICICIBANK Outlook for the Week - Equitypandit"
       },
@@ -589,7 +589,7 @@
         "symbol": "POLYCAB.NS",
         "verdict": "AVOID",
         "actual_1d_pct": -1.27,
-        "pred_1d_pct": -0.18,
+        "pred_1d_pct": -0.15,
         "outcome": "WIN",
         "headline": "POLYCAB Outlook for the Week (December 28, 2026 \u2013 January 01, 2027) - Equitypandit"
       },
@@ -607,17 +607,17 @@
         "symbol": "SBIN.NS",
         "verdict": "BUY",
         "actual_1d_pct": 2.7,
-        "pred_1d_pct": 0.9,
+        "pred_1d_pct": 0.75,
         "outcome": "WIN",
         "headline": "PSU Bank stocks rally on proposed FDI limit hike to 49%; Bank of India, PNB, SBI gain up to 4%; buy, sell, hold? Advice "
       },
       {
         "date": "2026-12-18",
         "symbol": "INFY.NS",
-        "verdict": "BUY",
+        "verdict": "WAIT",
         "actual_1d_pct": 0.34,
-        "pred_1d_pct": 0.25,
-        "outcome": "WIN",
+        "pred_1d_pct": -0.01,
+        "outcome": "OK",
         "headline": "Infosys Share Price, TCS Share Price Rise as Nifty IT Gains After Accenture Results; HAL Share Price Under Pressure - Ko"
       },
       {
@@ -625,7 +625,7 @@
         "symbol": "TCS.NS",
         "verdict": "WAIT",
         "actual_1d_pct": 1.8,
-        "pred_1d_pct": 0.25,
+        "pred_1d_pct": -0.01,
         "outcome": "OK",
         "headline": "Tata Consultancy Services Share Price, Stock Price Today - NSE/BSE Live - NDTV Profit"
       },
@@ -634,7 +634,7 @@
         "symbol": "HDFCBANK.NS",
         "verdict": "WAIT",
         "actual_1d_pct": -0.12,
-        "pred_1d_pct": 0.19,
+        "pred_1d_pct": 0.2,
         "outcome": "OK",
         "headline": "HDFC Bank shares slip, stock hovers near \u20b9874 - BusinessLine"
       },
@@ -643,7 +643,7 @@
         "symbol": "LT.NS",
         "verdict": "WAIT",
         "actual_1d_pct": 0.81,
-        "pred_1d_pct": 0.19,
+        "pred_1d_pct": 0.2,
         "outcome": "OK",
         "headline": "Larsen & Toubro Share Price: price action near yearly high - Univest"
       },
@@ -661,7 +661,7 @@
         "symbol": "INFY.NS",
         "verdict": "WAIT",
         "actual_1d_pct": -2.89,
-        "pred_1d_pct": 0.19,
+        "pred_1d_pct": 0.2,
         "outcome": "OK",
         "headline": "Infosys, TCS, LTM shares: Why are IT stocks falling? 3 reasons behind Nifty IT's 8% sell-off in 6 sessions; Explained - "
       },
@@ -670,7 +670,7 @@
         "symbol": "SBIN.NS",
         "verdict": "WAIT",
         "actual_1d_pct": 0.82,
-        "pred_1d_pct": 0.19,
+        "pred_1d_pct": 0.2,
         "outcome": "OK",
         "headline": "Nifty PSU Bank Recovers After Falling 5% in Five Sessions; SBI, Bank of India, Union Bank Shares Rise - Kotak Neo"
       },
@@ -679,7 +679,7 @@
         "symbol": "SHRIRAMFIN.NS",
         "verdict": "WAIT",
         "actual_1d_pct": -1.84,
-        "pred_1d_pct": 0.19,
+        "pred_1d_pct": 0.2,
         "outcome": "OK",
         "headline": "Shriram Finance to Replace Trent in Sensex, May Attract \u20b91,900 Crore in Index-Linked Inflows for Investors - Kotak Neo"
       },
@@ -688,7 +688,7 @@
         "symbol": "HDFCBANK.NS",
         "verdict": "WAIT",
         "actual_1d_pct": -0.17,
-        "pred_1d_pct": 0.19,
+        "pred_1d_pct": 0.2,
         "outcome": "OK",
         "headline": "The year ICICI Bank threatened HDFC Bank's decade-long supreme reign. Where to bet in 2027? - The Economic Times"
       },
@@ -697,7 +697,7 @@
         "symbol": "ICICIBANK.NS",
         "verdict": "WAIT",
         "actual_1d_pct": 1.6,
-        "pred_1d_pct": 0.19,
+        "pred_1d_pct": 0.2,
         "outcome": "OK",
         "headline": "The year ICICI Bank threatened HDFC Bank's decade-long supreme reign. Where to bet in 2027? - The Economic Times"
       },
@@ -706,7 +706,7 @@
         "symbol": "TCS.NS",
         "verdict": "AVOID",
         "actual_1d_pct": -2.58,
-        "pred_1d_pct": -0.47,
+        "pred_1d_pct": -0.28,
         "outcome": "WIN",
         "headline": "TCS (NSEI:TCS) Stock May Look Reasonable As Earnings Hold Up - Simply Wall St"
       },
@@ -715,7 +715,7 @@
         "symbol": "INFY.NS",
         "verdict": "WAIT",
         "actual_1d_pct": -3.12,
-        "pred_1d_pct": 0.19,
+        "pred_1d_pct": 0.2,
         "outcome": "OK",
         "headline": "Infosys Share Price Falls Over 3% as Nifty IT Stocks Slide. What Is Driving the Sell-Off? - Kotak Neo"
       },
@@ -724,7 +724,7 @@
         "symbol": "LT.NS",
         "verdict": "WAIT",
         "actual_1d_pct": 0.68,
-        "pred_1d_pct": 0.19,
+        "pred_1d_pct": 0.2,
         "outcome": "OK",
         "headline": "Larsen & Toubro gains 2%; stock nears record high after 20% rally in 2 mths - Business Standard"
       },
@@ -733,7 +733,7 @@
         "symbol": "SBIN.NS",
         "verdict": "WAIT",
         "actual_1d_pct": -4.06,
-        "pred_1d_pct": 0.19,
+        "pred_1d_pct": 0.2,
         "outcome": "OK",
         "headline": "Nifty PSU Bank index slide 3%; BOI, UBI, BOB, Central Bank down up to 5% - Business Standard"
       },
@@ -742,7 +742,7 @@
         "symbol": "RELIANCE.NS",
         "verdict": "AVOID",
         "actual_1d_pct": -0.99,
-        "pred_1d_pct": -0.18,
+        "pred_1d_pct": -0.15,
         "outcome": "WIN",
         "headline": "MFs offload \u20b97,543 cr of HDFC, buy Mahanadi Coalfields, Reliance Industries - Business Standard"
       },
@@ -751,7 +751,7 @@
         "symbol": "ICICIBANK.NS",
         "verdict": "AVOID",
         "actual_1d_pct": -0.65,
-        "pred_1d_pct": -1.11,
+        "pred_1d_pct": -0.88,
         "outcome": "WIN",
         "headline": "ICICI Bank Limited Reports Credit Rating Assignment for Senior Unsecured Floating Rate Notes - Nasdaq"
       },
@@ -760,16 +760,25 @@
         "symbol": "TCS.NS",
         "verdict": "BUY",
         "actual_1d_pct": 0.59,
-        "pred_1d_pct": 0.9,
+        "pred_1d_pct": 0.75,
         "outcome": "WIN",
         "headline": "TCS, Infosys or HCLTech: Which IT major is best placed for the AI boom? - CNBC TV18"
+      },
+      {
+        "date": "2026-12-15",
+        "symbol": "INFY.NS",
+        "verdict": "WAIT",
+        "actual_1d_pct": -2.11,
+        "pred_1d_pct": 0.05,
+        "outcome": "OK",
+        "headline": "Stock Picks Today: Infosys, UltraTech Cement, Axis Bank, HDFC Life And More On Brokerages' Radar - NDTV Profit"
       },
       {
         "date": "2026-12-15",
         "symbol": "SBIN.NS",
         "verdict": "WAIT",
         "actual_1d_pct": -0.68,
-        "pred_1d_pct": 0.19,
+        "pred_1d_pct": 0.2,
         "outcome": "OK",
         "headline": "Vodafone Idea Share Price Rises Over 3% in Early Trade After SBI Issues Loan Sanction Letter for \u20b935,000 Crore Funding P"
       },
@@ -778,25 +787,16 @@
         "symbol": "LT.NS",
         "verdict": "WAIT",
         "actual_1d_pct": 2.05,
-        "pred_1d_pct": 0.19,
+        "pred_1d_pct": 0.2,
         "outcome": "OK",
         "headline": "LT Share Price Rise Today: Fundamentals and Sector View - Univest"
-      },
-      {
-        "date": "2026-12-15",
-        "symbol": "INFY.NS",
-        "verdict": "WAIT",
-        "actual_1d_pct": -2.11,
-        "pred_1d_pct": -0.17,
-        "outcome": "OK",
-        "headline": "Stock Picks Today: Infosys, UltraTech Cement, Axis Bank, HDFC Life And More On Brokerages' Radar - NDTV Profit"
       },
       {
         "date": "2026-12-14",
         "symbol": "RELIANCE.NS",
         "verdict": "AVOID",
         "actual_1d_pct": -0.08,
-        "pred_1d_pct": -0.18,
+        "pred_1d_pct": -0.15,
         "outcome": "WIN",
         "headline": "Reliance Industries shares drop 21% from Jan peak, but Motilal Oswal sees 18% upside as a key overhang cle - The Economi"
       },
@@ -805,7 +805,7 @@
         "symbol": "TCS.NS",
         "verdict": "WAIT",
         "actual_1d_pct": -1.21,
-        "pred_1d_pct": 0.19,
+        "pred_1d_pct": 0.2,
         "outcome": "OK",
         "headline": "TCS launches 10th Gemini Experience Center globally and first in UK&I and Europe to help accelerate agentic AI transform"
       },
@@ -814,7 +814,7 @@
         "symbol": "ICICIBANK.NS",
         "verdict": "AVOID",
         "actual_1d_pct": 0.84,
-        "pred_1d_pct": -0.18,
+        "pred_1d_pct": -0.15,
         "outcome": "LOSS",
         "headline": "HDFC Bank, ICICI to Axis Bank: Morgan Stanley sees 12%-30% upside in 4 private bank - The Financial Express"
       },
@@ -823,7 +823,7 @@
         "symbol": "HDFCBANK.NS",
         "verdict": "BUY",
         "actual_1d_pct": 1.6,
-        "pred_1d_pct": 0.9,
+        "pred_1d_pct": 0.75,
         "outcome": "WIN",
         "headline": "Bank Nifty Rises Over 1% Above 64,500 as Axis Bank, HDFC Bank and Kotak Mahindra Bank Lead Gains on 11 December - Kotak "
       },
@@ -832,7 +832,7 @@
         "symbol": "RELIANCE.NS",
         "verdict": "WAIT",
         "actual_1d_pct": 0.46,
-        "pred_1d_pct": 0.19,
+        "pred_1d_pct": 0.2,
         "outcome": "OK",
         "headline": "Reliance Industries Share Price Gains as RIL Agrees to Pay \u20b916,371 Crore to Settle KG Basin Gas Dispute - Kotak Neo"
       },
@@ -841,7 +841,7 @@
         "symbol": "INFY.NS",
         "verdict": "WAIT",
         "actual_1d_pct": -1.95,
-        "pred_1d_pct": 0.19,
+        "pred_1d_pct": 0.2,
         "outcome": "OK",
         "headline": "Infosys Share Price Falls Over 1.5% as New US H-1B Visa Wage Rules Weigh on IT Stocks - Kotak Neo"
       },
@@ -850,7 +850,7 @@
         "symbol": "POLYCAB.NS",
         "verdict": "AVOID",
         "actual_1d_pct": -1.19,
-        "pred_1d_pct": -1.11,
+        "pred_1d_pct": -0.88,
         "outcome": "WIN",
         "headline": "Polycab to Finolex: Jefferies sees 46% upside in 1 stock amid copper slump, Ultravolt push - The Financial Express"
       },
@@ -859,7 +859,7 @@
         "symbol": "TCS.NS",
         "verdict": "AVOID",
         "actual_1d_pct": -0.85,
-        "pred_1d_pct": -1.11,
+        "pred_1d_pct": -0.88,
         "outcome": "WIN",
         "headline": "Explainer: Why is India's Tata Sons facing pressure to list? - Reuters"
       },
@@ -868,7 +868,7 @@
         "symbol": "SBIN.NS",
         "verdict": "BUY",
         "actual_1d_pct": -0.18,
-        "pred_1d_pct": 0.9,
+        "pred_1d_pct": 0.75,
         "outcome": "LOSS",
         "headline": "Nifty PSU Bank index gains 1%; Central Bank, IOB, Union Bank zoom up to 6% - Business Standard"
       },
@@ -877,7 +877,7 @@
         "symbol": "HDFCBANK.NS",
         "verdict": "WAIT",
         "actual_1d_pct": -1.44,
-        "pred_1d_pct": 0.19,
+        "pred_1d_pct": 0.2,
         "outcome": "OK",
         "headline": "HDFC Bank shares in focus as Macquarie flags management churn - BusinessLine"
       },
@@ -886,7 +886,7 @@
         "symbol": "ICICIBANK.NS",
         "verdict": "WAIT",
         "actual_1d_pct": -0.32,
-        "pred_1d_pct": 0.19,
+        "pred_1d_pct": 0.2,
         "outcome": "OK",
         "headline": "HDFC Bank, ICICI Bank face heavy MF trimming; Vodafone Idea leads share reduction - TradingView"
       },
@@ -895,7 +895,7 @@
         "symbol": "RELIANCE.NS",
         "verdict": "WAIT",
         "actual_1d_pct": -3.48,
-        "pred_1d_pct": 0.19,
+        "pred_1d_pct": 0.2,
         "outcome": "OK",
         "headline": "Why Reliance Industries shares plunged 3%? \u20b964,800 crore wiped out in a day! What\u2019s next for RIL shareholders? - Livemin"
       },
@@ -904,7 +904,7 @@
         "symbol": "LT.NS",
         "verdict": "WAIT",
         "actual_1d_pct": -0.59,
-        "pred_1d_pct": 0.19,
+        "pred_1d_pct": 0.2,
         "outcome": "OK",
         "headline": "Larsen & Toubro slides Thursday, still outperforms market - MarketWatch"
       },
@@ -913,7 +913,7 @@
         "symbol": "POLYCAB.NS",
         "verdict": "AVOID",
         "actual_1d_pct": -1.42,
-        "pred_1d_pct": -0.18,
+        "pred_1d_pct": -0.15,
         "outcome": "WIN",
         "headline": "Polycab India among four stocks showing RSI Trending Up - The Economic Times"
       },
@@ -922,7 +922,7 @@
         "symbol": "HDFCBANK.NS",
         "verdict": "BUY",
         "actual_1d_pct": -0.51,
-        "pred_1d_pct": 0.9,
+        "pred_1d_pct": 0.75,
         "outcome": "LOSS",
         "headline": "HDFC Bank shares slips 1% as early gains fade - BusinessLine"
       },
@@ -931,7 +931,7 @@
         "symbol": "RELIANCE.NS",
         "verdict": "WAIT",
         "actual_1d_pct": -0.17,
-        "pred_1d_pct": 0.19,
+        "pred_1d_pct": 0.2,
         "outcome": "OK",
         "headline": "Reliance Industries shares: Why Morgan Stanley, Goldman Sachs, Jefferies are bullish on Mukesh Ambani-led RIL stock? - L"
       },
@@ -940,7 +940,7 @@
         "symbol": "ICICIBANK.NS",
         "verdict": "AVOID",
         "actual_1d_pct": 0.87,
-        "pred_1d_pct": -0.18,
+        "pred_1d_pct": -0.15,
         "outcome": "LOSS",
         "headline": "Bank stocks shine: ICICI Bank hits new peak; BoI, Maha Bank at 52-wk highs - Business Standard"
       }
@@ -948,7 +948,940 @@
   },
   "us": {
     "market": "US (NYSE/NASDAQ)",
-    "status": "NO_DATA",
-    "total": 0
+    "status": "OK",
+    "benchmark": "^GSPC",
+    "start_date": "2026-11-25",
+    "end_date": "2026-12-24",
+    "total": 134,
+    "mae_pct": 2.02,
+    "baseline_avg_1d_pct": 0.02,
+    "benchmark_avg_1d_pct": 0.16,
+    "round_trip_cost_pct": 0.05,
+    "buy_net_win_rate_pct": 90.0,
+    "buy_net_avg_1d_pct": 1.86,
+    "buy_cum_return_pct": 10.08,
+    "bench_cum_return_pct": 3.19,
+    "verdicts": {
+      "BUY": {
+        "count": 10,
+        "hit_rate_pct": 90.0,
+        "avg_actual_1d_pct": 1.91,
+        "avg_pred_1d_pct": 1.53
+      },
+      "WAIT": {
+        "count": 72,
+        "hit_rate_pct": 44.4,
+        "avg_actual_1d_pct": 0.07,
+        "avg_pred_1d_pct": 0.36
+      },
+      "AVOID": {
+        "count": 52,
+        "hit_rate_pct": 57.7,
+        "avg_actual_1d_pct": -0.42,
+        "avg_pred_1d_pct": -0.17
+      }
+    },
+    "best_buy": {
+      "date": "2026-12-11",
+      "symbol": "AVGO",
+      "ret_1d_pct": 8.72
+    },
+    "worst_buy": {
+      "date": "2026-12-03",
+      "symbol": "AAPL",
+      "ret_1d_pct": -1.17
+    },
+    "daily_curve": [
+      {
+        "date": "2026-11-25",
+        "buy_day_pct": 0.0,
+        "bench_day_pct": -0.25,
+        "buy_equity": 100.0,
+        "bench_equity": 99.75,
+        "buy_count": 0
+      },
+      {
+        "date": "2026-11-27",
+        "buy_day_pct": 0.0,
+        "bench_day_pct": 1.6,
+        "buy_equity": 100.0,
+        "bench_equity": 101.34,
+        "buy_count": 0
+      },
+      {
+        "date": "2026-11-30",
+        "buy_day_pct": 0.0,
+        "bench_day_pct": 0.65,
+        "buy_equity": 100.0,
+        "bench_equity": 101.99,
+        "buy_count": 0
+      },
+      {
+        "date": "2026-12-01",
+        "buy_day_pct": 0.0,
+        "bench_day_pct": 0.81,
+        "buy_equity": 100.0,
+        "bench_equity": 102.82,
+        "buy_count": 0
+      },
+      {
+        "date": "2026-12-02",
+        "buy_day_pct": 0.0,
+        "bench_day_pct": -0.04,
+        "buy_equity": 100.0,
+        "bench_equity": 102.78,
+        "buy_count": 0
+      },
+      {
+        "date": "2026-12-03",
+        "buy_day_pct": -1.22,
+        "bench_day_pct": 0.06,
+        "buy_equity": 98.78,
+        "bench_equity": 102.85,
+        "buy_count": 1
+      },
+      {
+        "date": "2026-12-04",
+        "buy_day_pct": 0.0,
+        "bench_day_pct": -1.47,
+        "buy_equity": 98.78,
+        "bench_equity": 101.33,
+        "buy_count": 0
+      },
+      {
+        "date": "2026-12-07",
+        "buy_day_pct": 0.26,
+        "bench_day_pct": -1.02,
+        "buy_equity": 99.04,
+        "bench_equity": 100.3,
+        "buy_count": 1
+      },
+      {
+        "date": "2026-12-08",
+        "buy_day_pct": 0.0,
+        "bench_day_pct": 0.48,
+        "buy_equity": 99.04,
+        "bench_equity": 100.78,
+        "buy_count": 0
+      },
+      {
+        "date": "2026-12-09",
+        "buy_day_pct": 0.0,
+        "bench_day_pct": 0.01,
+        "buy_equity": 99.04,
+        "bench_equity": 100.79,
+        "buy_count": 0
+      },
+      {
+        "date": "2026-12-10",
+        "buy_day_pct": 1.94,
+        "bench_day_pct": -2.91,
+        "buy_equity": 100.96,
+        "bench_equity": 97.85,
+        "buy_count": 1
+      },
+      {
+        "date": "2026-12-11",
+        "buy_day_pct": 7.23,
+        "bench_day_pct": 0.28,
+        "buy_equity": 108.26,
+        "bench_equity": 98.13,
+        "buy_count": 2
+      },
+      {
+        "date": "2026-12-14",
+        "buy_day_pct": 0.0,
+        "bench_day_pct": -1.16,
+        "buy_equity": 108.26,
+        "bench_equity": 96.99,
+        "buy_count": 0
+      },
+      {
+        "date": "2026-12-15",
+        "buy_day_pct": 0.0,
+        "bench_day_pct": -1.3,
+        "buy_equity": 108.26,
+        "bench_equity": 95.73,
+        "buy_count": 0
+      },
+      {
+        "date": "2026-12-16",
+        "buy_day_pct": 0.0,
+        "bench_day_pct": 1.17,
+        "buy_equity": 108.26,
+        "bench_equity": 96.85,
+        "buy_count": 0
+      },
+      {
+        "date": "2026-12-17",
+        "buy_day_pct": 0.0,
+        "bench_day_pct": 3.19,
+        "buy_equity": 108.26,
+        "bench_equity": 99.94,
+        "buy_count": 0
+      },
+      {
+        "date": "2026-12-18",
+        "buy_day_pct": 0.0,
+        "bench_day_pct": 1.46,
+        "buy_equity": 108.26,
+        "bench_equity": 101.39,
+        "buy_count": 0
+      },
+      {
+        "date": "2026-12-21",
+        "buy_day_pct": 0.0,
+        "bench_day_pct": 0.66,
+        "buy_equity": 108.26,
+        "bench_equity": 102.06,
+        "buy_count": 0
+      },
+      {
+        "date": "2026-12-22",
+        "buy_day_pct": 0.86,
+        "bench_day_pct": -0.42,
+        "buy_equity": 109.2,
+        "bench_equity": 101.62,
+        "buy_count": 2
+      },
+      {
+        "date": "2026-12-23",
+        "buy_day_pct": 0.23,
+        "bench_day_pct": 0.82,
+        "buy_equity": 109.45,
+        "bench_equity": 102.46,
+        "buy_count": 1
+      },
+      {
+        "date": "2026-12-24",
+        "buy_day_pct": 0.58,
+        "bench_day_pct": 0.71,
+        "buy_equity": 110.08,
+        "bench_equity": 103.19,
+        "buy_count": 2
+      }
+    ],
+    "trades": [
+      {
+        "date": "2026-12-24",
+        "symbol": "NVDA",
+        "verdict": "AVOID",
+        "actual_1d_pct": 0.72,
+        "pred_1d_pct": -0.1,
+        "outcome": "LOSS",
+        "headline": "Could a $10,000 Investment in Nvidia Set You Up for Life? - Yahoo Finance"
+      },
+      {
+        "date": "2026-12-24",
+        "symbol": "META",
+        "verdict": "BUY",
+        "actual_1d_pct": 0.91,
+        "pred_1d_pct": 9.84,
+        "outcome": "WIN",
+        "headline": "Meta Smart Glasses Sales Banned In Netherlands Over Privacy Concerns - Investor's Business Daily"
+      },
+      {
+        "date": "2026-12-24",
+        "symbol": "AMZN",
+        "verdict": "BUY",
+        "actual_1d_pct": 0.35,
+        "pred_1d_pct": 1.07,
+        "outcome": "WIN",
+        "headline": "Amazon.com (AMZN) Shares Rose Even As Profit Fell - Yahoo Finance"
+      },
+      {
+        "date": "2026-12-24",
+        "symbol": "AVGO",
+        "verdict": "WAIT",
+        "actual_1d_pct": -0.32,
+        "pred_1d_pct": 0.38,
+        "outcome": "OK",
+        "headline": "Michael Burry buys Broadcom, says it is \u2018natural winner as Nvidia\u2019s reign fades\u2019 - CNBC"
+      },
+      {
+        "date": "2026-12-24",
+        "symbol": "MSFT",
+        "verdict": "WAIT",
+        "actual_1d_pct": 1.4,
+        "pred_1d_pct": 0.38,
+        "outcome": "OK",
+        "headline": "Microsoft Stock Climbs 9.0% On A 6-Day Winning Streak - Trefis"
+      },
+      {
+        "date": "2026-12-24",
+        "symbol": "AAPL",
+        "verdict": "WAIT",
+        "actual_1d_pct": 0.95,
+        "pred_1d_pct": 0.42,
+        "outcome": "OK",
+        "headline": "Apple Eyes AI Advancements, Smart Glasses In 2027 - Investor's Business Daily"
+      },
+      {
+        "date": "2026-12-24",
+        "symbol": "TSLA",
+        "verdict": "WAIT",
+        "actual_1d_pct": -0.13,
+        "pred_1d_pct": 0.42,
+        "outcome": "OK",
+        "headline": "Should You Pay $400 for a Share of Tesla Before 2027? - Nasdaq"
+      },
+      {
+        "date": "2026-12-24",
+        "symbol": "LLY",
+        "verdict": "WAIT",
+        "actual_1d_pct": 1.55,
+        "pred_1d_pct": 0.42,
+        "outcome": "OK",
+        "headline": "Truist Sees Eli Lilly Stock Reaching $1,708 After 15 Deals in 2026 - GuruFocus"
+      },
+      {
+        "date": "2026-12-24",
+        "symbol": "JPM",
+        "verdict": "WAIT",
+        "actual_1d_pct": 0.81,
+        "pred_1d_pct": -0.23,
+        "outcome": "OK",
+        "headline": "JPMorgan Chase & Co. (JPM) Stock Forecast and Price Target 2026 $JPM - MarketBeat"
+      },
+      {
+        "date": "2026-12-24",
+        "symbol": "GOOGL",
+        "verdict": "WAIT",
+        "actual_1d_pct": 1.21,
+        "pred_1d_pct": -0.1,
+        "outcome": "OK",
+        "headline": "Not Nvidia. Not Alphabet. Why Micron May Be the Cheapest Artificial Intelligence (AI) Chip Stock Right Now - The Motley "
+      },
+      {
+        "date": "2026-12-23",
+        "symbol": "META",
+        "verdict": "AVOID",
+        "actual_1d_pct": -0.25,
+        "pred_1d_pct": -0.1,
+        "outcome": "WIN",
+        "headline": "Price Prediction: Meta Stock Could Hit $1,000 on This Date - 24/7 Wall St."
+      },
+      {
+        "date": "2026-12-23",
+        "symbol": "TSLA",
+        "verdict": "AVOID",
+        "actual_1d_pct": 0.47,
+        "pred_1d_pct": -0.1,
+        "outcome": "LOSS",
+        "headline": "Tesla Stock Quotes, Company News And Chart Analysis - Investor's Business Daily"
+      },
+      {
+        "date": "2026-12-23",
+        "symbol": "MSFT",
+        "verdict": "BUY",
+        "actual_1d_pct": 0.28,
+        "pred_1d_pct": 0.38,
+        "outcome": "WIN",
+        "headline": "A Rare Beatdown for Microsoft Stock Presents a Huge Contrarian Opportunity - Yahoo Finance"
+      },
+      {
+        "date": "2026-12-23",
+        "symbol": "AVGO",
+        "verdict": "WAIT",
+        "actual_1d_pct": 2.75,
+        "pred_1d_pct": 0.38,
+        "outcome": "OK",
+        "headline": "Morgan Stanley sends strong signal to Broadcom stock investors - TheStreet"
+      },
+      {
+        "date": "2026-12-23",
+        "symbol": "GOOGL",
+        "verdict": "WAIT",
+        "actual_1d_pct": -0.17,
+        "pred_1d_pct": 0.42,
+        "outcome": "OK",
+        "headline": "Alphabet Stock Is Back Near GF Value After a 10.5% Four-Day Rally - Yahoo Finance"
+      },
+      {
+        "date": "2026-12-23",
+        "symbol": "JPM",
+        "verdict": "WAIT",
+        "actual_1d_pct": 0.48,
+        "pred_1d_pct": 0.42,
+        "outcome": "OK",
+        "headline": "JPMorgan Chase & Co. (JPM) is Attracting Investor Attention: Here is What You Should Know - Yahoo Finance"
+      },
+      {
+        "date": "2026-12-23",
+        "symbol": "AAPL",
+        "verdict": "WAIT",
+        "actual_1d_pct": 0.26,
+        "pred_1d_pct": 0.42,
+        "outcome": "OK",
+        "headline": "How to Play Apple Stock Before the iPhone Turns 20 - Yahoo Finance"
+      },
+      {
+        "date": "2026-12-23",
+        "symbol": "LLY",
+        "verdict": "WAIT",
+        "actual_1d_pct": 0.57,
+        "pred_1d_pct": 0.42,
+        "outcome": "OK",
+        "headline": "Eli Lilly: The Market Is Getting Harder To Convince (LLY) - Seeking Alpha"
+      },
+      {
+        "date": "2026-12-23",
+        "symbol": "NVDA",
+        "verdict": "WAIT",
+        "actual_1d_pct": 4.36,
+        "pred_1d_pct": -0.11,
+        "outcome": "OK",
+        "headline": "Prediction: Nvidia Stock Will Skyrocket in 2027 Thanks to This Incredible News From Micron CEO Sanjay Mehrotra - Nasdaq"
+      },
+      {
+        "date": "2026-12-23",
+        "symbol": "AMZN",
+        "verdict": "WAIT",
+        "actual_1d_pct": 0.15,
+        "pred_1d_pct": 0.42,
+        "outcome": "OK",
+        "headline": "Amazon Stock's 2027 Debates Focus On Agentic Shopping, AI Spending - Investor's Business Daily"
+      },
+      {
+        "date": "2026-12-22",
+        "symbol": "AVGO",
+        "verdict": "AVOID",
+        "actual_1d_pct": -2.71,
+        "pred_1d_pct": -0.1,
+        "outcome": "WIN",
+        "headline": "Broadcom Stock Falls About 4% After 331-0 House Vote on China Chip Curbs: What's Going On? - Benzinga"
+      },
+      {
+        "date": "2026-12-22",
+        "symbol": "JPM",
+        "verdict": "BUY",
+        "actual_1d_pct": 0.51,
+        "pred_1d_pct": 0.38,
+        "outcome": "WIN",
+        "headline": "JPMorgan Chase Series GG Preferreds: Attractive Income From A Strong Credit Profile - Seeking Alpha"
+      },
+      {
+        "date": "2026-12-22",
+        "symbol": "META",
+        "verdict": "BUY",
+        "actual_1d_pct": 1.32,
+        "pred_1d_pct": 0.38,
+        "outcome": "WIN",
+        "headline": "Meta Stock Rides Winning Streak. Why Analyst Says Rising Muse Costs Could Be Good Thing. - Investor's Business Daily"
+      },
+      {
+        "date": "2026-12-22",
+        "symbol": "LLY",
+        "verdict": "WAIT",
+        "actual_1d_pct": 0.55,
+        "pred_1d_pct": 0.38,
+        "outcome": "OK",
+        "headline": "Eli Lilly Is Nearly a $1.2 Trillion Company. Its Biggest Growth Opportunity Has Barely Begun - Inc.com"
+      },
+      {
+        "date": "2026-12-22",
+        "symbol": "TSLA",
+        "verdict": "WAIT",
+        "actual_1d_pct": 0.16,
+        "pred_1d_pct": 0.42,
+        "outcome": "OK",
+        "headline": "Tesla\u2019s Sales Surge in Europe Isn\u2019t Helping the Stock - Barron's"
+      },
+      {
+        "date": "2026-12-22",
+        "symbol": "MSFT",
+        "verdict": "WAIT",
+        "actual_1d_pct": 0.03,
+        "pred_1d_pct": 0.42,
+        "outcome": "OK",
+        "headline": "Is Microsoft Stock a Buy After Its Best 4-Day Run Since August? - The Motley Fool"
+      },
+      {
+        "date": "2026-12-22",
+        "symbol": "NVDA",
+        "verdict": "WAIT",
+        "actual_1d_pct": -4.6,
+        "pred_1d_pct": 0.42,
+        "outcome": "OK",
+        "headline": "Nvidia Stock Is Getting Hit by New Chip Controls\u2014It\u2019s Not the Only Drag on the Stock - Barron's"
+      },
+      {
+        "date": "2026-12-22",
+        "symbol": "AAPL",
+        "verdict": "WAIT",
+        "actual_1d_pct": -0.14,
+        "pred_1d_pct": -0.2,
+        "outcome": "OK",
+        "headline": "Why Apple Stock Beat Nvidia And Microsoft, And What Comes Next - Trefis"
+      },
+      {
+        "date": "2026-12-21",
+        "symbol": "MSFT",
+        "verdict": "AVOID",
+        "actual_1d_pct": 1.46,
+        "pred_1d_pct": -0.1,
+        "outcome": "LOSS",
+        "headline": "Will Microsoft Stock Recover? Its Bounces Say Wait - Trefis"
+      },
+      {
+        "date": "2026-12-21",
+        "symbol": "JPM",
+        "verdict": "AVOID",
+        "actual_1d_pct": 0.56,
+        "pred_1d_pct": -0.1,
+        "outcome": "LOSS",
+        "headline": "JPMorgan Chase Futures Margins - CME Group"
+      },
+      {
+        "date": "2026-12-21",
+        "symbol": "AMZN",
+        "verdict": "AVOID",
+        "actual_1d_pct": 1.98,
+        "pred_1d_pct": -0.15,
+        "outcome": "LOSS",
+        "headline": "If You Had Invested $10,000 in Amazon Stock 20 Years Ago, Here's How Much You'd Have Today - The Motley Fool"
+      },
+      {
+        "date": "2026-12-21",
+        "symbol": "META",
+        "verdict": "WAIT",
+        "actual_1d_pct": 1.41,
+        "pred_1d_pct": 0.38,
+        "outcome": "OK",
+        "headline": "RBC Names Meta a 2027 Best Idea as Meta Stock Rises 3% - Yahoo Finance"
+      },
+      {
+        "date": "2026-12-21",
+        "symbol": "AAPL",
+        "verdict": "WAIT",
+        "actual_1d_pct": 1.26,
+        "pred_1d_pct": 0.42,
+        "outcome": "OK",
+        "headline": "Prediction: $10,000 Invested in Apple Stock Today Will Be Worth This Much in 2031 - Nasdaq"
+      },
+      {
+        "date": "2026-12-21",
+        "symbol": "TSLA",
+        "verdict": "WAIT",
+        "actual_1d_pct": -0.46,
+        "pred_1d_pct": 0.42,
+        "outcome": "OK",
+        "headline": "Cathie Wood\u2019s Ark Invest Predicts Tesla Stock Will Soar 1,031% by 2031. Time to Buy? - Nasdaq"
+      },
+      {
+        "date": "2026-12-21",
+        "symbol": "LLY",
+        "verdict": "WAIT",
+        "actual_1d_pct": -0.04,
+        "pred_1d_pct": 0.42,
+        "outcome": "OK",
+        "headline": "Why Eli Lilly Stock Looks Risky and a Tough Competitor Seems to Be a Better Choice - Barchart.com"
+      },
+      {
+        "date": "2026-12-21",
+        "symbol": "AVGO",
+        "verdict": "WAIT",
+        "actual_1d_pct": 2.42,
+        "pred_1d_pct": -0.2,
+        "outcome": "OK",
+        "headline": "Should You Sell Broadcom Stock After a 20% Rally Since Its Earnings Report? - Nasdaq"
+      },
+      {
+        "date": "2026-12-21",
+        "symbol": "NVDA",
+        "verdict": "WAIT",
+        "actual_1d_pct": 0.16,
+        "pred_1d_pct": -0.1,
+        "outcome": "OK",
+        "headline": "Nvidia Stock Is Down 48%. Is It a No-Brainer Buy at $125 or a Value Trap? - Nasdaq"
+      },
+      {
+        "date": "2026-12-18",
+        "symbol": "MSFT",
+        "verdict": "AVOID",
+        "actual_1d_pct": 2.95,
+        "pred_1d_pct": -0.1,
+        "outcome": "LOSS",
+        "headline": "MSFT Stock In 2027: Is A Rebound To $625 Realistic? - Trefis"
+      },
+      {
+        "date": "2026-12-18",
+        "symbol": "JPM",
+        "verdict": "AVOID",
+        "actual_1d_pct": 1.11,
+        "pred_1d_pct": -0.1,
+        "outcome": "LOSS",
+        "headline": "JPMorgan Chase - CME Group"
+      },
+      {
+        "date": "2026-12-18",
+        "symbol": "LLY",
+        "verdict": "AVOID",
+        "actual_1d_pct": -0.76,
+        "pred_1d_pct": -0.1,
+        "outcome": "WIN",
+        "headline": "The Oral GLP-1 Tracker: Wegovy pill hits new record as Foundayo scripts hover below 70K - Fierce Pharma"
+      },
+      {
+        "date": "2026-12-18",
+        "symbol": "AAPL",
+        "verdict": "AVOID",
+        "actual_1d_pct": 2.75,
+        "pred_1d_pct": -0.02,
+        "outcome": "LOSS",
+        "headline": "Apple (AAPL) Stock Could Be 36% Overvalued Despite A Fresh Chip Deal - Yahoo Finance"
+      },
+      {
+        "date": "2026-12-18",
+        "symbol": "GOOGL",
+        "verdict": "AVOID",
+        "actual_1d_pct": 0.92,
+        "pred_1d_pct": -0.15,
+        "outcome": "LOSS",
+        "headline": "2 Reasons to Buy Alphabet Stock Heading Into 2027, and 1 Reason to Hesitate - Nasdaq"
+      },
+      {
+        "date": "2026-12-18",
+        "symbol": "AMZN",
+        "verdict": "WAIT",
+        "actual_1d_pct": 1.91,
+        "pred_1d_pct": 0.38,
+        "outcome": "OK",
+        "headline": "Jim Cramer says now is the time to scoop up shares of Amazon. Here's why - CNBC"
+      },
+      {
+        "date": "2026-12-18",
+        "symbol": "AVGO",
+        "verdict": "WAIT",
+        "actual_1d_pct": 0.51,
+        "pred_1d_pct": 0.42,
+        "outcome": "OK",
+        "headline": "If You Buy Broadcom (AVGO) Stock Below $400 Per Share, Could It Make You a Millionaire? - Nasdaq"
+      },
+      {
+        "date": "2026-12-18",
+        "symbol": "NVDA",
+        "verdict": "WAIT",
+        "actual_1d_pct": 2.5,
+        "pred_1d_pct": -0.1,
+        "outcome": "OK",
+        "headline": "Nvidia Stock\u2019s 12% Lutnick Rally Looks Like Desperation - Barron's"
+      },
+      {
+        "date": "2026-12-17",
+        "symbol": "GOOGL",
+        "verdict": "AVOID",
+        "actual_1d_pct": 5.23,
+        "pred_1d_pct": -0.1,
+        "outcome": "LOSS",
+        "headline": "Alphabet Stock Is Down 30% From Its High. Here's What I'm Doing Before 2027. - Nasdaq"
+      },
+      {
+        "date": "2026-12-17",
+        "symbol": "JPM",
+        "verdict": "AVOID",
+        "actual_1d_pct": 3.04,
+        "pred_1d_pct": -0.15,
+        "outcome": "LOSS",
+        "headline": "JPMorgan Chase (JPM) Adds Paul Ryan To Board Risk Committee - Yahoo Finance"
+      },
+      {
+        "date": "2026-12-17",
+        "symbol": "TSLA",
+        "verdict": "WAIT",
+        "actual_1d_pct": 3.43,
+        "pred_1d_pct": 0.42,
+        "outcome": "OK",
+        "headline": "Tesla Stock Is Down 18% in 2026. Europe Could Help in 2027. - Nasdaq"
+      },
+      {
+        "date": "2026-12-17",
+        "symbol": "AVGO",
+        "verdict": "WAIT",
+        "actual_1d_pct": 7.87,
+        "pred_1d_pct": 0.42,
+        "outcome": "OK",
+        "headline": "Great News for Broadcom Stock Investors - The Motley Fool"
+      },
+      {
+        "date": "2026-12-17",
+        "symbol": "LLY",
+        "verdict": "WAIT",
+        "actual_1d_pct": -0.46,
+        "pred_1d_pct": 0.42,
+        "outcome": "OK",
+        "headline": "Eli Lilly Is Trying to Disrupt Its Own Business. Here's Why That's Great News for Investors - The Motley Fool"
+      },
+      {
+        "date": "2026-12-17",
+        "symbol": "AAPL",
+        "verdict": "WAIT",
+        "actual_1d_pct": 0.66,
+        "pred_1d_pct": 0.42,
+        "outcome": "OK",
+        "headline": "Prediction: Apple Stock Will Be Worth This Much by the End of 2027 - Nasdaq"
+      },
+      {
+        "date": "2026-12-16",
+        "symbol": "AAPL",
+        "verdict": "AVOID",
+        "actual_1d_pct": -0.34,
+        "pred_1d_pct": -0.1,
+        "outcome": "WIN",
+        "headline": "Here's Why Apple (AAPL) Fell More Than Broader Market - Yahoo Finance"
+      },
+      {
+        "date": "2026-12-16",
+        "symbol": "GOOGL",
+        "verdict": "AVOID",
+        "actual_1d_pct": 1.31,
+        "pred_1d_pct": -0.1,
+        "outcome": "LOSS",
+        "headline": "Alphabet\u2019s AI Chip Business Could Send GOOGL Stock Back Above $400 - Yahoo Finance"
+      },
+      {
+        "date": "2026-12-16",
+        "symbol": "META",
+        "verdict": "AVOID",
+        "actual_1d_pct": 3.07,
+        "pred_1d_pct": -0.1,
+        "outcome": "LOSS",
+        "headline": "Meta Platforms Rises 6% in a Month: Should You Buy or Hold the Stock? - Nasdaq"
+      },
+      {
+        "date": "2026-12-16",
+        "symbol": "MSFT",
+        "verdict": "AVOID",
+        "actual_1d_pct": 0.0,
+        "pred_1d_pct": -0.15,
+        "outcome": "WIN",
+        "headline": "Microsoft Stock Has Finished Lower in Only 10 Calendar Years. With 2026 Set to Be the 11th, History Says What Usually Ca"
+      },
+      {
+        "date": "2026-12-15",
+        "symbol": "AVGO",
+        "verdict": "AVOID",
+        "actual_1d_pct": 0.53,
+        "pred_1d_pct": -0.1,
+        "outcome": "LOSS",
+        "headline": "Prediction: This Will Be Broadcom's Stock Price at the End of 2027 - Nasdaq"
+      },
+      {
+        "date": "2026-12-15",
+        "symbol": "GOOGL",
+        "verdict": "AVOID",
+        "actual_1d_pct": -1.51,
+        "pred_1d_pct": -0.15,
+        "outcome": "WIN",
+        "headline": "Alphabet Has 53 Buy Ratings and No Sells. So Why Is the Stock Down 15% This Year? - 24/7 Wall St."
+      },
+      {
+        "date": "2026-12-15",
+        "symbol": "NVDA",
+        "verdict": "AVOID",
+        "actual_1d_pct": -3.56,
+        "pred_1d_pct": -0.15,
+        "outcome": "WIN",
+        "headline": "NVDA: Nvidia Stock Hits Fresh 52-Week Low as AI Fears Deepen - Yahoo Finance"
+      },
+      {
+        "date": "2026-12-15",
+        "symbol": "MSFT",
+        "verdict": "WAIT",
+        "actual_1d_pct": -1.38,
+        "pred_1d_pct": 0.42,
+        "outcome": "OK",
+        "headline": "JPMorgan adds Microsoft to favorite stocks list, saying it is cheap - CNBC"
+      },
+      {
+        "date": "2026-12-15",
+        "symbol": "AMZN",
+        "verdict": "WAIT",
+        "actual_1d_pct": -0.95,
+        "pred_1d_pct": 0.42,
+        "outcome": "OK",
+        "headline": "Prediction: Amazon Stock Will Be Worth This Much by the End of 2027 - Nasdaq"
+      },
+      {
+        "date": "2026-12-14",
+        "symbol": "AVGO",
+        "verdict": "AVOID",
+        "actual_1d_pct": -0.76,
+        "pred_1d_pct": -0.1,
+        "outcome": "WIN",
+        "headline": "Is Broadcom Stock a Buy Right Now? - Nasdaq"
+      },
+      {
+        "date": "2026-12-14",
+        "symbol": "MSFT",
+        "verdict": "AVOID",
+        "actual_1d_pct": -2.66,
+        "pred_1d_pct": -0.35,
+        "outcome": "WIN",
+        "headline": "Microsoft: 18x Earnings Is Absurd (NASDAQ:MSFT) - Seeking Alpha"
+      },
+      {
+        "date": "2026-12-14",
+        "symbol": "META",
+        "verdict": "WAIT",
+        "actual_1d_pct": -4.03,
+        "pred_1d_pct": 0.38,
+        "outcome": "OK",
+        "headline": "Meta Stock Is Back in Positive Territory for 2026. Here's Why I'm Not Buying. - Nasdaq"
+      },
+      {
+        "date": "2026-12-14",
+        "symbol": "AAPL",
+        "verdict": "WAIT",
+        "actual_1d_pct": -1.77,
+        "pred_1d_pct": 0.38,
+        "outcome": "OK",
+        "headline": "Apple stock is not cheap. Why it's still worth it in a market looking for value - CNBC"
+      },
+      {
+        "date": "2026-12-14",
+        "symbol": "JPM",
+        "verdict": "WAIT",
+        "actual_1d_pct": -2.91,
+        "pred_1d_pct": 0.42,
+        "outcome": "OK",
+        "headline": "JPMorgan Chase (JPM) Issues Fresh Bonds, Is The Stock Still 18% Undervalued? - Yahoo Finance"
+      },
+      {
+        "date": "2026-12-14",
+        "symbol": "TSLA",
+        "verdict": "WAIT",
+        "actual_1d_pct": 3.84,
+        "pred_1d_pct": 0.89,
+        "outcome": "OK",
+        "headline": "The Tesla-SpaceX Merger Is Off. Here's My Tesla Stock Prediction for 2027. - Nasdaq"
+      },
+      {
+        "date": "2026-12-14",
+        "symbol": "LLY",
+        "verdict": "WAIT",
+        "actual_1d_pct": -0.84,
+        "pred_1d_pct": 0.42,
+        "outcome": "OK",
+        "headline": "If You Invest $5,000 in Eli Lilly Today, Here\u2019s What It Could Be Worth by 2030 - 24/7 Wall St."
+      },
+      {
+        "date": "2026-12-14",
+        "symbol": "GOOGL",
+        "verdict": "WAIT",
+        "actual_1d_pct": -0.84,
+        "pred_1d_pct": 0.42,
+        "outcome": "OK",
+        "headline": "Billionaire Philippe Laffont Sells Alphabet Stock and Buys an AI Stock That Could Soar 450% in 2027, According to a Wall"
+      },
+      {
+        "date": "2026-12-11",
+        "symbol": "JPM",
+        "verdict": "AVOID",
+        "actual_1d_pct": -0.09,
+        "pred_1d_pct": -0.1,
+        "outcome": "WIN",
+        "headline": "JPMorgan Chase (JPM) Loses Daniel Pinto As Jamie Dimon Successor Search Continues - Yahoo Finance"
+      },
+      {
+        "date": "2026-12-11",
+        "symbol": "GOOGL",
+        "verdict": "AVOID",
+        "actual_1d_pct": -1.15,
+        "pred_1d_pct": -0.15,
+        "outcome": "WIN",
+        "headline": "Why Alphabet Stock Dropped on Friday - The Motley Fool"
+      },
+      {
+        "date": "2026-12-11",
+        "symbol": "AVGO",
+        "verdict": "BUY",
+        "actual_1d_pct": 8.72,
+        "pred_1d_pct": 0.38,
+        "outcome": "WIN",
+        "headline": "Broadcom (AVGO) Shares Soar. Investors Cheer Over 3 Reasons - Yahoo Finance"
+      },
+      {
+        "date": "2026-12-11",
+        "symbol": "META",
+        "verdict": "BUY",
+        "actual_1d_pct": 5.85,
+        "pred_1d_pct": 0.38,
+        "outcome": "WIN",
+        "headline": "Meta Stock Jumps As JPMorgan Names It Among Top Internet Picks For 2027, Muse Tops EU App Store Charts - Yahoo Finance"
+      },
+      {
+        "date": "2026-12-11",
+        "symbol": "NVDA",
+        "verdict": "WAIT",
+        "actual_1d_pct": 1.56,
+        "pred_1d_pct": 0.78,
+        "outcome": "OK",
+        "headline": "Nvidia Stock Is About 44% Below Its Record. Here's What a $1,000 Stake Could Be Worth in 10 Years. - Nasdaq"
+      },
+      {
+        "date": "2026-12-11",
+        "symbol": "LLY",
+        "verdict": "WAIT",
+        "actual_1d_pct": 0.36,
+        "pred_1d_pct": 0.42,
+        "outcome": "OK",
+        "headline": "Eli Lilly Is Worth More Than $1.2 Trillion. Could Buying It Today Still Set You Up for Life? - Nasdaq"
+      },
+      {
+        "date": "2026-12-11",
+        "symbol": "TSLA",
+        "verdict": "WAIT",
+        "actual_1d_pct": 0.37,
+        "pred_1d_pct": -0.1,
+        "outcome": "OK",
+        "headline": "Tesla Stock Is Having a Terrible Week but It\u2019s Worth Buying at This Level - Barron's"
+      },
+      {
+        "date": "2026-12-10",
+        "symbol": "GOOGL",
+        "verdict": "AVOID",
+        "actual_1d_pct": -3.74,
+        "pred_1d_pct": -0.1,
+        "outcome": "WIN",
+        "headline": "Alphabet May End in the Red This Year. Here's Why 2027 May Be Different. - Nasdaq"
+      },
+      {
+        "date": "2026-12-10",
+        "symbol": "META",
+        "verdict": "AVOID",
+        "actual_1d_pct": -0.28,
+        "pred_1d_pct": -0.1,
+        "outcome": "WIN",
+        "headline": "Elon Musk sends a stark signal to Meta stock investors - TheStreet"
+      },
+      {
+        "date": "2026-12-10",
+        "symbol": "LLY",
+        "verdict": "AVOID",
+        "actual_1d_pct": -2.68,
+        "pred_1d_pct": -0.1,
+        "outcome": "WIN",
+        "headline": "Eli Lilly (LLY) Stock Moves -2.68%: What You Should Know - Nasdaq"
+      },
+      {
+        "date": "2026-12-10",
+        "symbol": "JPM",
+        "verdict": "AVOID",
+        "actual_1d_pct": -3.04,
+        "pred_1d_pct": -0.35,
+        "outcome": "WIN",
+        "headline": "JPMorgan Chase: Preferred Yields Now Rival Common Stock Earnings Yields - Seeking Alpha"
+      },
+      {
+        "date": "2026-12-10",
+        "symbol": "AMZN",
+        "verdict": "AVOID",
+        "actual_1d_pct": -2.97,
+        "pred_1d_pct": -0.15,
+        "outcome": "WIN",
+        "headline": "Is Buying Amazon Stock Now a Brilliant Move or a Disaster Waiting to Happen? - The Motley Fool"
+      }
+    ]
   }
 }
