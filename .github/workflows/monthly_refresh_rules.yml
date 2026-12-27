@@ -2,7 +2,7 @@ name: Weekend Phase 1 Rule Refresh (1000 Stocks)
 
 on:
   schedule:
-    - cron: "0 2 * * 0"   # Every Sunday 02:00 UTC (07:30 IST)
+    - cron: "7 4 * * 0"   # Every Sunday 04:07 UTC (09:37 IST)
   workflow_dispatch:
     inputs:
       max_stocks:
