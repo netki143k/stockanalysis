@@ -106,6 +106,13 @@ def grade():
         if outcome is not None:
             results.append(outcome)
     append_unique(OUTCOMES, results, "id")
+    write_validation_summary(now)
+
+
+def write_validation_summary(now=None):
+    """Rebuild derived reports from the local ledger without downloading prices."""
+    now = now or dt.datetime.now(dt.timezone.utc)
+    predictions = read_jsonl(PREDICTIONS)
     refresh_price_reports(now)
     outcomes = read_jsonl(OUTCOMES)
     summary = {"updated_utc": now.isoformat(), "markets": {}}

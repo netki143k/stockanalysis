@@ -129,17 +129,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for path in data/forward_predictions.jsonl data/forward_outcomes.jsonl data/forward_price_report.csv data/previous_session_report.csv data/forward_news_links.csv data/capture_health.jsonl docs/forward_validation.json docs/forward_comparison.json docs/model_intelligence.json docs/index.html; do
-            if [ -f "$path" ]; then git add -- "$path"; fi
-          done
-          for path in data/llm_forward_*.json; do
-            if [ -f "$path" ]; then git add -- "$path"; fi
-          done
-          if ! git diff --cached --quiet; then
-            git commit -m "chore: update forward validation ledger"
-            git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
-            git push origin "HEAD:${GITHUB_REF_NAME}"
-          fi
+          python publish_forward_ledger.py --branch "${GITHUB_REF_NAME}"
 
       - name: Report failed capture
         if: always() && (steps.score_india.outcome == 'failure' || steps.score_us.outcome == 'failure' || steps.india.outcome == 'failure' || steps.us.outcome == 'failure')
