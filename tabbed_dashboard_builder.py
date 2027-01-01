@@ -265,6 +265,9 @@ def _build_tab_daily_top10(docs: Path) -> str:
         parts.append(f'<div class="meta">Scan date {date} · {updated} · '
                      f'{int(payload.get("scanned_stocks") or 0)} stocks scanned · '
                      f'{int(payload.get("stocks_with_recent_news") or 0)} with recent news</div>')
+        if payload.get("scope") == "preview_watchlist":
+            parts.append('<div class="meta"><strong>Preliminary watchlist scan.</strong> '
+                         'The full-universe scan has not been published yet.</div>')
         reasons = payload.get("rejection_reasons") or {}
         if reasons:
             summary = ", ".join(f"{html.escape(str(k))}: {int(v)}" for k, v in reasons.items())

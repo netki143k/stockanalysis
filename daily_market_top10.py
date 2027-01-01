@@ -91,15 +91,18 @@ def build_report(report, market, now):
         ranked = rank_market(csv.DictReader(stream), market, now,
                              adjustments=load_adjustments(RULES, now, market))
     return {"date": day, "market": market, "generated_at": now.astimezone(dt.timezone.utc).isoformat(),
-            "method": "phase2_news_rules", "validation": "daily_scan_unverified", **ranked}
+            "method": "phase2_news_rules", "scope": "full_universe",
+            "validation": "daily_scan_unverified", **ranked}
 
 
 def save_report(payload, root=Path(".")):
     root = Path(root)
     content = json.dumps(payload, indent=2, ensure_ascii=False, allow_nan=False)
     market, day = payload["market"], payload["date"]
-    for path in (root / "docs" / f"daily_top10_{market}.json",
-                 root / "data" / f"daily_top10_{market}_{day}.json"):
+    paths = [root / "docs" / f"daily_top10_{market}.json"]
+    if payload.get("scope") != "preview_watchlist":
+        paths.append(root / "data" / f"daily_top10_{market}_{day}.json")
+    for path in paths:
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(content, encoding="utf-8")
 

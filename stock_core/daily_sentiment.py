@@ -21,7 +21,7 @@ def pattern_key(category, sentiment):
 
 def eligible_capture(payload):
     market = payload.get("market")
-    if market not in MARKETS:
+    if market not in MARKETS or payload.get("scope") == "preview_watchlist":
         return False
     stamp = instant(payload.get("generated_at"))
     if not stamp:
