@@ -1,73 +1,65 @@
 {
   "date": "2027-01-01",
-  "updated_utc": "2027-01-01 08:13 UTC",
+  "updated_utc": "2027-01-01 08:14 UTC",
   "india": {
     "benchmark": "^NSEI",
-    "bench_1w_pct": -0.01,
-    "bench_1m_pct": -1.52,
+    "bench_1w_pct": -0.03,
+    "bench_1m_pct": -1.54,
     "sectors": [
       {
         "sector": "Pharma",
         "ticker": "^CNXPHARMA",
-        "ret_1w_pct": -0.85,
-        "ret_1m_pct": 5.39,
-        "rs_1m_pct": 6.91,
+        "ret_1w_pct": -0.83,
+        "ret_1m_pct": 5.41,
+        "rs_1m_pct": 6.95,
         "signal": "NEUTRAL"
       },
       {
         "sector": "Auto",
         "ticker": "^CNXAUTO",
-        "ret_1w_pct": 1.48,
-        "ret_1m_pct": 0.48,
-        "rs_1m_pct": 2.0,
+        "ret_1w_pct": 1.45,
+        "ret_1m_pct": 0.45,
+        "rs_1m_pct": 1.99,
         "signal": "NEUTRAL"
       },
       {
         "sector": "Bank",
         "ticker": "^NSEBANK",
-        "ret_1w_pct": -0.3,
-        "ret_1m_pct": -1.56,
-        "rs_1m_pct": -0.04,
+        "ret_1w_pct": -0.35,
+        "ret_1m_pct": -1.62,
+        "rs_1m_pct": -0.08,
         "signal": "RISK-OFF"
       },
       {
         "sector": "Fin Service",
         "ticker": "NIFTY_FIN_SERVICE.NS",
-        "ret_1w_pct": -0.39,
-        "ret_1m_pct": -1.64,
-        "rs_1m_pct": -0.12,
+        "ret_1w_pct": -0.44,
+        "ret_1m_pct": -1.7,
+        "rs_1m_pct": -0.16,
         "signal": "RISK-OFF"
       },
       {
         "sector": "IT",
         "ticker": "^CNXIT",
-        "ret_1w_pct": 1.04,
-        "ret_1m_pct": -1.95,
-        "rs_1m_pct": -0.43,
+        "ret_1w_pct": 1.05,
+        "ret_1m_pct": -1.94,
+        "rs_1m_pct": -0.4,
         "signal": "NEUTRAL"
       },
       {
         "sector": "FMCG",
         "ticker": "^CNXFMCG",
-        "ret_1w_pct": -0.23,
-        "ret_1m_pct": -2.95,
-        "rs_1m_pct": -1.43,
+        "ret_1w_pct": -0.21,
+        "ret_1m_pct": -2.93,
+        "rs_1m_pct": -1.39,
         "signal": "RISK-OFF"
       },
       {
         "sector": "Realty",
         "ticker": "^CNXREALTY",
-        "ret_1w_pct": 1.55,
-        "ret_1m_pct": -3.0,
+        "ret_1w_pct": 1.53,
+        "ret_1m_pct": -3.02,
         "rs_1m_pct": -1.48,
-        "signal": "NEUTRAL"
-      },
-      {
-        "sector": "Infra",
-        "ticker": "^CNXINFRA",
-        "ret_1w_pct": 0.07,
-        "ret_1m_pct": -3.34,
-        "rs_1m_pct": -1.82,
         "signal": "NEUTRAL"
       },
       {
@@ -75,15 +67,23 @@
         "ticker": "^CNXENERGY",
         "ret_1w_pct": -0.46,
         "ret_1m_pct": -3.35,
-        "rs_1m_pct": -1.83,
+        "rs_1m_pct": -1.81,
         "signal": "RISK-OFF"
+      },
+      {
+        "sector": "Infra",
+        "ticker": "^CNXINFRA",
+        "ret_1w_pct": 0.06,
+        "ret_1m_pct": -3.35,
+        "rs_1m_pct": -1.81,
+        "signal": "NEUTRAL"
       },
       {
         "sector": "Metal",
         "ticker": "^CNXMETAL",
-        "ret_1w_pct": -1.62,
-        "ret_1m_pct": -5.64,
-        "rs_1m_pct": -4.12,
+        "ret_1w_pct": -1.63,
+        "ret_1m_pct": -5.65,
+        "rs_1m_pct": -4.11,
         "signal": "RISK-OFF"
       }
     ]

@@ -1,11 +1,11 @@
 {
-  "updated_utc": "2027-01-01 08:13 UTC",
+  "updated_utc": "2027-01-01 08:14 UTC",
   "alerts": [
     {
       "symbol": "RELIANCE.NS",
       "market": "NSE",
       "rating": "HOLD",
-      "composite_score_0_100": 56.0,
+      "composite_score_0_100": 56.5,
       "next_earnings": "2027-01-15",
       "earnings_within_14d": true,
       "dividend_yield_pct": 0.49,

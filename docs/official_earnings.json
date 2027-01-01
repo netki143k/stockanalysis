@@ -1,14 +1,7 @@
 {
-  "updated_utc": "2027-01-01 08:14 UTC",
+  "updated_utc": "2027-01-01 08:15 UTC",
   "recent_window_days": 14,
   "india": {
-    "BAJAJ-AUTO.NS": {
-      "source": "NSE_FILINGS",
-      "form": "Updates",
-      "filing_date": "2026-11-16",
-      "days_ago": 46,
-      "verified_recent": false
-    },
     "APOLLOHOSP.NS": {
       "source": "NSE_FILINGS",
       "form": "Reply to Clarification- Financial results",
@@ -65,6 +58,13 @@
       "days_ago": 66,
       "verified_recent": false
     },
+    "POWERGRID.NS": {
+      "source": "NSE_FILINGS",
+      "form": "Outcome of Board Meeting",
+      "filing_date": "2026-11-30",
+      "days_ago": 32,
+      "verified_recent": false
+    },
     "COALINDIA.NS": {
       "source": "NSE_FILINGS",
       "form": "Reply to Clarification- Financial results",
@@ -79,25 +79,11 @@
       "days_ago": 70,
       "verified_recent": false
     },
-    "BAJAJFINSV.NS": {
+    "SUNPHARMA.NS": {
       "source": "NSE_FILINGS",
       "form": "Outcome of Board Meeting",
-      "filing_date": "2026-11-03",
-      "days_ago": 59,
-      "verified_recent": false
-    },
-    "NTPC.NS": {
-      "source": "NSE_FILINGS",
-      "form": "Outcome of Board Meeting",
-      "filing_date": "2026-10-31",
-      "days_ago": 62,
-      "verified_recent": false
-    },
-    "CIPLA.NS": {
-      "source": "NSE_FILINGS",
-      "form": "Copy of Newspaper Publication",
-      "filing_date": "2026-10-28",
-      "days_ago": 65,
+      "filing_date": "2026-10-30",
+      "days_ago": 63,
       "verified_recent": false
     },
     "DLF.NS": {
@@ -107,11 +93,18 @@
       "days_ago": 76,
       "verified_recent": false
     },
-    "HINDALCO.NS": {
+    "NTPC.NS": {
       "source": "NSE_FILINGS",
       "form": "Outcome of Board Meeting",
-      "filing_date": "2026-11-06",
-      "days_ago": 56,
+      "filing_date": "2026-10-31",
+      "days_ago": 62,
+      "verified_recent": false
+    },
+    "BAJAJHLDNG.NS": {
+      "source": "NSE_FILINGS",
+      "form": "Outcome of Board Meeting",
+      "filing_date": "2026-11-03",
+      "days_ago": 59,
       "verified_recent": false
     },
     "POLYCAB.NS": {
@@ -126,6 +119,27 @@
       "form": "Analysts/Institutional Investor Meet/Con. Call Updates",
       "filing_date": "2026-11-01",
       "days_ago": 61,
+      "verified_recent": false
+    },
+    "HYUNDAI.NS": {
+      "source": "NSE_FILINGS",
+      "form": "Outcome of Board Meeting",
+      "filing_date": "2026-12-23",
+      "days_ago": 9,
+      "verified_recent": true
+    },
+    "ADANIPORTS.NS": {
+      "source": "NSE_FILINGS",
+      "form": "Press Release",
+      "filing_date": "2026-10-28",
+      "days_ago": 65,
+      "verified_recent": false
+    },
+    "CUMMINSIND.NS": {
+      "source": "NSE_FILINGS",
+      "form": "Copy of Newspaper Publication",
+      "filing_date": "2026-11-06",
+      "days_ago": 56,
       "verified_recent": false
     }
   },
@@ -144,11 +158,11 @@
       "days_ago": 57,
       "verified_recent": false
     },
-    "PLTR": {
+    "WELL": {
       "source": "SEC_EDGAR",
       "form": "10-Q",
-      "filing_date": "2026-11-03",
-      "days_ago": 59,
+      "filing_date": "2026-10-27",
+      "days_ago": 66,
       "verified_recent": false
     },
     "PGR": {
@@ -186,11 +200,25 @@
       "days_ago": 63,
       "verified_recent": false
     },
-    "PLD": {
+    "FTNT": {
       "source": "SEC_EDGAR",
       "form": "10-Q",
-      "filing_date": "2026-10-28",
-      "days_ago": 65,
+      "filing_date": "2026-10-30",
+      "days_ago": 63,
+      "verified_recent": false
+    },
+    "LMT": {
+      "source": "SEC_EDGAR",
+      "form": "10-Q",
+      "filing_date": "2026-10-22",
+      "days_ago": 71,
+      "verified_recent": false
+    },
+    "COST": {
+      "source": "SEC_EDGAR",
+      "form": "10-Q",
+      "filing_date": "2026-12-16",
+      "days_ago": 16,
       "verified_recent": false
     },
     "XOM": {
@@ -207,18 +235,18 @@
       "days_ago": 58,
       "verified_recent": false
     },
-    "GOOG": {
-      "source": "SEC_EDGAR",
-      "form": "10-Q",
-      "filing_date": "2026-10-29",
-      "days_ago": 64,
-      "verified_recent": false
-    },
     "NVDA": {
       "source": "SEC_EDGAR",
       "form": "10-Q",
       "filing_date": "2026-12-09",
       "days_ago": 23,
+      "verified_recent": false
+    },
+    "GOOG": {
+      "source": "SEC_EDGAR",
+      "form": "10-Q",
+      "filing_date": "2026-10-29",
+      "days_ago": 64,
       "verified_recent": false
     },
     "ADI": {
@@ -240,13 +268,6 @@
       "form": "10-Q",
       "filing_date": "2026-11-23",
       "days_ago": 39,
-      "verified_recent": false
-    },
-    "UNP": {
-      "source": "SEC_EDGAR",
-      "form": "10-Q",
-      "filing_date": "2026-10-22",
-      "days_ago": 71,
       "verified_recent": false
     },
     "CB": {
