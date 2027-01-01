@@ -1,8 +1,9 @@
 {
   "date": "2027-01-01",
   "market": "us",
-  "generated_at": "2027-01-01T08:20:57.931136+00:00",
+  "generated_at": "2027-01-01T08:29:07.721179+00:00",
   "method": "phase2_news_rules",
+  "scope": "full_universe",
   "validation": "daily_scan_unverified",
   "scanned_stocks": 1501,
   "stocks_with_recent_news": 1353,
@@ -214,14 +215,14 @@
       "rating": "BUY",
       "selection_type": "qualified_buy",
       "forecast_status": "historical_rule",
-      "base_score": 60.8,
+      "base_score": 63.5,
       "sentiment_adjustment": 0.0,
-      "score": 60.8,
+      "score": 63.5,
       "category": "Analyst Rating",
       "sentiment": "POSITIVE",
       "reference_close": 104.34,
-      "predicted_pct": 1.27,
-      "predicted_close": 105.6651,
+      "predicted_pct": 1.65,
+      "predicted_close": 106.0616,
       "currency": "USD",
       "headline": "Freedom Broker initiated coverage on American Integrity Insurance Group with a new price target - Quantisnow",
       "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOT2w0VTl1eHhuX01EWkVObDdlSVRYU3p5UUxfejN6c21aMTZpNE1nMkkwT3N3R1lSVk1leDdyTVBLNUFDbWNJZU9qX2VhdjlQRzQ0NXBjRWo0MDBvUE1fRWxkUmhMelBhR0RlV0JIOXFZU2VPY1ZCajhqcE1VSDhDWktOYm56SUNGV19aNUlPWjZKaTNwM3E3N3BBQWJrcWV2YTRPTU1KWlVoLTNvYkRIWll0cVhVNlRXVmF3?oc=5",
@@ -250,21 +251,9 @@
           "sentiment": 0.7783,
           "context_sentiment": 0.7783,
           "sentiment_label": "POSITIVE"
-        },
-        {
-          "title": "Safety Insurance Group Inc (SFN.DU) latest press releases and corporate news - Yahoo Finance UK",
-          "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE80NlpkNkFZMnZnRFYtWjhSQ3BnRUVoRkZobzVrZFdqRTdfMTFObXhRcmxnemFRZG5USXFKVWNoVVZ5ZFRyNGF2R3NabDFidXVZTTQ5b2FIZWgwaEh0am1qQU5PWTROcm9X?oc=5",
-          "published_at": "2026-12-31T15:10:46-05:00",
-          "veto": false,
-          "noise": false,
-          "used_for_scoring": true,
-          "category": "General",
-          "sentiment": 0.4215,
-          "context_sentiment": 0.4215,
-          "sentiment_label": "POSITIVE"
         }
       ],
-      "explanation": "Sentiment 26.9/35; historical move 18.7/35; historical win rate 10.2/20; volume 5.0/10. Uptrend confirmed",
+      "explanation": "Sentiment 28.0/35; historical move 20.3/35; historical win rate 10.1/20; volume 5.0/10. Uptrend confirmed",
       "rank": 4
     },
     {
