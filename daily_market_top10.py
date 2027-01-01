@@ -3,6 +3,7 @@ import argparse
 import csv
 import datetime as dt
 import json
+from collections import Counter
 from pathlib import Path
 from urllib.parse import urlsplit
 from zoneinfo import ZoneInfo
@@ -17,6 +18,7 @@ def rank_market(records, market, now, limit=10, adjustments=None):
         raise ValueError("Scan time must include a timezone")
     price_field = "last_close_inr" if market == "india" else "last_close_usd"
     candidates, seen = [], set()
+    rejected = Counter()
     scanned = news_stocks = 0
     for row in records:
         symbol = str(row.get("symbol") or "").strip().upper()
@@ -39,9 +41,19 @@ def rank_market(records, market, now, limit=10, adjustments=None):
         score, price = number(row.get("score")), number(row.get(price_field))
         move = number(row.get("expected_move_pct"))
         positive = [e for e in evidence if e.get("sentiment_label") == "POSITIVE" and not e.get("veto")]
-        if (not positive or any(e.get("veto") for e in evidence) or row.get("data_quality") != "OK"
-                or str(row.get("rating", "")).upper() not in ("BUY", "STRONG BUY")
-                or score is None or price is None or price <= 0 or move is None or move <= 0):
+        reasons = []
+        if not positive:
+            reasons.append("no_recent_positive_linked_news")
+        if any(e.get("veto") for e in evidence):
+            reasons.append("news_veto")
+        if row.get("data_quality") != "OK":
+            reasons.append("data_quality")
+        if str(row.get("rating", "")).upper() not in ("BUY", "STRONG BUY"):
+            reasons.append("rating_below_buy")
+        if score is None or price is None or price <= 0 or move is None or move <= 0:
+            reasons.append("missing_or_nonpositive_forecast")
+        if reasons:
+            rejected.update(reasons)
             continue
         article = max(positive, key=lambda e: number(e.get("context_sentiment")) or 0)
         keys = {pattern_key(e.get("category"), e.get("sentiment_label")) for e in evidence} - {None}
@@ -59,7 +71,7 @@ def rank_market(records, market, now, limit=10, adjustments=None):
                            "explanation": row.get("score_explanation") or row.get("filter_note", "")})
     candidates.sort(key=lambda r: (-r["score"], -r["predicted_pct"], r["symbol"]))
     return {"scanned_stocks": scanned, "stocks_with_recent_news": news_stocks,
-            "eligible_stocks": len(candidates),
+            "eligible_stocks": len(candidates), "rejection_reasons": dict(rejected),
             "top10": [{**row, "rank": rank} for rank, row in enumerate(candidates[:limit], 1)]}
 
 
@@ -95,3 +107,6 @@ if __name__ == "__main__":
     save_report(result)
     print(f"{args.market}: scanned {result['scanned_stocks']}, eligible {result['eligible_stocks']}, "
           f"published {len(result['top10'])} picks")
+    print(f"Rejection reasons (can overlap): {result['rejection_reasons']}")
+    if not result["top10"]:
+        print("::warning::No stocks passed the daily Top 10 filters. Review rejection reasons.")
