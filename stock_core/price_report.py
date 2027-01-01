@@ -1,6 +1,7 @@
 """Join frozen pre-market forecasts to later observed closing prices."""
 import csv
 import datetime as dt
+import math
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -74,12 +75,75 @@ def previous_session_rows(predictions, outcomes, now):
     return sorted(rows, key=lambda r: (r["market"], -(r["score"] or 0), r["symbol"]))
 
 
+def previous_session_with_references(predictions, outcomes, now, data_dir=Path("data")):
+    """Show labeled replay references for markets without a completed capture.
+
+    Replay rows never enter the forward ledger or accuracy statistics.
+    """
+    rows = previous_session_rows(predictions, outcomes, now)
+    captured_markets = {row["market"] for row in rows}
+    data_dir = Path(data_dir)
+    sources = {"india": data_dir / "realtime_30d_test.csv",
+               "us": data_dir.parent / "data_us" / "realtime_backtest_results.csv"}
+
+    def number(value):
+        try:
+            result = float(value)
+            return result if math.isfinite(result) else None
+        except (TypeError, ValueError):
+            return None
+
+    for market, source in sources.items():
+        if market in captured_markets or not source.exists():
+            continue
+        zone, _, closing, _, _ = MARKETS[market]
+        candidates = []
+        with source.open(encoding="utf-8-sig", newline="") as stream:
+            for record in csv.DictReader(stream):
+                try:
+                    day = dt.date.fromisoformat(record.get("date", ""))
+                except ValueError:
+                    continue
+                end = dt.datetime.combine(day, closing, ZoneInfo(zone)) + dt.timedelta(minutes=20)
+                if day.weekday() >= 5 or now < end or not record.get("symbol"):
+                    continue
+                candidates.append((day, record))
+        if not candidates:
+            continue
+        latest = max(day for day, _ in candidates)
+        seen_symbols = set()
+        for day, record in candidates:
+            symbol = record["symbol"].strip().upper()
+            if day != latest or symbol in seen_symbols:
+                continue
+            seen_symbols.add(symbol)
+            previous = number(record.get("prev_day_close"))
+            actual = number(record.get("day0_close"))
+            move = number(record.get("pred_1d_pct"))
+            forecast = round(previous * (1 + move / 100), 4) if previous and move is not None else None
+            error = round(forecast - actual, 4) if forecast is not None and actual else None
+            rows.append({
+                "date": day.isoformat(), "market": market, "symbol": symbol,
+                "company_name": record.get("company_name", ""), "currency": "INR" if market == "india" else "USD",
+                "status": "REPLAY_REFERENCE", "rating": record.get("rating") or record.get("signal"),
+                "score": number(record.get("score")), "captured_at": None, "reference_close": previous,
+                "predicted_pct": move, "predicted_close": forecast, "actual_close": actual,
+                "actual_close_change_pct": number(record.get("actual_1d_pct")), "price_error": error,
+                "absolute_error_pct": round(abs(error) / actual * 100, 4) if error is not None else None,
+                "top_headline": record.get("headline") or record.get("title", ""),
+                "filter_note": "Historical replay; original pre-market capture unverified.",
+                "quality_reason": "reference_only",
+            })
+    return sorted(rows, key=lambda r: (r["market"], -(r.get("score") or 0), r["symbol"]))
+
+
 def write_previous_session_report(predictions_path, outcomes_path, output_path, now):
-    rows = previous_session_rows(read_jsonl(predictions_path), read_jsonl(outcomes_path), now)
+    rows = previous_session_with_references(read_jsonl(predictions_path), read_jsonl(outcomes_path), now,
+                                            Path(predictions_path).parent)
     path = Path(output_path)
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w", encoding="utf-8", newline="") as stream:
-        writer = csv.DictWriter(stream, fieldnames=PRICE_COLUMNS)
+        writer = csv.DictWriter(stream, fieldnames=PRICE_COLUMNS, lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
     return rows

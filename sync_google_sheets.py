@@ -7,7 +7,7 @@ from urllib.parse import quote
 
 from stock_core.display_time import format_ist
 from stock_core.forward_validation import read_jsonl
-from stock_core.price_report import PRICE_COLUMNS, previous_session_rows, price_report_rows
+from stock_core.price_report import PRICE_COLUMNS, previous_session_with_references, price_report_rows
 from stock_core.news_evidence import NEWS_COLUMNS, news_link_rows
 
 PREDICTION_COLUMNS = ("id", "market", "date", "symbol", "captured_at", "rules_hash",
@@ -70,7 +70,7 @@ def main():
     predictions = read_jsonl("data/forward_predictions.jsonl")
     outcomes = read_jsonl("data/forward_outcomes.jsonl")
     prices = price_report_rows(predictions, outcomes)
-    previous = previous_session_rows(predictions, outcomes, dt.datetime.now(dt.timezone.utc))
+    previous = previous_session_with_references(predictions, outcomes, dt.datetime.now(dt.timezone.utc))
     news = news_link_rows(predictions)
     tables = {
         names[0]: table("data/forward_predictions.jsonl", PREDICTION_COLUMNS),

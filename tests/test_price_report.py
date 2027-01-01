@@ -4,10 +4,26 @@ import unittest
 from pathlib import Path
 
 from stock_core.forward_validation import capture_rows, session_outcome
-from stock_core.price_report import previous_session_rows, price_report_rows, write_price_report
+from stock_core.price_report import previous_session_rows, previous_session_with_references, price_report_rows, write_price_report
 
 
 class PriceReportTests(unittest.TestCase):
+    def test_replay_reference_is_labeled_and_does_not_replace_captures(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            data = Path(tmp) / "data"
+            data.mkdir()
+            (data / "realtime_30d_test.csv").write_text(
+                "date,symbol,prev_day_close,day0_close,pred_1d_pct,rating\n"
+                "2026-07-03,X,100,103,2,BUY\n2026-07-04,Y,100,104,3,BUY\n", encoding="utf-8")
+            now = dt.datetime(2026, 7, 6, 2, tzinfo=dt.timezone.utc)
+            rows = previous_session_with_references([], [], now, data)
+            self.assertEqual([(r["symbol"], r["status"], r["actual_close"]) for r in rows],
+                             [("X", "REPLAY_REFERENCE", 103)])
+            prediction = {"id": "india:2026-07-03:Z", "market": "india", "date": "2026-07-03",
+                          "symbol": "Z", "quality_status": "valid", "score": 70}
+            rows = previous_session_with_references([prediction], [], now, data)
+            self.assertEqual([r["symbol"] for r in rows], ["Z"])
+
     def test_forecast_then_actual_close(self):
         day = dt.date(2026, 7, 6)
         now = dt.datetime(2026, 7, 6, 13, tzinfo=dt.timezone.utc)

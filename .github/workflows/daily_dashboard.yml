@@ -38,10 +38,32 @@ jobs:
         run: python fetch_top100_watchlists.py
 
       - name: Run Phase 2 scoring (India)
-        run: python phase2_premarket_score.py
+        run: python phase2_premarket_score.py --watchlist data/watchlist_top100.csv
+
+      - name: Archive India recommendations if still pre-market
+        continue-on-error: true
+        run: |
+          if [ "$(python forward_validate.py check-window india)" = "true" ]; then
+            python forward_validate.py capture india --report-dir data
+          else
+            echo "India capture skipped outside the pre-market window."
+          fi
 
       - name: Run Phase 2 scoring (US)
-        run: python us_phase2_premarket_score.py
+        run: python us_phase2_premarket_score.py --watchlist data_us/watchlist_top100.csv
+
+      - name: Archive US recommendations if still pre-market
+        continue-on-error: true
+        run: |
+          if [ "$(python forward_validate.py check-window us)" = "true" ]; then
+            python forward_validate.py capture us --report-dir data_us
+          else
+            echo "US capture skipped outside the pre-market window."
+          fi
+
+      - name: Update completed forward outcomes
+        continue-on-error: true
+        run: python forward_validate.py grade
 
       - name: Grade past picks (60-90+ day forward ledger)
         run: python track_performance.py
@@ -95,15 +117,49 @@ jobs:
       - name: Build tabbed dashboard (docs/index.html)
         run: python tabbed_dashboard_builder.py
 
+      - name: Publish captured ledger safely
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python publish_forward_ledger.py --branch "${GITHUB_REF_NAME}"
+          # These generated files have been published from the latest branch.
+          # Keep them out of the separate daily-data rebase.
+          mapfile -t ledger_paths < <(git ls-files --cached --others --exclude-standard -- \
+            data/forward_predictions.jsonl data/forward_outcomes.jsonl data/capture_health.jsonl \
+            data/forward_price_report.csv data/previous_session_report.csv data/forward_news_links.csv \
+            'data/llm_forward_*.json' docs/forward_validation.json docs/forward_comparison.json docs/model_intelligence.json)
+          if [ "${#ledger_paths[@]}" -gt 0 ]; then
+            git stash push --include-untracked -- "${ledger_paths[@]}"
+          fi
+
       - name: Commit & push updated data and dashboard
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/ data_us/ docs/
+          git add -- data/ data_us/ docs/ ':!data/forward_predictions.jsonl' ':!data/forward_outcomes.jsonl' ':!data/capture_health.jsonl' ':!data/forward_price_report.csv' ':!data/previous_session_report.csv' ':!data/forward_news_links.csv' ':!docs/forward_validation.json' ':!docs/forward_comparison.json' ':!docs/model_intelligence.json'
           if git diff --cached --quiet; then
             echo "No changes to commit."
             exit 0
           fi
           git commit -m "chore: daily India + US dashboard refresh"
-          git pull --rebase --autostash -X theirs origin main
-          git push origin main
+          git pull --rebase --autostash -X theirs origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
+
+      - name: Refresh published previous-session views
+        run: python publish_forward_ledger.py --branch "${GITHUB_REF_NAME}"
+
+      - name: Check out published reports
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          path: published-ledger
+
+      - name: Sync previous-session reports to Google Sheets
+        working-directory: published-ledger
+        env:
+          GOOGLE_SHEETS_SPREADSHEET_ID: ${{ secrets.GOOGLE_SHEETS_SPREADSHEET_ID }}
+          GOOGLE_SHEETS_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SHEETS_SERVICE_ACCOUNT_JSON }}
+        run: python sync_google_sheets.py
+
+      - name: Publish previous-session ledger and dashboard
+        run: python publish_forward_ledger.py --branch "${GITHUB_REF_NAME}"

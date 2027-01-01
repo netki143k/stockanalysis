@@ -44,7 +44,7 @@ from enrichment_helpers import (
 from stock_core.forward_validation import read_jsonl
 from stock_core.intelligence_view import render_intelligence
 from stock_core.model_intelligence import instant, write_intelligence
-from stock_core.price_report import previous_session_rows
+from stock_core.price_report import previous_session_with_references
 
 
 def _count_csv_rows(path: Path) -> int:
@@ -344,9 +344,9 @@ def _build_tab_phase1() -> str:
 
 def _build_tab_previous_session(data_dir: Path = Path("data"), now=None) -> str:
     now = now or dt.datetime.now(dt.timezone.utc)
-    rows = previous_session_rows(
+    rows = previous_session_with_references(
         read_jsonl(data_dir / "forward_predictions.jsonl"),
-        read_jsonl(data_dir / "forward_outcomes.jsonl"), now)
+        read_jsonl(data_dir / "forward_outcomes.jsonl"), now, data_dir)
     if not rows:
         return ('<div class="empty-box">No completed captured sessions yet. '
                 'Run Forward Prediction Validation before the market opens and grade after close.</div>')
@@ -363,7 +363,8 @@ def _build_tab_previous_session(data_dir: Path = Path("data"), now=None) -> str:
             return "—"
 
     parts = ['<div class="subtitle">Latest completed captured session per market. '
-             'Forecasts are compared with the observed closing price.</div>']
+             'REPLAY_REFERENCE rows are historical replays with unverified pre-market timing '
+             'and are excluded from forward accuracy statistics.</div>']
     for market, label in (("india", "India (NSE)"), ("us", "US (NYSE/NASDAQ)")):
         selected = [r for r in rows if r["market"] == market]
         if not selected:
