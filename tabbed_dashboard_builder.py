@@ -251,6 +251,44 @@ def _build_tab_llm_feed(docs: Path) -> str:
     return hdr + '<div class="grid">' + "".join(cards) + "</div>"
 
 
+def _build_tab_daily_top10(docs: Path) -> str:
+    parts = ['<div class="subtitle">Daily full-universe scans. Forecasts are estimates; '
+             'these scans do not establish verified pre-market performance.</div>']
+    for market, label in (("india", "India"), ("us", "US")):
+        payload = _read_json(docs / f"daily_top10_{market}.json")
+        parts.append(f'<h3>{label} Daily Top 10</h3>')
+        if not payload:
+            parts.append('<div class="empty-box">No daily scan published yet.</div>')
+            continue
+        date = html.escape(str(payload.get("date") or "Unavailable"))
+        updated = html.escape(format_ist(payload.get("generated_at") or ""))
+        parts.append(f'<div class="meta">Scan date {date} · {updated} · '
+                     f'{int(payload.get("scanned_stocks") or 0)} stocks scanned · '
+                     f'{int(payload.get("stocks_with_recent_news") or 0)} with recent news</div>')
+        cards = []
+        for row in payload.get("top10", []):
+            symbol = html.escape(str(row.get("symbol") or ""))
+            headline = html.escape(str(row.get("headline") or ""))
+            explanation = html.escape(str(row.get("explanation") or ""))
+            cards.append(f'<div class="card"><strong>#{int(row.get("rank") or 0)} {symbol}</strong>'
+                         f'<div>Score {html.escape(str(row.get("score")))} · '
+                         f'Estimated move {html.escape(str(row.get("predicted_pct")))}%</div>'
+                         f'<div class="meta">Sentiment adjustment '
+                         f'{html.escape(str(row.get("sentiment_adjustment", 0)))} · '
+                         f'{html.escape(str(row.get("category") or ""))} / '
+                         f'{html.escape(str(row.get("sentiment") or ""))}</div>'
+                         f'<div>{headline}</div>{_news_source_link(row.get("url"), row.get("headline"))}'
+                         f'<div class="meta">{explanation}</div></div>')
+        parts.append('<div class="grid">' + "".join(cards) + '</div>' if cards else
+                     '<div class="empty-box">No candidates met the evidence and forecast filters.</div>')
+    feedback = _read_json(docs / "daily_sentiment_rules.json")
+    rules = feedback.get("rules", [])
+    parts.append(f'<h3>Sentiment feedback</h3><div class="meta">'
+                 f'{sum(r.get("status") == "active" for r in rules)} active rules · '
+                 f'{len(rules)} patterns tracked</div>')
+    return "".join(parts)
+
+
 def _phase1_market_block(title: str, folder: Path, universe_csv: str) -> str:
     n_universe = _count_csv_rows(folder / universe_csv)
     rules = _load_rules_list(folder / "learned_rules.json")
@@ -402,6 +440,7 @@ def build_tabbed_index_html(docs: Path = Path("docs")) -> Path:
     now_ist = format_ist()
     tab_rec = _build_tab_recommendations(docs)
     tab_llm = _build_tab_llm_feed(docs)
+    tab_daily_top10 = _build_tab_daily_top10(docs)
     tab_p1 = _build_tab_phase1()
     tab_previous = _build_tab_previous_session()
     tab_intelligence = render_intelligence(write_intelligence())
@@ -478,6 +517,7 @@ def build_tabbed_index_html(docs: Path = Path("docs")) -> Path:
   <nav class="tabs" role="tablist">
     <button class="tab-btn active" data-tab="rec" onclick="showTab('rec')">Stock Recommendations</button>
     <button class="tab-btn" data-tab="llm" onclick="showTab('llm')">LLM News Feed</button>
+    <button class="tab-btn" data-tab="daily" onclick="showTab('daily')">Daily Top 10</button>
     <button class="tab-btn" data-tab="p1" onclick="showTab('p1')">Phase 1 Dashboard</button>
     <button class="tab-btn" data-tab="previous" onclick="showTab('previous')">Previous Session</button>
     <button class="tab-btn" data-tab="intelligence" onclick="showTab('intelligence')">Model Intelligence</button>
@@ -485,6 +525,7 @@ def build_tabbed_index_html(docs: Path = Path("docs")) -> Path:
 
   <section id="tab-rec" class="tab-panel active">{tab_rec}</section>
   <section id="tab-llm" class="tab-panel">{tab_llm}</section>
+  <section id="tab-daily" class="tab-panel">{tab_daily_top10}</section>
   <section id="tab-p1" class="tab-panel">{tab_p1}</section>
   <section id="tab-previous" class="tab-panel">{tab_previous}</section>
   <section id="tab-intelligence" class="tab-panel">{tab_intelligence}</section>

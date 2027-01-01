@@ -23,13 +23,13 @@ import urllib.parse
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
-import feedparser
 import pandas as pd
 import yfinance as yf
 
 from stock_core.market_data import batch_price_snapshots, get_market_regime as _get_market_regime
 from stock_core.market_metrics import compute_atr, compute_rsi
 from stock_core.rating import assign_rating
+from stock_core.rss import read_feed
 from stock_core.stock_analysis import NewsPolicy, analyze_stock
 from vaderSentiment.vaderSentiment import SentimentIntensityAnalyzer
 
@@ -75,7 +75,7 @@ def fetch_overnight_news(company_name: str, hours_back: int = 24, max_items: int
 
     for attempt in range(retries + 1):
         try:
-            feed = feedparser.parse(url)
+            feed = read_feed(url)
             items = []
             for entry in feed.entries[:max_items]:
                 published = None
@@ -119,6 +119,7 @@ def main() -> None:
     parser.add_argument("--hours", type=int, default=24)
     parser.add_argument("--sleep", type=float, default=0.05)
     parser.add_argument("--workers", type=int, default=6)
+    parser.add_argument("--news-limit", type=int, default=12, help="Maximum RSS articles per stock")
     parser.add_argument("--out-dir", default="data")
     args = parser.parse_args()
 
@@ -143,7 +144,8 @@ def main() -> None:
     analyzer = SentimentIntensityAnalyzer()
 
     def _fetch(row_dict: Dict) -> Tuple[Dict, List[Dict]]:
-        arts = fetch_overnight_news(str(row_dict["company_name"]), hours_back=args.hours)
+        arts = fetch_overnight_news(str(row_dict["company_name"]), hours_back=args.hours,
+                                    max_items=max(1, args.news_limit))
         if args.sleep > 0:
             time.sleep(args.sleep)
         return row_dict, arts

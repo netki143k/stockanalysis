@@ -59,6 +59,14 @@ def get_market_regime(index_sym: str, vix_sym: str) -> Dict:
 
 
 def batch_price_snapshots(symbols: List[str]) -> Dict[str, Dict[str, Optional[float]]]:
+    """Bound provider requests when scoring a full market universe."""
+    snapshots = {}
+    for offset in range(0, len(symbols), 100):
+        snapshots.update(_batch_price_snapshots(symbols[offset:offset + 100]))
+    return snapshots
+
+
+def _batch_price_snapshots(symbols: List[str]) -> Dict[str, Dict[str, Optional[float]]]:
     empty = {
         "last_close": None, "vol_ratio": None, "ret_5d_pct": None,
         "ema20": None, "dma50": None, "rsi14": None, "atr14": None,
@@ -74,6 +82,11 @@ def batch_price_snapshots(symbols: List[str]) -> Dict[str, Dict[str, Optional[fl
         return snaps
 
     single = len(symbols) == 1
+    if single and isinstance(raw.columns, pd.MultiIndex):
+        for level in range(raw.columns.nlevels):
+            if "Close" in raw.columns.get_level_values(level):
+                raw.columns = raw.columns.get_level_values(level)
+                break
     for sym in symbols:
         try:
             df = raw if single else raw[sym]

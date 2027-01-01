@@ -40,7 +40,9 @@ def main():
              "StockAnalysis_Comparisons", "StockAnalysis_PriceReport", "StockAnalysis_PreviousSession",
              "StockAnalysis_NewsLinks", "StockAnalysis_WeeklyAccuracy", "StockAnalysis_Confidence",
              "StockAnalysis_Regimes", "StockAnalysis_RuleTracker", "StockAnalysis_AIComparison",
-             "StockAnalysis_DataHealth", "StockAnalysis_Signals", "StockAnalysis_ForwardRules")
+             "StockAnalysis_DataHealth", "StockAnalysis_Signals", "StockAnalysis_ForwardRules",
+             "StockAnalysis_DailyTop10India", "StockAnalysis_DailyTop10US", "StockAnalysis_DailyTop10History",
+             "StockAnalysis_SentimentOutcomes", "StockAnalysis_SentimentRules")
     requests = [{"addSheet": {"properties": {"title": name}}} for name in names if name not in tabs]
     if requests:
         response = session.post(base + ":batchUpdate", json={"requests": requests}, timeout=60)
@@ -120,9 +122,36 @@ def main():
                                intelligence.get("signals", []))
     tables[names[14]] = records(("market", "pattern", "signals", "sessions", "win_rate_pct", "avg_net_pct",
                                 "avg_excess_pct"), intelligence.get("forward_rules", []))
+    daily_columns = ("date", "market", "rank", "symbol", "company_name", "rating", "score", "currency",
+                     "reference_close", "predicted_pct", "predicted_close", "headline", "url", "published_at",
+                     "explanation", "generated_at", "validation", "category", "sentiment", "base_score",
+                     "sentiment_adjustment")
+
+    def daily_rows(payload):
+        return [{**row, **{k: payload.get(k) for k in ("date", "market", "generated_at", "validation")}}
+                for row in payload.get("top10", []) if isinstance(row, dict)]
+
+    for index, market in ((15, "india"), (16, "us")):
+        path = Path(f"docs/daily_top10_{market}.json")
+        payload = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+        tables[names[index]] = records(daily_columns, daily_rows(payload))
+    history = []
+    for path in sorted(Path("data").glob("daily_top10_*.json"), reverse=True):
+        history.extend(daily_rows(json.loads(path.read_text(encoding="utf-8"))))
+    tables[names[17]] = records(daily_columns, history)
+    feedback_rows = [{**r, "patterns_json": json.dumps(r.get("patterns", []), ensure_ascii=False)}
+                     for r in read_jsonl("data/daily_sentiment_outcomes.jsonl")]
+    tables[names[18]] = records(("market", "date", "symbol", "category", "sentiment", "url", "reference_close",
+                                 "actual_close", "predicted_pct", "actual_pct", "benchmark_pct", "excess_net_pct",
+                                 "generated_at", "graded_at", "patterns_json"), feedback_rows)
+    sentiment_path = Path("docs/daily_sentiment_rules.json")
+    sentiment_rules = json.loads(sentiment_path.read_text(encoding="utf-8")) if sentiment_path.exists() else {}
+    tables[names[19]] = records(("market", "category", "sentiment", "samples", "sessions", "train_sessions",
+                                 "holdout_sessions", "train_excess_pct", "holdout_excess_pct",
+                                 "score_adjustment", "status"), sentiment_rules.get("rules", []))
     # Convert timestamps only at the presentation boundary. The ledgers retain
     # their timezone-aware originals for grading and deduplication.
-    timestamp_columns = {"captured_at", "graded_at", "published_at"}
+    timestamp_columns = {"captured_at", "graded_at", "published_at", "generated_at"}
     for values in tables.values():
         for index, column in enumerate(values[0]):
             if column in timestamp_columns:
