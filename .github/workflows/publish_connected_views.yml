@@ -60,7 +60,15 @@ jobs:
         with:
           ref: ${{ github.event.repository.default_branch }}
       - name: Prepare GitHub Pages
+        id: pages_config
         uses: actions/configure-pages@v5
+      - name: Explain Pages configuration failure
+        if: ${{ failure() && steps.pages_config.outcome == 'failure' }}
+        env:
+          REPOSITORY: ${{ github.repository }}
+        run: |
+          echo "::error::GitHub Pages could not be read. A repository administrator must enable Pages under Settings → Pages → Build and deployment → Source → GitHub Actions."
+          echo "Open https://github.com/$REPOSITORY/settings/pages, save the GitHub Actions source, then rerun this workflow." >> "$GITHUB_STEP_SUMMARY"
       - name: Upload dashboard for GitHub Pages
         uses: actions/upload-pages-artifact@v3
         with:

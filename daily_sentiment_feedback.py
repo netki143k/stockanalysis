@@ -26,6 +26,8 @@ def grade():
         if now.date() < day:
             continue
         for pick in payload.get("top10", []):
+            if pick.get("selection_type", "qualified_buy") != "qualified_buy":
+                continue
             if f"{market}:{day}:{pick['symbol']}" not in existing:
                 pending.append((payload, pick, day))
     results = []

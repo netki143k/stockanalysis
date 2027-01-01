@@ -1,6 +1,18 @@
 name: Daily Full-Universe Top 10
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/daily_universe_top10.yml"
+      - "daily_market_top10.py"
+      - "phase2_premarket_score.py"
+      - "us_phase2_premarket_score.py"
+      - "stock_core/daily_sentiment.py"
+      - "stock_core/stock_analysis.py"
+      - "stock_core/market_data.py"
+      - "stock_core/rating.py"
+      - "stock_core/rss.py"
   schedule:
     - cron: "30 2 * * *"   # 08:00 IST
     - cron: "30 12 * * *"  # 08:30 EDT / 07:30 EST
@@ -26,7 +38,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        market: ${{ fromJSON(github.event_name == 'workflow_run' && '["india","us"]' || github.event_name == 'workflow_dispatch' && (inputs.market == 'both' && '["india","us"]' || inputs.market == 'india' && '["india"]' || '["us"]') || (github.event.schedule == '30 2 * * *' && '["india"]' || '["us"]')) }}
+        market: ${{ fromJSON((github.event_name == 'workflow_run' || github.event_name == 'push') && '["india","us"]' || github.event_name == 'workflow_dispatch' && (inputs.market == 'both' && '["india","us"]' || inputs.market == 'india' && '["india"]' || '["us"]') || (github.event.schedule == '30 2 * * *' && '["india"]' || '["us"]')) }}
     concurrency:
       group: daily-universe-top10-${{ matrix.market }}
       cancel-in-progress: false

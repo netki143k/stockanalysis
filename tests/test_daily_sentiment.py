@@ -24,6 +24,7 @@ class SentimentFeedbackTests(unittest.TestCase):
         self.assertIsNone(grade_pick(payload, pick, prices, benchmark, NOW - dt.timedelta(days=1)))
         result = grade_pick(payload, pick, prices, benchmark, NOW)
         self.assertEqual(result["actual_pct"], 4)
+        self.assertIsNone(grade_pick(payload, {**pick, "selection_type": "watchlist"}, prices, benchmark, NOW))
         self.assertEqual(result["excess_net_pct"], 2.8)
         self.assertEqual(len(result["patterns"]), 2)
         self.assertFalse(eligible_capture({**payload, "generated_at": "2026-12-28T05:00:00Z"}))

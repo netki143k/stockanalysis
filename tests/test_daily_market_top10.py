@@ -44,7 +44,16 @@ class DailyTop10Tests(unittest.TestCase):
                 candidate("PRICE", last_close_inr=None), candidate("MOVE", expected_move_pct=0),
                 candidate("QUALITY", data_quality="Price unavailable"), candidate("OK")]
         result = rank_market(rows, "india", NOW)
-        self.assertEqual([r["symbol"] for r in result["top10"]], ["OK"])
+        self.assertEqual([r["symbol"] for r in result["top10"]], ["OK", "NEG", "MOVE"])
+        self.assertEqual(result["top10"][1]["selection_type"], "watchlist")
+        self.assertIsNone(result["top10"][2]["predicted_pct"])
+        self.assertEqual(result["top10"][2]["selection_type"], "watchlist")
+
+    def test_watchlist_does_not_displace_qualified_buys(self):
+        rows = [candidate("WATCH", 99, rating="HOLD"), candidate("BUY", 70)]
+        result = rank_market(rows, "us", NOW)
+        self.assertEqual([r["symbol"] for r in result["top10"]], ["BUY", "WATCH"])
+        self.assertEqual(result["eligible_stocks"], 1)
 
     def test_report_date_and_dashboard_escaping(self):
         with tempfile.TemporaryDirectory() as tmp:

@@ -3,8 +3,11 @@
 The **Daily Full-Universe Top 10** GitHub Action scans the symbols in
 `data/nse_universe_1000plus.csv` and `data_us/us_universe_1000plus.csv`.
 It searches Google News RSS for each company, scores recent headlines using
-the existing Phase 2 rules and price snapshots, and ranks eligible stocks
-separately for each market.
+the existing Phase 2 rules and price snapshots, and ranks stocks separately
+for each market. Qualified BUYs appear first. If fewer than ten qualify,
+remaining places can be filled with clearly labeled HOLD or research
+watchlist entries with recent linked news and a valid price. A missing
+historical forecast is shown as unavailable.
 
 ## Schedule and outputs
 
@@ -16,8 +19,8 @@ separately for each market.
 - The dashboard has a **Daily Top 10** tab. Google Sheets receives
   `StockAnalysis_DailyTop10India`, `StockAnalysis_DailyTop10US` and
   `StockAnalysis_DailyTop10History`.
-- Each pick includes a source link, score, reference price, estimated
-  percentage move and estimated price. The Action also uploads the full
+- Each pick includes a source link, score, reference price and, when
+  available, an estimated percentage move and price. The Action also uploads the full
   scoring CSV, including collected news evidence, as a seven-day artifact.
 - Dated Top 10 snapshots are retained in `data/daily_top10_*.json`.
 
@@ -34,7 +37,7 @@ The scan covers the configured universes, and RSS returns at most 100 search
 results per stock. Only news from the preceding 24 hours with a link and
 timestamp can qualify. It does not cover every listed stock or every article.
 Unavailable prices, negative vetoes and insufficient evidence can leave fewer
-than ten picks. If no recent linked news is found, the run fails before
+than ten picks. Watchlist entries do not train sentiment feedback. If no recent linked news is found, the run fails before
 publishing an empty replacement.
 
 The move estimate comes from historical Phase 2 rules, and the estimated price

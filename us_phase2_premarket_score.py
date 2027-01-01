@@ -31,7 +31,7 @@ import yfinance as yf
 from stock_core.market_data import batch_price_snapshots, get_market_regime as _get_market_regime
 from stock_core.market_metrics import compute_atr, compute_rsi
 from stock_core.rating import assign_rating
-from stock_core.rss import read_feed
+from stock_core.rss import feed_stats, read_feed
 from stock_core.stock_analysis import NewsPolicy, analyze_stock
 from vaderSentiment.vaderSentiment import SentimentIntensityAnalyzer
 
@@ -153,6 +153,7 @@ def main() -> None:
     rows_list = watchlist.to_dict(orient="records")
     with concurrent.futures.ThreadPoolExecutor(max_workers=max(1, args.workers)) as pool:
         fetched = list(pool.map(_fetch, rows_list))
+    print(f"News feed requests: {feed_stats()}")
 
     results = []
     policy = NewsPolicy(

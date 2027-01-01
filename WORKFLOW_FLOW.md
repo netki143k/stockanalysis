@@ -24,7 +24,10 @@ The Google Sheets test remains a manual utility.
 ## One-time GitHub configuration
 
 - In **Settings → Pages → Build and deployment**, select **GitHub Actions**
-  as the source to use the explicit Pages deployment.
+  as the source to use the explicit Pages deployment. If Pages has not been
+  enabled, configure-pages returns 404. Save the setting and rerun
+  **Publish Connected Dashboard and Sheets**. The default Actions token cannot
+  enable a new Pages site automatically.
 - Allow Actions to write repository contents and deploy Pages. Branch
   protection must permit the automation's generated-data commits.
 - Keep `GOOGLE_SHEETS_SPREADSHEET_ID` and

@@ -42,36 +42,44 @@ def rank_market(records, market, now, limit=10, adjustments=None):
         move = number(row.get("expected_move_pct"))
         positive = [e for e in evidence if e.get("sentiment_label") == "POSITIVE" and not e.get("veto")]
         reasons = []
-        if not positive:
-            reasons.append("no_recent_positive_linked_news")
+        if not evidence:
+            reasons.append("no_recent_linked_news")
         if any(e.get("veto") for e in evidence):
             reasons.append("news_veto")
         if row.get("data_quality") != "OK":
             reasons.append("data_quality")
-        if str(row.get("rating", "")).upper() not in ("BUY", "STRONG BUY"):
-            reasons.append("rating_below_buy")
-        if score is None or price is None or price <= 0 or move is None or move <= 0:
-            reasons.append("missing_or_nonpositive_forecast")
+        rating = str(row.get("rating", "")).upper()
+        if rating not in ("BUY", "STRONG BUY", "HOLD"):
+            reasons.append("rating_avoid_or_unknown")
+        if score is None or price is None or price <= 0:
+            reasons.append("missing_score_or_price")
         if reasons:
             rejected.update(reasons)
             continue
-        article = max(positive, key=lambda e: number(e.get("context_sentiment")) or 0)
+        qualified = bool(positive and rating in ("BUY", "STRONG BUY") and move is not None and move > 0)
+        article = max(positive or evidence, key=lambda e: number(e.get("context_sentiment")) or 0)
+        has_forecast = move is not None and (move != 0 or (number(row.get("matched_rules")) or 0) > 0)
         keys = {pattern_key(e.get("category"), e.get("sentiment_label")) for e in evidence} - {None}
         adjustment = round(sum((adjustments or {}).get(key, 0.0) for key in keys) / len(keys), 2) if keys else 0.0
         candidates.append({"symbol": symbol, "company_name": row.get("company_name", ""),
                            "sector": row.get("sector", ""), "rating": row["rating"],
+                           "selection_type": "qualified_buy" if qualified else "watchlist",
+                           "forecast_status": "historical_rule" if has_forecast else "unavailable",
                            "base_score": score, "sentiment_adjustment": adjustment,
                            "score": round(max(0, min(100, score + adjustment)), 2),
                            "category": article.get("category"), "sentiment": article.get("sentiment_label"),
-                           "reference_close": price, "predicted_pct": move,
-                           "predicted_close": round(price * (1 + move / 100), 4),
+                           "reference_close": price, "predicted_pct": move if has_forecast else None,
+                           "predicted_close": round(price * (1 + move / 100), 4) if has_forecast else None,
                            "currency": "INR" if market == "india" else "USD",
                            "headline": article.get("title", ""), "url": article["url"],
                            "published_at": article["published_at"], "news_evidence": evidence,
                            "explanation": row.get("score_explanation") or row.get("filter_note", "")})
-    candidates.sort(key=lambda r: (-r["score"], -r["predicted_pct"], r["symbol"]))
+    candidates.sort(key=lambda r: (r["selection_type"] != "qualified_buy", -r["score"],
+                                   -(r["predicted_pct"] or 0), r["symbol"]))
     return {"scanned_stocks": scanned, "stocks_with_recent_news": news_stocks,
-            "eligible_stocks": len(candidates), "rejection_reasons": dict(rejected),
+            "eligible_stocks": sum(r["selection_type"] == "qualified_buy" for r in candidates),
+            "watchlist_stocks": sum(r["selection_type"] == "watchlist" for r in candidates),
+            "rejection_reasons": dict(rejected),
             "top10": [{**row, "rank": rank} for rank, row in enumerate(candidates[:limit], 1)]}
 
 

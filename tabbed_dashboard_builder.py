@@ -269,14 +269,20 @@ def _build_tab_daily_top10(docs: Path) -> str:
         if reasons:
             summary = ", ".join(f"{html.escape(str(k))}: {int(v)}" for k, v in reasons.items())
             parts.append(f'<div class="meta">Filter counts (may overlap) · {summary}</div>')
+        parts.append('<div class="meta">Qualified BUYs appear first. Watchlist entries are for research '
+                     'and do not qualify for sentiment feedback.</div>')
         cards = []
         for row in payload.get("top10", []):
             symbol = html.escape(str(row.get("symbol") or ""))
             headline = html.escape(str(row.get("headline") or ""))
             explanation = html.escape(str(row.get("explanation") or ""))
+            selection = "Qualified BUY" if row.get("selection_type", "qualified_buy") == "qualified_buy" else "Watchlist"
+            move = row.get("predicted_pct")
+            forecast = f"{html.escape(str(move))}%" if isinstance(move, (int, float)) else "Unavailable"
             cards.append(f'<div class="card"><strong>#{int(row.get("rank") or 0)} {symbol}</strong>'
+                         f'<div><strong>{selection}</strong> · {html.escape(str(row.get("rating") or ""))}</div>'
                          f'<div>Score {html.escape(str(row.get("score")))} · '
-                         f'Estimated move {html.escape(str(row.get("predicted_pct")))}%</div>'
+                         f'Estimated move {forecast}</div>'
                          f'<div class="meta">Sentiment adjustment '
                          f'{html.escape(str(row.get("sentiment_adjustment", 0)))} · '
                          f'{html.escape(str(row.get("category") or ""))} / '

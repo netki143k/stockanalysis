@@ -34,7 +34,7 @@ def eligible_capture(payload):
 
 def grade_pick(payload, pick, prices, benchmark, now):
     """Grade only a frozen pre-open pick after its exact session closes."""
-    if not eligible_capture(payload) or now.tzinfo is None:
+    if pick.get("selection_type", "qualified_buy") != "qualified_buy" or not eligible_capture(payload) or now.tzinfo is None:
         return None
     market = payload["market"]
     zone, _, closing, _, _ = MARKETS[market]

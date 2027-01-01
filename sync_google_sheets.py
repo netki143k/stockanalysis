@@ -125,7 +125,7 @@ def main():
     daily_columns = ("date", "market", "rank", "symbol", "company_name", "rating", "score", "currency",
                      "reference_close", "predicted_pct", "predicted_close", "headline", "url", "published_at",
                      "explanation", "generated_at", "validation", "category", "sentiment", "base_score",
-                     "sentiment_adjustment")
+                     "sentiment_adjustment", "selection_type", "forecast_status")
 
     def daily_rows(payload):
         return [{**row, **{k: payload.get(k) for k in ("date", "market", "generated_at", "validation")}}
