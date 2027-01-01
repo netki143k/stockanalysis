@@ -1,11 +1,14 @@
 import datetime as dt
+import json
+import tempfile
 import unittest
+from pathlib import Path
 
 import pandas as pd
 
 from phase1_llm_rule_refiner import _verify_rule_holdout
 from stock_core.intelligence_view import render_intelligence
-from stock_core.model_intelligence import build_intelligence, calibrated_confidence, llm_vs_rules
+from stock_core.model_intelligence import build_intelligence, calibrated_confidence, llm_vs_rules, write_intelligence
 from stock_core.rule_learning import derive_rule_rows
 from stock_core.stock_analysis import NewsPolicy, analyze_stock
 
@@ -13,6 +16,21 @@ UTC = dt.timezone.utc
 
 
 class IntelligenceTests(unittest.TestCase):
+    def test_historical_rules_populate_without_forward_captures(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "data").mkdir()
+            (root / "data/learned_rules.json").write_text(json.dumps({
+                "total_events": 12, "rules": [{"category": "<Earnings>", "sentiment_bucket": "Positive",
+                                               "samples": 6, "avg_1d_pct": 1.2}]}), encoding="utf-8")
+            data = write_intelligence(root)
+            self.assertEqual(data["historical_rules"]["india"]["total_rules"], 1)
+            self.assertEqual(data["markets"]["india"]["health"]["captured"], 0)
+            page = render_intelligence(data)
+            self.assertIn("&lt;Earnings&gt;", page)
+            self.assertIn("Waiting for forward captures", page)
+            self.assertIn("Historical training rules", page)
+
     def test_confidence_uses_only_prior_grades_and_requires_sessions(self):
         now = dt.datetime(2026, 7, 20, tzinfo=UTC)
         rows = [{"market": "us", "score": 75, "net_pct": 1 if i % 2 else -1,

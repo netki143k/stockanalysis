@@ -217,6 +217,34 @@ def write_intelligence(root=Path(".")):
     result = build_intelligence(read_jsonl(root / "data/forward_predictions.jsonl"),
                                 read_jsonl(root / "data/forward_outcomes.jsonl"), archives, reviews,
                                 capture_health=read_jsonl(root / "data/capture_health.jsonl"))
+    # Historical training statistics are useful even before the forward ledger
+    # has any valid captures. Keep them separate from forward performance.
+    result["historical_rules"] = {}
+    for market, folder in (("india", "data"), ("us", "data_us")):
+        path = root / folder / "learned_rules.json"
+        try:
+            book = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+        except (ValueError, OSError):
+            book = {}
+        rules = [r for r in book.get("rules", []) if isinstance(r, dict)]
+        result["historical_rules"][market] = {
+            "generated_at": book.get("generated_at"), "total_rules": len(rules),
+            "total_events": book.get("total_events"), "total_companies": book.get("total_companies"),
+            "rules": sorted(rules, key=lambda r: (-(number(r.get("samples")) or 0),
+                                                  str(r.get("category", "")),
+                                                  str(r.get("sentiment_bucket", "")))),
+        }
+    feedback_path = root / "docs/daily_sentiment_rules.json"
+    try:
+        feedback_rules = json.loads(feedback_path.read_text(encoding="utf-8")).get("rules", []) if feedback_path.exists() else []
+    except (ValueError, OSError):
+        feedback_rules = []
+    feedback_outcomes = read_jsonl(root / "data/daily_sentiment_outcomes.jsonl")
+    result["daily_sentiment"] = {
+        "rules": feedback_rules,
+        "outcomes": sorted(feedback_outcomes, key=lambda r: (r.get("date", ""), r.get("id", "")), reverse=True)[:100],
+        "total_outcomes": len(feedback_outcomes),
+    }
     path = root / "docs/model_intelligence.json"
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(result, indent=2, allow_nan=False), encoding="utf-8")

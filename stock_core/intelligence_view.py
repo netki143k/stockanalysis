@@ -35,6 +35,9 @@ def render_intelligence(data):
                      f'<p>Exclusions · {text(health.get("exclusion_reasons") or "None recorded")}</p>'
                      f'<p><strong>Drift</strong> · {status} · Recent win-rate change '
                      f'{text(drift.get("recent_minus_baseline_win_pp"))} percentage points</p>')
+        if not health.get("captured"):
+            parts.append('<p><strong>Waiting for forward captures.</strong> Run Forward Prediction Validation '
+                         'during the market’s pre-open window. Historical training results appear below.</p>')
         parts.append("<h3>Weekly accuracy</h3>" + table(
             ["Week starting", "Signals", "Sessions", "Win rate", "Net return", "Excess", "MAE"],
             [[r["week_start"], r["signals"], r["sessions"], pct(r["win_rate_pct"]), pct(r["avg_net_pct"]),
@@ -48,6 +51,16 @@ def render_intelligence(data):
             ["Score band", "Signals", "Sessions", "Estimated confidence", "Observed wins", "Brier"],
             [[r["score_band"], r["signals"], r["sessions"], pct(r["mean_confidence_pct"]),
               pct(r["win_rate_pct"]), r["brier"]] for r in m.get("calibration", [])]))
+        historical = data.get("historical_rules", {}).get(market, {})
+        parts.append('<h3>Historical training rules</h3><p>These are Phase 1 training results, '
+                     'not verified forward performance. Average returns are historical one-day moves.</p>')
+        if historical:
+            parts.append(f'<p>{text(historical.get("total_rules"))} rules · '
+                         f'{text(historical.get("total_events"))} training events · '
+                         f'Updated {text(format_ist(historical.get("generated_at") or ""))}</p>')
+        parts.append(table(["News category", "Sentiment", "Samples", "Win rate", "Avg 1-day", "Avg excess"],
+            [[r.get("category"), r.get("sentiment_bucket"), r.get("samples"), pct(r.get("win_rate_pct")),
+              pct(r.get("avg_1d_pct")), pct(r.get("avg_abn_1d_pct"))] for r in historical.get("rules", [])]))
         parts.append("</div>")
     parts.append('<div class="panel"><h2>Latest captured signals</h2><p>Confidence is the historical '
                  'frequency of positive net returns in the score band. It requires 20 signals '
@@ -70,6 +83,19 @@ def render_intelligence(data):
         ["Market", "Rule", "Signals", "Sessions", "Win rate", "Net", "Excess"],
         [[r["market"], r["pattern"], r["signals"], r["sessions"], pct(r["win_rate_pct"]),
           pct(r["avg_net_pct"]), pct(r["avg_excess_pct"])] for r in data.get("forward_rules", [])]) + "</div>")
+    feedback = data.get("daily_sentiment", {})
+    parts.append('<div class="panel"><h2>Daily sentiment feedback</h2><p>'
+                 f'{text(feedback.get("total_outcomes", 0))} graded Top 10 picks. '
+                 'Rules need five sessions and a two-session holdout before activation.</p>' + table(
+        ["Market", "Category", "Sentiment", "Samples", "Sessions", "Training excess", "Holdout excess", "Adjustment", "Status"],
+        [[r.get("market"), r.get("category"), r.get("sentiment"), r.get("samples"), r.get("sessions"),
+          pct(r.get("train_excess_pct")), pct(r.get("holdout_excess_pct")), r.get("score_adjustment"),
+          r.get("status")] for r in feedback.get("rules", [])]) + "</div>")
+    parts.append('<div class="panel"><h2>Recent daily sentiment outcomes</h2>' + table(
+        ["Date", "Market", "Stock", "Category", "Sentiment", "Predicted", "Actual", "Net excess"],
+        [[r.get("date"), r.get("market"), r.get("symbol"), r.get("category"), r.get("sentiment"),
+          pct(r.get("predicted_pct")), pct(r.get("actual_pct")), pct(r.get("excess_net_pct"))]
+         for r in feedback.get("outcomes", [])]) + "</div>")
     history = data.get("history", [])
     points = [r for r in history if isinstance(r.get("predicted_pct"), (int, float))
               and isinstance(r.get("actual_pct"), (int, float))]
