@@ -28,6 +28,7 @@ from typing import Dict, List, Optional, Tuple
 
 import pandas as pd
 import yfinance as yf
+from stock_core.candidate_snapshot import write_candidate_snapshot
 
 IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
 
@@ -604,6 +605,7 @@ def main() -> None:
     holdings = load_holdings_symbols()
     tasks: List[Tuple[str, str, Dict, Dict[str, str], str]] = []
     report_rows_by_sym: Dict[str, Dict] = {}
+    report_dates = {}
 
     for mkt, folder, sigs, reg in [
         ("India", Path("data"), india_sec_sigs, india_regime),
@@ -612,6 +614,7 @@ def main() -> None:
         rpt = find_latest_report(folder)
         if not rpt or not rpt.exists():
             continue
+        report_dates[mkt.lower()] = rpt.stem.removeprefix("premarket_report_")
         df = pd.read_csv(rpt)
         if "score" in df.columns:
             df = df.sort_values("score", ascending=False)
@@ -626,6 +629,8 @@ def main() -> None:
             if sym.upper() in selected:
                 tasks.append((sym, mkt, rdict, sigs, reg))
 
+    if not tasks:
+        raise RuntimeError("No scoring reports available for candidate enrichment.")
     print(f"Enriching {len(tasks)} stocks across India & US (top {args.top}/market + holdings)...")
     enriched: Dict[str, Dict] = {}
     with ThreadPoolExecutor(max_workers=args.workers) as pool:
@@ -647,6 +652,7 @@ def main() -> None:
         "stocks": enriched,
     }
     (docs_dir / "stock_enrichment.json").write_text(json.dumps(enrichment_payload, indent=2), encoding="utf-8")
+    write_candidate_snapshot(docs_dir, enrichment_payload, report_dates)
 
     alerts_payload = build_watchlist_alerts(holdings, report_rows_by_sym, enriched)
     (docs_dir / "watchlist_alerts.json").write_text(json.dumps(alerts_payload, indent=2), encoding="utf-8")

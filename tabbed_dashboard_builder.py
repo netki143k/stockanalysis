@@ -151,8 +151,11 @@ def _build_tab_recommendations(docs: Path) -> str:
         )
 
     if enr:
-        parts.append(_render_simple_cards("India Picks — Strong Buy / Buy / Hold / Avoid", enr.get("india") or [], "INR"))
-        parts.append(_render_simple_cards("US Picks — Strong Buy / Buy / Hold / Avoid", enr.get("us") or [], "USD"))
+        dates = enr.get("source_report_dates") or {}
+        for market, label, currency in (("india", "India", "INR"), ("us", "US", "USD")):
+            date = html.escape(str(dates.get(market) or "Unavailable"))
+            parts.append(f'<div class="meta">{label} scoring report date · {date}</div>')
+            parts.append(_render_simple_cards(f"{label} Picks — Strong Buy / Buy / Hold / Avoid", enr.get(market) or [], currency))
     else:
         parts.append(
             '<div class="empty-box">No enriched recommendations found yet. Run '

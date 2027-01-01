@@ -71,32 +71,6 @@ jobs:
       - name: Enrich top candidates, sector heatmap & holdings alerts
         run: python enrich_fundamentals_and_sectors.py
 
-      - name: Normalize canonical docs/enriched_candidates.json
-        run: |
-          python - << 'EOF'
-          import json
-          from pathlib import Path
-          docs = Path("docs")
-          ec, se = docs / "enriched_candidates.json", docs / "stock_enrichment.json"
-          if se.exists() and not ec.exists():
-              raw = json.loads(se.read_text(encoding="utf-8"))
-              src = raw.get("stocks", raw.get("items", raw)) if isinstance(raw, dict) else raw
-              if isinstance(src, dict) and ("india" in src or "us" in src):
-                  out = src
-              else:
-                  vals = list(src.values()) if isinstance(src, dict) else (src if isinstance(src, list) else [])
-                  out = {"india": [], "us": []}
-                  for x in vals:
-                      if not isinstance(x, dict):
-                          continue
-                      sym = str(x.get("symbol", x.get("ticker", "")))
-                      mkt = str(x.get("market", "")).lower()
-                      bucket = "india" if ("india" in mkt or sym.upper().endswith((".NS", ".BO"))) else "us"
-                      out[bucket].append({**x, "symbol": sym})
-              ec.write_text(json.dumps(out, indent=2), encoding="utf-8")
-              print("Canonicalized enriched_candidates.json")
-          EOF
-
       - name: Verify official earnings filings (SEC EDGAR + NSE)
         continue-on-error: true
         run: python official_earnings_check.py
