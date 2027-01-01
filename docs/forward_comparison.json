@@ -1,0 +1,68 @@
+{
+  "top_k": 10,
+  "markets": {
+    "india": {
+      "champion": {
+        "sessions": 0,
+        "avg_net_pct": null,
+        "avg_excess_pct": null,
+        "excess_vs_champion_pct": null,
+        "paired_95pct_interval": null
+      },
+      "momentum": {
+        "sessions": 0,
+        "avg_net_pct": null,
+        "avg_excess_pct": null,
+        "excess_vs_champion_pct": null,
+        "paired_95pct_interval": null
+      },
+      "sentiment": {
+        "sessions": 0,
+        "avg_net_pct": null,
+        "avg_excess_pct": null,
+        "excess_vs_champion_pct": null,
+        "paired_95pct_interval": null
+      },
+      "random": {
+        "sessions": 0,
+        "avg_net_pct": null,
+        "avg_excess_pct": null,
+        "excess_vs_champion_pct": null,
+        "paired_95pct_interval": null
+      }
+    },
+    "us": {
+      "champion": {
+        "sessions": 0,
+        "avg_net_pct": null,
+        "avg_excess_pct": null,
+        "excess_vs_champion_pct": null,
+        "paired_95pct_interval": null
+      },
+      "momentum": {
+        "sessions": 0,
+        "avg_net_pct": null,
+        "avg_excess_pct": null,
+        "excess_vs_champion_pct": null,
+        "paired_95pct_interval": null
+      },
+      "sentiment": {
+        "sessions": 0,
+        "avg_net_pct": null,
+        "avg_excess_pct": null,
+        "excess_vs_champion_pct": null,
+        "paired_95pct_interval": null
+      },
+      "random": {
+        "sessions": 0,
+        "avg_net_pct": null,
+        "avg_excess_pct": null,
+        "excess_vs_champion_pct": null,
+        "paired_95pct_interval": null
+      }
+    }
+  },
+  "daily": [],
+  "note": "Only complete common-universe sessions are compared. No automatic promotion.",
+  "updated_utc": "2027-01-01T08:14:36.731080+00:00"
+}
