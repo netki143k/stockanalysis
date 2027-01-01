@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2027-01-01T10:49:01.271172+00:00",
+  "updated_utc": "2027-01-01T20:12:27.073898+00:00",
   "markets": {
     "india": {
       "weekly": [],
@@ -50,7 +50,12 @@
         "stale_news": 0,
         "missing_news_time": 0,
         "exclusion_reasons": {},
-        "last_capture": null,
+        "last_capture": {
+          "id": "us:53193182936:1",
+          "market": "us",
+          "recorded_at": "2027-01-01T20:12:26.429248+00:00",
+          "status": "skipped_window"
+        },
         "pending": 0
       },
       "drift": {
