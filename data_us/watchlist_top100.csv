@@ -11,10 +11,10 @@ TSLA,"Tesla, Inc.",Consumer Discretionary
 BRK-B,Berkshire Hathaway,Financials
 LLY,Lilly (Eli),Health Care
 WMT,Walmart,Consumer Staples
-MU,Micron Technology,Information Technology
-V,Visa Inc.,Financials
 JPM,JPMorgan Chase,Financials
+V,Visa Inc.,Financials
 AMD,Advanced Micro Devices,Information Technology
+MU,Micron Technology,Information Technology
 XOM,ExxonMobil,Energy
 JNJ,Johnson & Johnson,Health Care
 MA,Mastercard,Financials
@@ -24,78 +24,78 @@ PLTR,Palantir Technologies,Information Technology
 COST,Costco,Consumer Staples
 PANW,Palo Alto Networks,Information Technology
 CVX,Chevron Corporation,Energy
-PG,Procter & Gamble,Consumer Staples
 KO,Coca-Cola Company (The),Consumer Staples
-ORCL,Oracle Corporation,Information Technology
+PG,Procter & Gamble,Consumer Staples
 GE,GE Aerospace,Industrials
+ORCL,Oracle Corporation,Information Technology
 MRK,Merck & Co.,Health Care
-HD,Home Depot (The),Consumer Discretionary
 BAC,Bank of America,Financials
+HD,Home Depot (The),Consumer Discretionary
 UNH,UnitedHealth Group,Health Care
 INTC,Intel,Information Technology
 ANET,Arista Networks,Information Technology
 PM,Philip Morris International,Consumer Staples
 RTX,RTX Corporation,Industrials
-TMO,Thermo Fisher Scientific,Health Care
-CAT,Caterpillar Inc.,Industrials
-NFLX,Netflix,Communication Services
-IBM,IBM,Information Technology
-TXN,Texas Instruments,Information Technology
 CRWD,CrowdStrike,Information Technology
+TMO,Thermo Fisher Scientific,Health Care
+IBM,IBM,Information Technology
+CAT,Caterpillar Inc.,Industrials
+TXN,Texas Instruments,Information Technology
+NFLX,Netflix,Communication Services
 MS,Morgan Stanley,Financials
 AMGN,Amgen,Health Care
 WFC,Wells Fargo,Financials
 GS,Goldman Sachs,Financials
-AMAT,Applied Materials,Information Technology
 LIN,Linde plc,Materials
 DIS,Walt Disney Company (The),Communication Services
+AMAT,Applied Materials,Information Technology
 DELL,Dell Technologies,Information Technology
 LRCX,Lam Research,Information Technology
-GEV,GE Vernova,Industrials
 VZ,Verizon,Communication Services
-AXP,American Express,Financials
-GILD,Gilead Sciences,Health Care
+GEV,GE Vernova,Industrials
 MCD,McDonald's,Consumer Discretionary
+GILD,Gilead Sciences,Health Care
+AXP,American Express,Financials
+ABT,Abbott Laboratories,Health Care
+PEP,PepsiCo,Consumer Staples
 WELL,Welltower,Real Estate
 APH,Amphenol,Information Technology
-PEP,PepsiCo,Consumer Staples
-ABT,Abbott Laboratories,Health Care
 C,Citigroup,Financials
 TMUS,T-Mobile US,Communication Services
 KLAC,KLA Corporation,Information Technology
-QCOM,Qualcomm,Information Technology
-BLK,BlackRock,Financials
 NEE,NextEra Energy,Utilities
-ADI,Analog Devices,Information Technology
-DE,Deere & Company,Industrials
 UNP,Union Pacific Corporation,Industrials
+BLK,BlackRock,Financials
+QCOM,Qualcomm,Information Technology
+ADI,Analog Devices,Information Technology
 DHR,Danaher Corporation,Health Care
+DE,Deere & Company,Industrials
+COP,ConocoPhillips,Energy
+T,AT&T,Communication Services
 APP,AppLovin,Communication Services
 SCHW,Charles Schwab Corporation,Financials
-T,AT&T,Communication Services
-COP,ConocoPhillips,Energy
+FTNT,Fortinet,Information Technology
 TJX,TJX Companies,Consumer Discretionary
 PFE,Pfizer,Health Care
 ISRG,Intuitive Surgical,Health Care
-FTNT,Fortinet,Information Technology
-MRVL,Marvell Technology,Information Technology
 LMT,Lockheed Martin,Industrials
+MRVL,Marvell Technology,Information Technology
 CB,Chubb Limited,Financials
+ACN,Accenture,Information Technology
 STX,Seagate Technology,Information Technology
 SPGI,S&P Global,Financials
-WDC,Western Digital,Information Technology
-ACN,Accenture,Information Technology
-VRTX,Vertex Pharmaceuticals,Health Care
 PGR,Progressive Corporation,Financials
-ETN,Eaton Corporation,Industrials
+VRTX,Vertex Pharmaceuticals,Health Care
+WDC,Western Digital,Information Technology
 MO,Altria,Consumer Staples
-BA,Boeing,Industrials
-PLD,Prologis,Real Estate
 MCK,McKesson,Health Care
-UBER,Uber,Industrials
+ETN,Eaton Corporation,Industrials
+BA,Boeing,Industrials
 ADP,Automatic Data Processing,Industrials
+PLD,Prologis,Real Estate
 CRM,Salesforce,Information Technology
-LOW,Lowe's,Consumer Discretionary
 SBUX,Starbucks,Consumer Discretionary
+LOW,Lowe's,Consumer Discretionary
+UBER,Uber,Industrials
 PH,Parker Hannifin,Industrials
-MDT,Medtronic,Health Care
+CME,CME Group,Financials

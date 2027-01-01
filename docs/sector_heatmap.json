@@ -1,161 +1,161 @@
 {
-  "date": "2026-12-27",
-  "updated_utc": "2026-12-27 04:36 UTC",
+  "date": "2027-01-01",
+  "updated_utc": "2027-01-01 08:13 UTC",
   "india": {
     "benchmark": "^NSEI",
-    "bench_1w_pct": -1.48,
-    "bench_1m_pct": -2.09,
+    "bench_1w_pct": -0.01,
+    "bench_1m_pct": -1.52,
     "sectors": [
       {
         "sector": "Pharma",
         "ticker": "^CNXPHARMA",
-        "ret_1w_pct": 0.79,
-        "ret_1m_pct": 8.68,
-        "rs_1m_pct": 10.77,
-        "signal": "RISK-ON"
+        "ret_1w_pct": -0.85,
+        "ret_1m_pct": 5.39,
+        "rs_1m_pct": 6.91,
+        "signal": "NEUTRAL"
+      },
+      {
+        "sector": "Auto",
+        "ticker": "^CNXAUTO",
+        "ret_1w_pct": 1.48,
+        "ret_1m_pct": 0.48,
+        "rs_1m_pct": 2.0,
+        "signal": "NEUTRAL"
       },
       {
         "sector": "Bank",
         "ticker": "^NSEBANK",
-        "ret_1w_pct": -0.95,
-        "ret_1m_pct": -1.14,
-        "rs_1m_pct": 0.95,
-        "signal": "NEUTRAL"
-      },
-      {
-        "sector": "Metal",
-        "ticker": "^CNXMETAL",
-        "ret_1w_pct": -1.55,
-        "ret_1m_pct": -1.45,
-        "rs_1m_pct": 0.64,
-        "signal": "NEUTRAL"
-      },
-      {
-        "sector": "Energy",
-        "ticker": "^CNXENERGY",
-        "ret_1w_pct": -1.08,
-        "ret_1m_pct": -1.67,
-        "rs_1m_pct": 0.42,
+        "ret_1w_pct": -0.3,
+        "ret_1m_pct": -1.56,
+        "rs_1m_pct": -0.04,
         "signal": "RISK-OFF"
       },
       {
         "sector": "Fin Service",
         "ticker": "NIFTY_FIN_SERVICE.NS",
-        "ret_1w_pct": -0.98,
-        "ret_1m_pct": -1.71,
-        "rs_1m_pct": 0.38,
+        "ret_1w_pct": -0.39,
+        "ret_1m_pct": -1.64,
+        "rs_1m_pct": -0.12,
         "signal": "RISK-OFF"
       },
       {
         "sector": "IT",
         "ticker": "^CNXIT",
-        "ret_1w_pct": -2.09,
-        "ret_1m_pct": -1.94,
-        "rs_1m_pct": 0.15,
+        "ret_1w_pct": 1.04,
+        "ret_1m_pct": -1.95,
+        "rs_1m_pct": -0.43,
+        "signal": "NEUTRAL"
+      },
+      {
+        "sector": "FMCG",
+        "ticker": "^CNXFMCG",
+        "ret_1w_pct": -0.23,
+        "ret_1m_pct": -2.95,
+        "rs_1m_pct": -1.43,
         "signal": "RISK-OFF"
       },
       {
         "sector": "Realty",
         "ticker": "^CNXREALTY",
-        "ret_1w_pct": -3.3,
-        "ret_1m_pct": -2.79,
-        "rs_1m_pct": -0.7,
-        "signal": "RISK-OFF"
-      },
-      {
-        "sector": "Auto",
-        "ticker": "^CNXAUTO",
-        "ret_1w_pct": -1.81,
-        "ret_1m_pct": -3.12,
-        "rs_1m_pct": -1.03,
-        "signal": "RISK-OFF"
+        "ret_1w_pct": 1.55,
+        "ret_1m_pct": -3.0,
+        "rs_1m_pct": -1.48,
+        "signal": "NEUTRAL"
       },
       {
         "sector": "Infra",
         "ticker": "^CNXINFRA",
-        "ret_1w_pct": -2.24,
-        "ret_1m_pct": -4.91,
-        "rs_1m_pct": -2.82,
+        "ret_1w_pct": 0.07,
+        "ret_1m_pct": -3.34,
+        "rs_1m_pct": -1.82,
+        "signal": "NEUTRAL"
+      },
+      {
+        "sector": "Energy",
+        "ticker": "^CNXENERGY",
+        "ret_1w_pct": -0.46,
+        "ret_1m_pct": -3.35,
+        "rs_1m_pct": -1.83,
         "signal": "RISK-OFF"
       },
       {
-        "sector": "FMCG",
-        "ticker": "^CNXFMCG",
-        "ret_1w_pct": -2.68,
-        "ret_1m_pct": -5.12,
-        "rs_1m_pct": -3.03,
+        "sector": "Metal",
+        "ticker": "^CNXMETAL",
+        "ret_1w_pct": -1.62,
+        "ret_1m_pct": -5.64,
+        "rs_1m_pct": -4.12,
         "signal": "RISK-OFF"
       }
     ]
   },
   "us": {
     "benchmark": "^GSPC",
-    "bench_1w_pct": 3.26,
-    "bench_1m_pct": 3.19,
+    "bench_1w_pct": -1.53,
+    "bench_1m_pct": -1.87,
     "sectors": [
-      {
-        "sector": "Technology",
-        "ticker": "XLK",
-        "ret_1w_pct": 1.41,
-        "ret_1m_pct": 6.83,
-        "rs_1m_pct": 3.64,
-        "signal": "RISK-ON"
-      },
-      {
-        "sector": "Industrials",
-        "ticker": "XLI",
-        "ret_1w_pct": 4.02,
-        "ret_1m_pct": 5.33,
-        "rs_1m_pct": 2.14,
-        "signal": "RISK-ON"
-      },
       {
         "sector": "Energy",
         "ticker": "XLE",
-        "ret_1w_pct": 6.48,
-        "ret_1m_pct": 3.38,
-        "rs_1m_pct": 0.19,
-        "signal": "RISK-ON"
-      },
-      {
-        "sector": "Consumer Disc.",
-        "ticker": "XLY",
-        "ret_1w_pct": 3.4,
-        "ret_1m_pct": 1.33,
-        "rs_1m_pct": -1.86,
-        "signal": "NEUTRAL"
-      },
-      {
-        "sector": "Financials",
-        "ticker": "XLF",
-        "ret_1w_pct": 3.81,
-        "ret_1m_pct": 0.37,
-        "rs_1m_pct": -2.82,
-        "signal": "NEUTRAL"
-      },
-      {
-        "sector": "Materials",
-        "ticker": "XLB",
-        "ret_1w_pct": 3.45,
-        "ret_1m_pct": -0.06,
-        "rs_1m_pct": -3.25,
+        "ret_1w_pct": 1.95,
+        "ret_1m_pct": 0.11,
+        "rs_1m_pct": 1.98,
         "signal": "NEUTRAL"
       },
       {
         "sector": "Health Care",
         "ticker": "XLV",
-        "ret_1w_pct": 2.48,
-        "ret_1m_pct": -1.36,
-        "rs_1m_pct": -4.55,
+        "ret_1w_pct": -0.06,
+        "ret_1m_pct": -0.22,
+        "rs_1m_pct": 1.65,
+        "signal": "NEUTRAL"
+      },
+      {
+        "sector": "Technology",
+        "ticker": "XLK",
+        "ret_1w_pct": -2.29,
+        "ret_1m_pct": -1.39,
+        "rs_1m_pct": 0.48,
         "signal": "NEUTRAL"
       },
       {
         "sector": "Consumer Staples",
         "ticker": "XLP",
-        "ret_1w_pct": 2.15,
-        "ret_1m_pct": -2.15,
-        "rs_1m_pct": -5.34,
-        "signal": "NEUTRAL"
+        "ret_1w_pct": -0.55,
+        "ret_1m_pct": -1.94,
+        "rs_1m_pct": -0.07,
+        "signal": "RISK-OFF"
+      },
+      {
+        "sector": "Industrials",
+        "ticker": "XLI",
+        "ret_1w_pct": -1.89,
+        "ret_1m_pct": -2.4,
+        "rs_1m_pct": -0.53,
+        "signal": "RISK-OFF"
+      },
+      {
+        "sector": "Financials",
+        "ticker": "XLF",
+        "ret_1w_pct": -1.12,
+        "ret_1m_pct": -3.04,
+        "rs_1m_pct": -1.17,
+        "signal": "RISK-OFF"
+      },
+      {
+        "sector": "Consumer Disc.",
+        "ticker": "XLY",
+        "ret_1w_pct": -1.32,
+        "ret_1m_pct": -3.55,
+        "rs_1m_pct": -1.68,
+        "signal": "RISK-OFF"
+      },
+      {
+        "sector": "Materials",
+        "ticker": "XLB",
+        "ret_1w_pct": -0.79,
+        "ret_1m_pct": -4.6,
+        "rs_1m_pct": -2.73,
+        "signal": "RISK-OFF"
       }
     ]
   }
