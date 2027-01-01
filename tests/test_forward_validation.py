@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from stock_core.forward_validation import append_unique, capture_rows, session_outcome
+from stock_core.forward_validation import append_unique, capture_rows, has_session_capture, session_outcome
 from walk_forward_validate import validate
 from forward_validate import capture
 
@@ -16,6 +16,16 @@ UTC = dt.timezone.utc
 
 
 class ForwardValidationTests(unittest.TestCase):
+    def test_existing_capture_uses_market_local_day_and_valid_rows(self):
+        now = dt.datetime(2026, 7, 7, 1, tzinfo=UTC)
+        rows = [{"market": "india", "date": "2026-07-07", "quality_status": "valid"},
+                {"market": "us", "date": "2026-07-06", "quality_status": "excluded"}]
+        self.assertTrue(has_session_capture(rows, "india", now))
+        self.assertFalse(has_session_capture(rows, "us", now))
+        rows[1]["quality_status"] = "valid"
+        self.assertTrue(has_session_capture(rows, "us", now))
+        self.assertFalse(has_session_capture(rows, "india", now + dt.timedelta(days=1)))
+
     def test_weekend_capture_reports_reason_without_writing(self):
         output = StringIO()
         with patch("forward_validate.capture_window_reason", return_value="weekend"), redirect_stdout(output):

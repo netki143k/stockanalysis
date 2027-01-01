@@ -2,8 +2,12 @@ name: Forward Prediction Validation
 
 on:
   schedule:
-    - cron: "30 2 * * 1-5"   # India capture, 08:00 IST
-    - cron: "30 12 * * 1-5"  # US capture, 08:30 EDT / 07:30 EST
+    - cron: "30 2 * * 1-5"   # India, 08:00 IST
+    - cron: "45 2 * * 1-5"   # India retry, 08:15 IST
+    - cron: "0 3 * * 1-5"    # India retry, 08:30 IST
+    - cron: "30 12 * * 1-5"  # US, 18:00 IST
+    - cron: "45 12 * * 1-5"  # US retry, 18:15 IST
+    - cron: "0 13 * * 1-5"   # US retry, 18:30 IST
     - cron: "45 22 * * 1-5"  # Grade after US close
   workflow_dispatch:
     inputs:
@@ -17,7 +21,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: forward-prediction-ledger
+  group: forward-prediction-${{ github.event.inputs.mode || (contains(fromJSON('["30 2 * * 1-5","45 2 * * 1-5","0 3 * * 1-5"]'), github.event.schedule) && 'india') || (contains(fromJSON('["30 12 * * 1-5","45 12 * * 1-5","0 13 * * 1-5"]'), github.event.schedule) && 'us') || 'grade' }}
   cancel-in-progress: false
 
 jobs:
@@ -25,18 +29,28 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     env:
-      RUN_MODE: ${{ github.event.inputs.mode || (github.event.schedule == '30 2 * * 1-5' && 'india') || (github.event.schedule == '30 12 * * 1-5' && 'us') || 'grade' }}
+      RUN_MODE: ${{ github.event.inputs.mode || (contains(fromJSON('["30 2 * * 1-5","45 2 * * 1-5","0 3 * * 1-5"]'), github.event.schedule) && 'india') || (contains(fromJSON('["30 12 * * 1-5","45 12 * * 1-5","0 13 * * 1-5"]'), github.event.schedule) && 'us') || 'grade' }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - name: Install dependencies
         run: python -m pip install -r requirements.txt
 
+      - name: Check for an existing session capture
+        id: existing
+        if: env.RUN_MODE == 'india' || env.RUN_MODE == 'us'
+        run: |
+          captured=$(python forward_validate.py capture-status "$RUN_MODE")
+          echo "captured=$captured" >> "$GITHUB_OUTPUT"
+          echo "Existing valid capture for this session: $captured"
+
       - name: Check pre-market capture window
         id: window
-        if: env.RUN_MODE == 'india' || env.RUN_MODE == 'us'
+        if: (env.RUN_MODE == 'india' || env.RUN_MODE == 'us') && steps.existing.outputs.captured != 'true'
         run: |
           eligible=$(python forward_validate.py check-window "$RUN_MODE")
           echo "eligible=$eligible" >> "$GITHUB_OUTPUT"
@@ -93,16 +107,19 @@ jobs:
           POST_WINDOW: ${{ steps.postwindow.outputs.eligible }}
           INDIA_OUTCOME: ${{ steps.india.outcome }}
           US_OUTCOME: ${{ steps.us.outcome }}
+          ALREADY_CAPTURED: ${{ steps.existing.outputs.captured }}
         run: |
           outcome="$INDIA_OUTCOME"
           if [ "$RUN_MODE" = "us" ]; then outcome="$US_OUTCOME"; fi
           status=failure
-          if [ "$WINDOW" = "false" ] || [ "$POST_WINDOW" = "false" ]; then status=skipped_window
+          if [ "$ALREADY_CAPTURED" = "true" ]; then status=success
+          elif [ "$WINDOW" = "false" ] || [ "$POST_WINDOW" = "false" ]; then status=skipped_window
           elif [ "$outcome" = "success" ]; then status=success
           fi
           python forward_validate.py record-health "$RUN_MODE" "$status" --run-id "${GITHUB_RUN_ID}:${GITHUB_RUN_ATTEMPT}"
 
       - name: Grade and compare models
+        id: grade
         if: env.RUN_MODE == 'grade'
         run: python forward_validate.py grade
 
@@ -110,9 +127,25 @@ jobs:
         if: env.RUN_MODE == 'grade' || steps.india.outcome == 'success' || steps.us.outcome == 'success'
         run: python tabbed_dashboard_builder.py
 
+      - name: Save ledger and reports
+        id: publish
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python publish_forward_ledger.py --branch "${GITHUB_REF_NAME}"
+
+      - name: Check out published ledger for Sheets
+        id: published_checkout
+        if: always() && steps.publish.outcome == 'success' && (steps.india.outcome == 'success' || steps.us.outcome == 'success' || steps.existing.outputs.captured == 'true' || steps.grade.outcome == 'success')
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          path: published-ledger
+
       - name: Publish comparisons to Google Sheets
-        if: always() && (steps.india.outcome == 'success' || steps.us.outcome == 'success' || (env.RUN_MODE == 'grade' && success()))
-        continue-on-error: true
+        if: always() && steps.published_checkout.outcome == 'success'
+        working-directory: published-ledger
         env:
           GOOGLE_SHEETS_SPREADSHEET_ID: ${{ secrets.GOOGLE_SHEETS_SPREADSHEET_ID }}
           GOOGLE_SHEETS_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SHEETS_SERVICE_ACCOUNT_JSON }}
@@ -121,26 +154,23 @@ jobs:
             python -m pip install -r requirements-sheets.txt
             python sync_google_sheets.py
           else
-            echo "Google Sheets sync not configured."
+            echo "::warning::Google Sheets sync not configured."
           fi
 
-      - name: Save ledger and reports
-        if: always()
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          python publish_forward_ledger.py --branch "${GITHUB_REF_NAME}"
-
-      - name: Report failed capture
-        if: always() && (steps.score_india.outcome == 'failure' || steps.score_us.outcome == 'failure' || steps.india.outcome == 'failure' || steps.us.outcome == 'failure')
+      - name: Report missed capture
+        if: always() && (env.RUN_MODE == 'india' || env.RUN_MODE == 'us') && steps.existing.outputs.captured != 'true' && steps.india.outcome != 'success' && steps.us.outcome != 'success'
         env:
           SCORE_INDIA: ${{ steps.score_india.outcome }}
           SCORE_US: ${{ steps.score_us.outcome }}
           CAPTURE_INDIA: ${{ steps.india.outcome }}
           CAPTURE_US: ${{ steps.us.outcome }}
+          WINDOW: ${{ steps.window.outputs.eligible }}
+          POST_WINDOW: ${{ steps.postwindow.outputs.eligible }}
         run: |
           echo "Score India: ${SCORE_INDIA:-skipped} | Score US: ${SCORE_US:-skipped}"
           echo "Capture India: ${CAPTURE_INDIA:-skipped} | Capture US: ${CAPTURE_US:-skipped}"
+          echo "Pre-open window: ${WINDOW:-unchecked} | After scoring: ${POST_WINDOW:-unchecked}"
+          echo "::error::No valid $RUN_MODE session capture exists. Check the window, score and capture steps."
           for item in "Score India:$SCORE_INDIA" "Score US:$SCORE_US" "Capture India:$CAPTURE_INDIA" "Capture US:$CAPTURE_US"; do
             if [ "${item##*:}" = "failure" ]; then
               echo "::error::${item%%:*} failed. Open the ${item%%:*} step above for the original error."

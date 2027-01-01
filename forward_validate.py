@@ -8,7 +8,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from stock_core.forward_validation import (
-    MARKETS, append_unique, capture_rows, capture_window_reason, code_version, model_version, read_jsonl, session_outcome,
+    MARKETS, append_unique, capture_rows, capture_window_reason, code_version, has_session_capture, model_version, read_jsonl, session_outcome,
 )
 from stock_core.forward_comparison import compare_models
 from stock_core.price_report import write_previous_session_report, write_price_report
@@ -151,12 +151,18 @@ if __name__ == "__main__":
     cap.add_argument("--report-dir")
     window = sub.add_parser("check-window")
     window.add_argument("market", choices=MARKETS)
+    status = sub.add_parser("capture-status")
+    status.add_argument("market", choices=MARKETS)
     health = sub.add_parser("record-health")
     health.add_argument("market", choices=MARKETS)
     health.add_argument("status", choices=("success", "failure", "skipped_window"))
     health.add_argument("--run-id", required=True)
     sub.add_parser("grade")
     args = parser.parse_args()
+    if args.command == "capture-status":
+        now = dt.datetime.now(dt.timezone.utc)
+        print("true" if has_session_capture(read_jsonl(PREDICTIONS), args.market, now) else "false")
+        raise SystemExit(0)
     if args.command == "record-health":
         append_unique(Path("data/capture_health.jsonl"), [{
             "id": f"{args.market}:{args.run_id}", "market": args.market, "status": args.status,

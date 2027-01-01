@@ -25,6 +25,15 @@ def capture_window_reason(market, now):
     return ""
 
 
+def has_session_capture(predictions, market, now):
+    """Return whether this market already has a valid capture for its local date."""
+    if now.tzinfo is None:
+        raise ValueError("Prediction timestamp must include a timezone")
+    day = now.astimezone(ZoneInfo(MARKETS[market][0])).date().isoformat()
+    return any(row.get("market") == market and row.get("date") == day
+               and row.get("quality_status") == "valid" for row in predictions)
+
+
 def read_jsonl(path):
     path = Path(path)
     if not path.exists():
