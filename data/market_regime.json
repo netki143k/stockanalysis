@@ -1,9 +1,9 @@
 {
   "index_symbol": "^NSEI",
   "vix_symbol": "^INDIAVIX",
-  "index_close": 25275.5,
-  "index_dma20": 25610.57,
-  "vix": 13.36,
+  "index_close": 25309.9,
+  "index_dma20": 25629.22,
+  "vix": 13.37,
   "status": "RISK-OFF",
   "risk_off": true,
   "buy_threshold": 68.0,
